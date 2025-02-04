@@ -1,0 +1,680 @@
+# -*- encoding: utf-8 -*-
+"""
+Copyright (c) 2019 - present AppSeed.us
+"""
+import os
+import random
+
+from flask import Flask, render_template, redirect, request, session, url_for, flash
+from flask_login import login_user, current_user, login_required
+from werkzeug.utils import secure_filename
+
+from apps import db
+from apps.admin import blueprint
+from flask import render_template, request
+from flask_login import login_required, current_user
+from jinja2 import TemplateNotFound
+from apps.common.util import verify_pass, verify_pin, permission_required
+from apps.admin.forms import *
+from apps.common.models import *  # Assuming your model is named `UserPin`
+#from apps.authentication.util import verify_pin
+from apps.admin.controller import *
+from apps import config
+from flask import jsonify
+import subprocess
+
+
+@blueprint.route('/validate_username', methods=['GET'])
+@login_required
+def validate_username():
+    username = request.args.get('username')
+    if Users.query.filter_by(username=username).first():
+        return jsonify(message='Username is already taken.', available=False)
+    return jsonify(message='Username is available.', available=True)
+
+@blueprint.route('/validate_email', methods=['GET'])
+@login_required
+def validate_email():
+    email = request.args.get('email')
+    if Users.query.filter_by(email=email).first():
+        return jsonify(message='Email is already registered.', available=False)
+    return jsonify(message='Email is available.', available=True)
+
+
+
+
+@blueprint.route('/admin/unlock', methods=['GET', 'POST'])
+@login_required
+def unlock():
+    if not current_user.lock_status:
+        return redirect(url_for('admin_blueprint.dashboard'))
+
+    if request.method == 'POST':
+        pin = request.form.get('pin')
+        password = request.form.get('password')
+        #print(f'password:{password}, pin:{pin}')
+        if pin:
+            if current_user.unlock_app(pin):
+                flash('Unlocked successfully!', 'success')
+                return redirect(url_for('admin_blueprint.dashboard'))  # Redirect to index after unlocking
+            flash('Incorrect PIN. Please try again.', 'danger')
+
+        if password:
+            if verify_pass(password, current_user.password):
+                #print(f'password:{password}', verify_pass(password, current_user.password))
+                current_user.lock_status = False
+                db.session.commit()  # Save the change to the database
+                flash('Unlocked successfully using password!', 'success')
+                return redirect(url_for('admin_blueprint.dashboard'))  # Redirect after unlocking
+            flash('Incorrect password. Please try again.', 'danger')
+
+    return render_template('admin/dashboard/page-lock.html')
+
+
+
+@blueprint.route('/admin/lock', methods=['GET', 'POST'])
+@login_required
+def lock():
+    current_user.lock_status = True
+    db.session.commit()  # Save the change to the database
+    return redirect(url_for('admin_blueprint.unlock'))  # Redirect to the unlock page
+
+
+
+
+
+@blueprint.route('/admin/set_pin', methods=['GET', 'POST'])
+@login_required
+def set_pin():
+    form = PinForm()
+
+    if request.method == 'POST':  # Explicit check for POST method
+        pin = request.form.get('pin')  # Get the PIN from the hidden input field
+        if pin and not form.pin.errors:
+            user_id = current_user.id
+
+            # Proceed with the logic for checking existing pins and storing the new pin
+            existing_pins = UserPin.query.filter_by(user_id=user_id).order_by(UserPin.id).all()
+
+            # Check if new pin is the same as any of the previous pins
+            for stored_pin_obj in existing_pins:
+                if verify_pin(pin, stored_pin_obj.pin_hash):
+                    flash('New pin cannot be the same as any of your previous pins. Please choose a different pin.', 'danger')
+                    return render_template('admin/dashboard/pin_generate.html', form=form)
+
+            # Deactivate old pins
+            for stored_pin_obj in existing_pins:
+                stored_pin_obj.is_active = False
+
+            # Save new pin
+            new_pin = UserPin(user_id=user_id, pin=pin, is_active=True)
+            db.session.add(new_pin)
+
+            # Commit new pin to the database
+            db.session.commit()
+
+            # After committing the new pin, ensure that only 5 pins are kept
+            existing_pins = UserPin.query.filter_by(user_id=user_id).order_by(UserPin.id).all()
+
+            # If there are more than 5 pins, delete the oldest ones
+            if len(existing_pins) > 5:
+                # Calculate how many pins need to be deleted
+                pins_to_delete = len(existing_pins) - 5
+
+                # Delete the extra pins (the oldest ones)
+                for old_pin in existing_pins[:pins_to_delete]:
+                    db.session.delete(old_pin)
+
+                # Commit the changes after deleting
+                db.session.commit()
+
+            flash('Pin set successfully!', 'success')
+            return redirect(url_for('admin_blueprint.set_pin'))
+
+    return render_template('admin/dashboard/pin_generate.html', form=form)
+
+
+
+
+
+
+
+
+@blueprint.route('/admin/query', methods=['GET', 'POST'])
+@login_required
+@permission_required("query_access")
+def query():
+
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+    if current_user.is_super_admin():
+        # Get search query from the request arguments
+        search_query = request.args.get('search', '')
+
+        # Construct search query using filter with LIKE
+        if search_query:
+            users = CallbackRequest.query.filter(
+                (CallbackRequest.email.ilike(f"%{search_query}%")) |
+                (CallbackRequest.mobile.ilike(f"%{search_query}%"))
+            ).paginate(per_page=10, page=request.args.get('page', 1, type=int))
+        else:
+            # Fetch users without a search filter
+            users = CallbackRequest.query.paginate(per_page=10, page=request.args.get('page', 1, type=int))
+
+        # Handle delete action if present
+        if request.method == 'POST':
+            delete_id = request.form.get('delete_id')
+            if delete_id:
+                callback_request = CallbackRequest.query.get(delete_id)
+                if callback_request:
+                    db.session.delete(callback_request)
+                    db.session.commit()
+                    flash('Callback request has been deleted successfully.', 'success')
+                else:
+                    flash('Callback request not found.', 'danger')
+            return redirect(url_for('admin_blueprint.query'))
+
+        return render_template('admin/dashboard/query.html', users=users, search_query=search_query)
+    if current_user.is_b2b():
+        return redirect(url_for('admin_blueprint.b2b_dashboard'))
+
+    else:
+        return render_template('admin/page-403.html'), 403
+
+
+
+
+
+@blueprint.route('/admin/dashboard')
+@login_required
+def dashboard():
+
+    return render_template('admin/dashboard/dashboard.html', segment='index',)
+
+
+
+@blueprint.route('admin/register', methods=['GET', 'POST'])
+@login_required
+@permission_required("register_user")
+def register_user():
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+    if current_user.is_super_admin():
+        form = RegistrationForm()
+
+        if form.validate_on_submit():
+            # Create a new user
+            new_user = Users(
+                username=form.username.data,
+                email=form.email.data,
+                mobile=form.mobile.data,
+                password=form.password.data,
+                access=form.access.data,
+                user_token=str(uuid.uuid4()), # Generate UUID for user token
+                ref = form.b2b_user.data
+            )
+
+            db.session.add(new_user)
+            db.session.commit()
+
+            flash(f'User {new_user.username} registered successfully!', 'success')
+            return redirect(url_for('admin_blueprint.register_user'))
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+        users = Users.query.paginate(page=page, per_page=per_page)
+        return render_template('admin/dashboard/create_user.html', form=form, users=users)
+    if current_user.is_b2b():
+        return redirect(url_for('admin_blueprint.b2b_dashboard'))
+
+    else:
+        return render_template('admin/page-403.html'), 403
+
+@blueprint.route('admin/edit_user/<user_token>', methods=['GET', 'POST'])
+@login_required
+@permission_required("register_user_edit")
+def edit_user(user_token):
+    if current_user.lock_status:
+        return redirect(url_for('admin_blueprint.unlock'))
+
+    if current_user.is_super_admin():
+        user = Users.query.filter_by(user_token=user_token).first_or_404()
+
+        # Instantiate the forms
+        password_form = PasswordForm()
+        #b2b_form = B2BUserForm(obj=user)
+        details_form = UserDetailsForm(obj=user)  # Pre-populate with user data
+
+        # Handle Password Form Submission
+        if password_form.submit.data and password_form.validate_on_submit():
+            if password_form.password.data:
+                user.password = hash_pass(password_form.password.data)
+                db.session.commit()
+                flash('Password updated successfully!', 'success')
+            else:
+                flash('Please enter a new password.', 'danger')
+
+        # Handle B2B User Form Submission
+
+        # Handle User Details Form Submission
+        if details_form.submit.data and details_form.validate_on_submit():
+            details_form.populate_obj(user)
+            db.session.commit()
+            flash(f'User {user.username} updated successfully!', 'success')
+
+        # Render the forms
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+        users = Users.query.paginate(page=page, per_page=per_page)
+        return render_template('admin/dashboard/edit_user.html', user=user, users=users,
+                               password_form=password_form,
+                               #b2b_form=b2b_form,
+                               details_form=details_form)
+
+    if current_user.is_b2b():
+        return redirect(url_for('admin_blueprint.b2b_dashboard'))
+    else:
+        return render_template('admin/page-403.html'), 403
+
+        # Render the forms
+
+
+
+
+
+
+
+@blueprint.route('admin/member_list', methods=['GET', 'POST'])
+@login_required
+@permission_required("member_list_view")
+def member_list():
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+    if current_user.is_super_admin():
+        page = request.args.get('page', 1, type=int)
+        #limit = request.args.get('limit', 10, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+        search_query = request.args.get('search', '')
+        query = Users.query.filter(
+            (Users.username.ilike(f'%{search_query}%')) |
+            (Users.mobile.ilike(f'%{search_query}%')) |
+            (Users.email.ilike(f'%{search_query}%'))
+        ).order_by(Users.id.desc())  # Order by transaction date
+
+        # Correct pagination call
+        users = query.paginate(page=page, per_page=per_page)
+
+        #page = request.args.get('page', 1, type=int)
+
+        #users = Users.query.paginate(page=page, per_page=per_page)
+        return render_template('admin/dashboard/member_list.html',  users=users)
+
+    if current_user.is_b2b():
+        return redirect(url_for('admin_blueprint.b2b_dashboard'))
+
+    else:
+        return render_template('admin/page-403.html'), 403
+
+
+
+
+
+
+@blueprint.route('/user/<user_token>/add_details', methods=['GET', 'POST'])
+@login_required
+@permission_required("register_user")
+def add_details(user_token):
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+    if current_user.is_super_admin():
+    # Fetch the user using the user_id
+        user = Users.query.filter_by(user_token=user_token).first()
+
+        # Check if the user already has a contact record, else create a blank one
+        user_contact = UserContact.query.filter_by(user_id=user.id).first()
+
+        form = UserContactForm()
+
+        # If form is submitted and validated, update or add details
+        if form.validate_on_submit():
+            if user_contact:
+                # Update the existing details
+                user_contact.firstName = form.firstName.data
+                user_contact.middleName = form.middleName.data
+                user_contact.lastName = form.lastName.data
+                user_contact.dob = form.dob.data
+                user_contact.address = form.address.data
+                user_contact.city = form.city.data
+                user_contact.state = form.state.data
+                user_contact.pincode = form.pincode.data
+                user_contact.business_name = form.business_name.data
+                user_contact.c_markup = 0
+                user_contact.b_markup = 0
+                user_contact.c_markup_payout = 0
+                user_contact.b_markup_payout = 0
+                user_contact.gender = form.gender.data
+            else:
+                # Create new contact details
+                user_contact = UserContact(
+                    user_id=user.id,
+                    firstName=form.firstName.data,
+                    middleName=form.middleName.data,
+                    lastName=form.lastName.data,
+                    dob=form.dob.data,
+                    address=form.address.data,
+                    city=form.city.data,
+                    state=form.state.data,
+                    pincode=form.pincode.data,
+                    business_name=form.business_name.data,
+                    c_markup =0,
+                    b_markup = 0,
+                    c_markup_payout=0,
+                    b_markup_payout=0,
+                    gender = form.gender.data
+                )
+                db.session.add(user_contact)
+
+            db.session.commit()
+            flash('Details updated successfully!', 'success')
+            return redirect(url_for('admin_blueprint.add_details', user_token=user_token))  # Redirect to profile or another route
+
+        # Populate form with existing details if they exist
+        if user_contact:
+            form.firstName.data = user_contact.firstName
+            form.middleName.data = user_contact.middleName
+            form.lastName.data = user_contact.lastName
+            form.dob.data = user_contact.dob
+            form.address.data = user_contact.address
+            form.city.data = user_contact.city
+            form.state.data = user_contact.state
+            form.pincode.data = user_contact.pincode
+            form.business_name.data = user_contact.business_name
+            form.gender.data = user_contact.gender
+
+        return render_template('admin/dashboard/add_details.html', form=form, user=user)
+    if current_user.is_b2b():
+        return redirect(url_for('admin_blueprint.b2b_dashboard'))
+
+    else:
+        return render_template('admin/page-403.html'), 403
+
+
+@blueprint.route('/user/<user_token>/add_kyc')
+@login_required
+@permission_required("register_user")
+def add_kyc(user_token):
+    # Logic for adding KYC
+    pass
+
+
+@blueprint.route('/user/<user_token>/view_profile')
+@login_required
+@permission_required("view_profile")
+def view_profile(user_token):
+    user = Users.query.filter_by(user_token=user_token).first()
+    contact = UserContact.query.filter_by(user_id=user.id).first()
+    kyc_docs = UserKycDocs.query.filter_by(user_id=user.id).all()
+
+    return render_template('admin/dashboard/view_profile.html',user_id=user.id, user=user,user_token=user_token, contact=contact, kyc_docs=kyc_docs)
+
+
+@blueprint.route('/user/<user_token>/view_profile_for_all')
+@login_required
+@permission_required("view_profile")
+def view_profile_for_all(user_token):
+    user = Users.query.filter_by(user_token=user_token).first()
+    contact = UserContact.query.filter_by(user_id=user.id).first()
+    kyc_docs = UserKycDocs.query.filter_by(user_id=user.id).all()
+
+    return render_template('admin/dashboard/other_view_profile.html',user_id=user.id, user=user,user_token=user_token, contact=contact, kyc_docs=kyc_docs)
+
+@blueprint.route('/user/<user_token>/upload_cover_photo', methods=['POST'])
+@login_required
+@permission_required("register_user")
+def upload_cover_photo(user_token):
+    users = Users.query.filter_by(user_token=user_token).first()
+    if not users:
+        #print("User not found.")
+        return jsonify(success=False, message='User not found.'), 404
+
+    user_id = users.id
+    user = UserContact.query.get_or_404(user_id)
+    cover_photo = request.files.get('cover_photo')
+
+    if cover_photo:
+        if user.cover_profile and os.path.exists(user.cover_profile):
+            os.remove(user.cover_profile)
+
+        filename = f"{uuid.uuid4()}.jpg"
+        save_path = os.path.join('apps', 'static', 'assets', 'img', 'team', filename)
+
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        cover_photo.save(save_path)
+        user.cover_profile = filename
+        db.session.commit()
+
+        #print(f"Cover photo uploaded successfully: {save_path}")
+        return jsonify(success=True, message='Cover photo uploaded successfully!', image_url=f"/static/assets/img/team/{filename}")
+    else:
+        #print("Failed to upload cover photo.")
+        return jsonify(success=False, message='Failed to upload cover photo.'), 400
+
+
+@blueprint.route('/user/<user_token>/upload_profile_photo', methods=['POST'])
+@login_required
+@permission_required("register_user")
+def upload_profile_photo(user_token):
+    users = Users.query.filter_by(user_token=user_token).first()
+    if not users:
+        #print("User not found.")
+        return jsonify(success=False, message='User not found.'), 404
+
+    user_id = users.id
+    user = UserContact.query.get_or_404(user_id)
+    profile_photo = request.files.get('profile_photo')
+
+    if profile_photo:
+        if user.profile and os.path.exists(user.profile):
+            os.remove(user.profile)
+
+        filename = f"{uuid.uuid4()}.jpg"
+        save_path = os.path.join('apps', 'static', 'assets', 'img', 'team', filename)
+
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        profile_photo.save(save_path)
+        user.profile = filename
+        db.session.commit()
+
+        #print(f"Profile photo uploaded successfully: {save_path}")
+        return jsonify(success=True, message='Profile photo uploaded successfully!',
+                       image_url=f"/static/assets/img/team/{filename}")
+
+        #return jsonify(success=True, message='Profile photo uploaded successfully!', image_url=f"/static/assets/img/team/{filename}")
+    else:
+        #print("Failed to upload profile photo.")
+        return jsonify(success=False, message='Failed to upload profile photo.'), 400
+
+
+#from flask import request, redirect, url_for, flash
+
+
+
+
+
+
+
+
+@blueprint.route('/user/<user_token>/view_kyc')
+@login_required
+@permission_required("view_kyc")
+def view_kyc(user_token):
+    # Logic for viewing KYC
+    pass
+
+
+
+
+# Assuming blueprint is defined elsewhere
+@blueprint.route('admin/add_me_bro', methods=['GET','POST'])
+def add_me_bro():
+    # Define the user details
+    username = "super_admin"
+    password = "Love@1718"
+    mobile = "8655402556"
+    email = "digipayments@gmail.com"
+    access = 1  # Assuming 1 corresponds to super admin
+
+    # Create a new user instance
+    new_user = Users(
+        username=username,
+        email=email,
+        mobile=mobile,
+        password=password,  # Ensure you hash this password
+        access=access,
+        user_token=str(uuid.uuid4()),  # Generate UUID for user token
+        ref=None  # Assuming no B2B reference for this user
+    )
+
+    # Add user to the session and commit
+    db.session.add(new_user)
+    db.session.commit()
+
+    flash(f'User {new_user.username} registered successfully!', 'success')
+    return redirect(url_for('admin_blueprint.dashboard'))  # Redirect to the user registration page or another page
+
+
+
+
+
+
+
+def get_user_list(page, per_page):
+    # Get all usernames from /etc/passwd
+    result = subprocess.run(['cut', '-d:', '-f1', '/etc/passwd'], capture_output=True, text=True)
+    users = result.stdout.splitlines()  # Split output into list of usernames
+
+    # Filter users that have a Maildir
+    maildir_users = [user for user in users if os.path.exists(f'/home/{user}/Maildir')]
+
+    # Pagination logic
+    start = (page - 1) * per_page
+    end = start + per_page
+    return maildir_users[start:end], len(maildir_users)  # Return the filtered user list and the total count
+
+
+
+# Route to change user password
+@blueprint.route('/change_password/<username>', methods=['POST'])
+@login_required
+@permission_required("create_email_access")
+def change_password(username):
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+
+    if current_user.is_super_admin():
+        new_password = request.form['new_password']
+        try:
+            subprocess.run(['sudo', 'passwd', username], input=f"{new_password}\n{new_password}".encode())
+            flash(f"Password for '{username}' changed successfully!", 'success')
+        except Exception as e:
+            flash(f"Failed to change password: {str(e)}", 'danger')
+
+    return redirect(url_for('admin_blueprint.create_email_for_user'))
+
+
+
+
+
+
+
+
+
+
+@blueprint.route('/roles_permissions_list', methods=['GET','POST'])
+@login_required
+@permission_required("role_permission_access")
+def roles_permissions_list():
+    if current_user.lock_status:  # Check if the user is locked
+        return redirect(url_for('admin_blueprint.unlock'))  # Redirect to lock page if locked
+
+    roles = Role.query.all()
+    permissions = Permission.query.all()
+    users = Users.query.all()
+    page = request.args.get('page', 1, type=int)
+    pagination = Role.query.order_by(Role.id.asc()).paginate(page=page, per_page=20)
+
+    roleform = RoleForm()  # Form for creating a new role
+    if roleform.validate_on_submit():
+        new_role = Role(name=roleform.name.data)
+        db.session.add(new_role)
+        db.session.commit()
+        flash('Role created successfully', 'success')
+        return redirect(url_for('admin_blueprint.roles_permissions_list'))
+    permissionform = PermissionForm()  # Form for creating a new permission
+    if permissionform.validate_on_submit():
+        new_permission = Permission(name=permissionform.names.data)
+        db.session.add(new_permission)
+        db.session.commit()
+        flash('Permission created successfully', 'success')
+        return redirect(url_for('admin_blueprint.roles_permissions_list'))
+
+
+    AssignRoleform = AssignRoleForm()  # Form to assign role to a user
+    AssignRoleform.user_id.choices = [(user.id, user.username) for user in users]
+    AssignRoleform.role_id.choices = [(role.id, role.name) for role in roles]
+
+    if AssignRoleform.validate_on_submit():
+        user = Users.query.get(AssignRoleform.user_id.data)
+        role = Role.query.get(AssignRoleform.role_id.data)
+        user.roles.append(role)  # Add role to user
+
+        db.session.commit()
+        flash('Role assigned to user successfully', 'success')
+        return redirect(url_for('admin_blueprint.roles_permissions_list'))
+
+    assignPermissionform = AssignPermissionForm()
+    assignPermissionform.role_id.choices = [(role.id, role.name) for role in roles]
+    assignPermissionform.permission_id.choices = [(perm.id, perm.name) for perm in permissions]
+
+    if assignPermissionform.validate_on_submit():
+        role = Role.query.get(assignPermissionform.role_id.data)
+        permission = Permission.query.get(assignPermissionform.permission_id.data)
+
+        if permission not in role.permissions:
+            role.permissions.append(permission)  # Assign permission to the role
+            db.session.commit()
+            flash(f"Permission '{permission.name}' assigned to role '{role.name}'", "success")
+        else:
+            flash(f"Permission '{permission.name}' is already assigned to role '{role.name}'", "warning")
+
+        return redirect(url_for('admin_blueprint.roles_permissions_list'))
+
+    return render_template('admin/dashboard/roles_permissions_list.html', roles=roles,
+                           permissions=permissions,
+                           assignPermissionform=assignPermissionform,
+                           permissionform=permissionform,
+                           AssignRoleform=AssignRoleform,
+                           roleform=roleform,
+                           pagination=pagination)
+
+
+@blueprint.route('/change_current_password', methods=['GET','POST'])
+@login_required
+@permission_required("change_password_access")
+def change_user_password():
+    form =PasswordForm()
+    user = Users.query.filter_by(id=current_user.id).first()
+    #roleform = RoleForm()  # Form for creating a new role
+    if form.validate_on_submit():
+        user.password = hash_pass(form.password.data)
+        #db.session.add(new_role)
+        db.session.commit()
+        flash('Password created successfully', 'success')
+        return redirect(url_for('admin_blueprint.change_user_password'))
+    return render_template('admin/dashboard/password_change.html',password_form=form
+                          )
+
