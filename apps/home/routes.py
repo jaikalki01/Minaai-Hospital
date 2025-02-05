@@ -25,8 +25,8 @@ domain_directory_map = {
     "gravitydigi.com": "home",
     "www.gravitydigi.in": "home",
     "www.gravitydigi.com": "home",
-    "localhost": "jaikalki_web",  # Localhost support
-    "127.0.0.1": "jaikalki_web",
+    "localhost": "minaai",  # Localhost support
+    "127.0.0.1": "minaai",
     "lucknow.jaikalki.com": "jaikalki_lucknow",  # Localhost support
 
     # Localhost IP
@@ -45,7 +45,7 @@ def route_default():
 
         # Get the current host and map to the appropriate directory
         current_host = request.host.split(':')[0]  # Remove port if present
-        base_directory = domain_directory_map.get(current_host, "home")  # Default to "home" if not matched
+        base_directory = domain_directory_map.get(current_host, "jaikalki_web")  # Default to "home" if not matched
 
         # Construct the path for the default index template
         default_template = f"{base_directory}/index.html"
@@ -59,16 +59,13 @@ def route_default():
     except TemplateNotFound:
         # Debug log (optional)
         # print(f"Template not found for default route")
-        return render_template('home/404.html'), 404
+        return render_template('jaikalki_web/404.html'), 404
     except Exception as e:
         # Debug log (optional)
         # print(f"Error occurred: {e}")
-        return render_template('home/404.html'), 500
+        return render_template('jaikalki_web/404.html'), 500
 
 
-@blueprint.route('/sitemap.xml')
-def site_map():
-    return render_template('jaikalki_web/sitemap.xml')
 
 
 
@@ -98,55 +95,7 @@ def validate_origin(f):
 
 
 
-# Register the filter with Jinja
-#blueprint.jinja_env.filters['math_problem'] = generate_math_problem
 
-"""@blueprint.route('/api/submit', methods=['POST'])
-#@cross_origin(origins=ALLOWED_ORIGINS)
-#@validate_origin  # Add the origin validation decorator
-def submit_form():
-    data = request.json
-    print("Request data:", request.data)
-    print("Parsed JSON:", request.json)
-
-    if not data:
-        return jsonify({"error": "Invalid data"}), 400
-    print("Request data:", request.data)
-    print("Parsed JSON:", request.json)
-
-    try:
-        name = data.get('name')
-        email = data.get('email')
-        mobile = data.get('mobile')
-        subject = data.get('subject')
-        message = data.get('message')
-        math_answer = data.get('math_answer')  # User's answer
-        correct_answer = data.get('correct_answer')  # Server's correct answer
-
-        # Validate fields
-        if not all([name, email, subject,mobile, message, math_answer, correct_answer]):
-            return jsonify({"error": "All fields are required"}), 400
-
-        # Validate the math problem
-        if int(math_answer) != int(correct_answer):
-            return jsonify({"error": "Incorrect math answer. Please try again."}), 400
-
-        # Save the form data to the database
-        callback_request = CallbackRequest(
-            name=name,
-            email=email,
-            mobile=mobile,
-            subject=subject,
-            message=message,
-        )
-        db.session.add(callback_request)
-        db.session.commit()
-        print("Request data:", request.data)
-        print("Parsed JSON:", request.json)
-
-        return jsonify({"success": "Your request has been submitted successfully!"}), 200
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500"""
 
 @blueprint.route('/api/submit', methods=['POST'])
 @cross_origin(origins=ALLOWED_ORIGINS)
@@ -200,7 +149,7 @@ def route_template(template):
 
         # Get the current host and map to the appropriate directory
         current_host = request.host.split(':')[0]  # Remove port if present
-        base_directory = domain_directory_map.get(current_host, "home")  # Default to "home" if not matched
+        base_directory = domain_directory_map.get(current_host, "jaikalki_web")  # Default to "home" if not matched
 
         # Ensure the template ends with '.html'
         if not template.endswith('.html'):

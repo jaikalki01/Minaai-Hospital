@@ -59,17 +59,12 @@ class Users(db.Model, UserMixin):
     oauth_github  = db.Column(db.String(100), nullable=True)
     pins = db.relationship('UserPin', backref='user', lazy=True)
     kyc_docs = db.relationship("UserKycDocs", backref="user", lazy=True)
-    transactions = db.relationship("Transactions", backref="user", lazy=True)
-    transactions_payout = db.relationship("Transactions_payout", backref="user", lazy=True)
     user_contact = db.relationship("UserContact", uselist=False, backref="user")
     #roles = db.relationship('Role', secondary=user_roles, backref=db.backref('users', lazy='dynamic'))
     #new_expanse = db.relationship("Expense", backref="user", lazy=True)
-    expenses = db.relationship("Expense", backref="expense_user", lazy=True)
-    Attendance = db.relationship("Attendance", backref="attendance_user", lazy=True)
     #roles = db.relationship('Role', secondary=user_roles, backref='users')  # Kept backref only here
     roles = db.relationship('Role', secondary=user_roles, lazy='dynamic', overlaps="users")
 
-    new_phonebook = db.relationship("Phonebook", backref="user_phonebook", lazy=True)
 
     def is_super_admin(self):
             return self.access == ACCESS['super_admin']
@@ -248,7 +243,9 @@ class UserPin(db.Model):
 
     def __repr__(self):
         return f"<UserPin {self.id} for User {self.user_id}>"
-
+class OAuth(OAuthConsumerMixin, db.Model):
+    user_id = db.Column(db.Integer, db.ForeignKey("Users.id", ondelete="cascade"), nullable=False)
+    user = db.relationship(Users)
 
 
 """
