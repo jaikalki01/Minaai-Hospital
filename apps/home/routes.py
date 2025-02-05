@@ -17,10 +17,10 @@ from jinja2 import TemplateNotFound
 from flask_cors import cross_origin
 
 domain_directory_map = {
-    "jaikalki.in": "jaikalki_web",
-    "jaikalki.com": "jaikalki_web",
-    "www.jaikalki.in": "jaikalki_web",
-    "www.jaikalki.com": "jaikalki_web",
+    "jaikalki.in": "minaai",
+    "jaikalki.com": "minaai",
+    "www.jaikalki.in": "minaai",
+    "www.jaikalki.com": "minaai",
     "gravitydigi.in": "home",
     "gravitydigi.com": "home",
     "www.gravitydigi.in": "home",
@@ -45,7 +45,7 @@ def route_default():
 
         # Get the current host and map to the appropriate directory
         current_host = request.host.split(':')[0]  # Remove port if present
-        base_directory = domain_directory_map.get(current_host, "jaikalki_web")  # Default to "home" if not matched
+        base_directory = domain_directory_map.get(current_host, "minaai")  # Default to "home" if not matched
 
         # Construct the path for the default index template
         default_template = f"{base_directory}/index.html"
@@ -59,11 +59,11 @@ def route_default():
     except TemplateNotFound:
         # Debug log (optional)
         # print(f"Template not found for default route")
-        return render_template('jaikalki_web/404.html'), 404
+        return render_template('minaai/404.html'), 404
     except Exception as e:
         # Debug log (optional)
         # print(f"Error occurred: {e}")
-        return render_template('jaikalki_web/404.html'), 500
+        return render_template('minaai/404.html'), 500
 
 
 
@@ -149,7 +149,7 @@ def route_template(template):
 
         # Get the current host and map to the appropriate directory
         current_host = request.host.split(':')[0]  # Remove port if present
-        base_directory = domain_directory_map.get(current_host, "jaikalki_web")  # Default to "home" if not matched
+        base_directory = domain_directory_map.get(current_host, "minaai")  # Default to "home" if not matched
 
         # Ensure the template ends with '.html'
         if not template.endswith('.html'):
@@ -168,11 +168,11 @@ def route_template(template):
     except TemplateNotFound:
         # Debug log (optional)
         # print(f"Template not found: {template}")
-        return render_template('jaikalki_web/404.html'), 404
+        return render_template('minaai/404.html'), 404
     except Exception as e:
         # Debug log (optional)
         # print(f"Error occurred: {e}")
-        return render_template('jaikalki_web/404.html'), 500
+        return render_template('minaai/404.html'), 500
 
 
 # Helper - Extract current page name from request

@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
-
-
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -14,8 +11,8 @@
   {% block stylesheets %}
 
   {% endblock stylesheets %}
-    <link href="{{ config.JAIKALKI_ROOT}}/assets/img/favicon.png" rel="icon">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/favicon.ico" rel="icon">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -23,28 +20,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/animate.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/flaticon.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/style.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/jquery.datetimepicker.min.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/magnific-popup.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/owl.carousel.min.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/owl.theme.default.min.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/responsive.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/timetable.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/fade-down.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="{{ config.JAIKALKI_ROOT}}/assets/css/main.css" rel="stylesheet">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/menu.css" rel="stylesheet">
 
   <!-- Google search console Tags -->
 <meta name="google-site-verification" content="votjLVbeVkhqp7uoFCMybBNdpXLTjLLlnkGFZQrZ4i4" />
 
 
  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-W8R5SBR23Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-W8R5SBR23Z');
-</script>
 
 
 
@@ -52,9 +48,42 @@
 <body class="index-page">
 
 
+	<!-- PRELOADER SPINNER
+		============================================= -->
+		<div id="loader-wrapper">
+			<div id="loader"><div class="loader-inner"></div></div>
+		</div>
 
 
-{% include 'includes/jaikalki_navigation_web.html' %}
+
+
+		<!-- STYLE SWITCHER
+		============================================= -->
+		<div id="stlChanger">
+			<div class="blockChanger bgChanger">
+            	<a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
+                <div class="chBody">
+					<div class="stBlock text-center" style="margin:30px 20px 30px 16px">
+						<p>Choose Layout</p>
+						<a class="s_1" href="demo-1.html"><img src="images/color-scheme/l-01.jpg" width="175" height="120" alt="layout-image"></a>
+						<a class="s_1" href="demo-2.html"><img src="images/color-scheme/l-02.jpg" width="175" height="93" alt="layout-image"></a>
+						<a class="s_1" href="demo-3.html"><img src="images/color-scheme/l-03.jpg" width="175" height="105" alt="layout-image"></a>
+						<a class="s_1" href="demo-4.html"><img src="images/color-scheme/l-04.jpg" width="175" height="100" alt="layout-image"></a>
+						<a class="s_1" href="demo-5.html"><img src="images/color-scheme/l-05.jpg" width="175" height="112" alt="layout-image"></a>
+						<a class="s_1" href="demo-6.html"><img src="images/color-scheme/l-06.jpg" width="175" height="100" alt="layout-image"></a>
+						<a class="s_1" href="demo-7.html"><img src="images/color-scheme/l-07.jpg" width="175" height="97" alt="layout-image"></a>
+						<a class="s_1" href="demo-8.html"><img src="images/color-scheme/l-08.jpg" width="175" height="91" alt="layout-image"></a>
+						<a class="s_1" href="demo-9.html"><img src="images/color-scheme/l-09.jpg" width="175" height="97" alt="layout-image"></a>
+						<a class="s_1" href="demo-10.html"><img src="images/color-scheme/l-10.jpg" width="175" height="105" alt="layout-image"></a>
+						<a class="s_1" href="demo-11.html"><img src="images/color-scheme/l-11.jpg" width="175" height="105" alt="layout-image"></a>
+						<a class="s_1" href="demo-12.html"><img src="images/color-scheme/l-12.jpg" width="175" height="125" alt="layout-image"></a>
+					</div>
+				</div>
+			</div>
+		</div>	  <!-- END SWITCHER -->
+<div id="page" class="page">
+
+{% include 'includes/minaai_navigation.html' %}
 
 
       {% block content %}
@@ -62,14 +91,14 @@
 
 {% endblock content %}
 
- {% include 'includes/jaikalki_contact_call_to_action_web.html'%}
 
-      {% include 'includes/jaikalki_footer_web.html' %}
+      {% include 'includes/minaai_footer.html' %}
+  </div>
 
 
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
-  {% include 'includes/scripts_jaikalki.html' %}
+  {% include 'includes/scripts_minaai.html' %}
 
   <!-- Specific Page JS goes HERE  -->
   {% block javascripts %}{% endblock javascripts %}
