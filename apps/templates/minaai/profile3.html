@@ -1,0 +1,121 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+			<div id="breadcrumb" class="division">
+				<div class="container">
+					<div class="row">
+						<div class="col">
+							<div class=" breadcrumb-holder">
+
+								<!-- Breadcrumb Nav -->
+								<nav aria-label="breadcrumb">
+								  	<ol class="breadcrumb">
+								    	<li class="breadcrumb-item"><a href="demo-1.html">Home</a></li>
+								    	<li class="breadcrumb-item active" aria-current="page">Dr. Michael Reed</li>
+								  	</ol>
+								</nav>
+								<!-- Title -->
+								<h4 class="h4-sm steelblue-color">Dr. Michael Reed</h4>
+
+							</div>
+						</div>
+					</div>  <!-- End row -->
+				</div>	<!-- End container -->
+			</div>	<!-- END BREADCRUMB -->
+
+
+ <style>
+
+    .profile-container {
+      width: 80%;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .profile-header h1 {
+      font-size: 2.5em;
+      color: #2c3e50;
+    }
+    .profile-header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-top: 15px;
+    }
+    .profile-section {
+      margin-bottom: 20px;
+    }
+    .profile-section h2 {
+      font-size: 1.8em;
+      color: #34495e;
+      margin-bottom: 10px;
+    }
+    .profile-section p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+    .contact-details {
+      list-style-type: none;
+      padding: 0;
+    }
+    .contact-details li {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+    .contact-details a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+    .experience-list ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .experience-list li {
+      font-size: 1.1em;
+      margin-bottom: 15px;
+    }
+  </style>
+  <div class="profile-container">
+    <!-- Profile Header Section -->
+    <div class="profile-header">
+      <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/chief_doctor_700x800.jpg" alt="Dr. John Doe">
+            <h1>Dr. Michael Reed</h1>
+        <h3>Orthopedic Surgeon</h3>
+    </div>
+
+    <!-- Education Section -->
+    <div class="profile-section">
+      <h2>Education & Certifications</h2>
+      <p>MD from: Stanford University
+Residency: Orthopedic Surgery at the Hospital for Special Surgery
+Board Certification: Orthopedic Surgery
+Memberships: American Academy of Orthopedic Surgeons</p>
+    </div>
+
+    <!-- Work Experience Section -->
+    <div class="profile-section experience-list">
+      <h2>Work Experience</h2>
+      <ul>
+        <li><strong>Head Orthopedic Surgeon</strong> – Advanced Orthopedics (2017-Present)</li>
+        <li><strong>Orthopedic Surgery Fellow </strong> – Hospital for Special Surgery (2015-2017)</li>
+        <li><strong>Resident Physician</strong> –   General Medical Center (2011-2015)</li>
+      </ul>
+    </div>
+
+    <!-- About Section -->
+    <div class="profile-section">
+      <h2>About Dr. Michael Reed
+</h2>
+      <p>Dr. Reed specializes in joint replacement surgeries, sports injuries, and minimally invasive orthopedic procedures. With a passion for patient recovery, he employs cutting-edge techniques to improve mobility and reduce recovery time.</p>
+    </div>
+  </div>
+
+
+
+  {% endblock content %}
