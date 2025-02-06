@@ -40,4 +40,4 @@ if DEBUG:
 app.jinja_env.filters['math_problem'] = generate_math_problem
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
