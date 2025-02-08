@@ -1,0 +1,110 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+
+<style>
+    .border {
+  padding: 15px;
+  border: 1px solid #BFBFBF;
+  background-color: white;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2); /* Even shadow on all sides */
+  border-radius: 8px; /* Optional: Smooth rounded edges */
+}
+
+
+</style>
+
+<div id="breadcrumb" class="division">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="breadcrumb-holder">
+
+                    <!-- Breadcrumb Nav -->
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="department.html">Department</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- Title -->
+                    <h4 class="h4-sm steelblue-color">Department</h4>
+                </div>
+            </div>
+        </div>  <!-- End row -->
+    </div>  <!-- End container -->
+</div>
+
+<section class="doctor-profile py-5">
+    <div class="container">
+        <div class="row align-items-center border">
+            <div class="col-md-4 text-center">
+                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/rheumatology-test.webp" alt="Dr. Abhishek Chaturvedi" class="img-fluid rounded-circle shadow-lg" style="width: 250px; height: 250px;">
+            </div>
+            <div class="col-md-8">
+                <h1 class="text-primary">Rheumatology Care</h1>
+                <p class="lead">Our Rheumatology Department specializes in diagnosing and treating a wide range of autoimmune and inflammatory conditions affecting the joints, muscles, and bones. With advanced therapies and a patient-centered approach, our team ensures effective management of chronic conditions to improve quality of life and mobility for all patients.
+                </p>
+            <button class="btn-primary mt-1"
+        style="background-color: #00a3c8;
+               font-size: 1.2rem;
+               padding: 7px 30px;
+               border-radius: 25px;
+               border-color: #00a3c8;"
+        onclick="window.location.href='Rheumatology.html';">
+    View More
+</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="doctor-profile py-5">
+    <div class="container">
+        <div class="row align-items-center border">
+            <div class="col-md-4 text-center">
+                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/Pulmonology-1024x683.jpg" alt="DR. Dimple Doshi" class="img-fluid rounded-circle shadow-lg" style="width: 250px; height: 250px;">
+            </div>
+            <div class="col-md-8">
+                <h1 class="text-primary">Pulmonology Care</h1>
+                <p class="lead">Our Pulmonology Department is dedicated to providing expert care for respiratory conditions. Equipped with advanced diagnostic tools and treatment options, our specialists work to improve lung health and treat various pulmonary diseases. We offer personalized care to ensure the best outcomes for all our patients.</p>
+            <button class="btn-primary mt-1"
+        style="background-color: #00a3c8;
+               font-size: 1.2rem;
+               padding: 7px 30px;
+               border-radius: 25px;
+               border-color: #00a3c8;"
+        onclick="window.location.href='Pulmonology.html';">
+    View More
+</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="doctor-profile py-5">
+    <div class="container">
+        <div class="row align-items-center border">
+            <div class="col-md-4 text-center">
+                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/surgery.jfif" alt="DR. RAMVILAS NAGI" class="img-fluid rounded-circle shadow-lg" style="width: 250px; height: 250px;">
+            </div>
+            <div class="col-md-8">
+                <h1 class="text-primary">Surgery Department</h1>
+                <p class="lead">Our Surgery Department is equipped with state-of-the-art technology and experienced surgeons to provide the best possible care. We specialize in a variety of advanced procedures, ensuring the highest level of treatment for all patients.</p>
+            <button class="btn-primary mt-1"
+        style="background-color: #00a3c8;
+               font-size: 1.2rem;
+               padding: 7px 30px;
+               border-radius: 25px;
+               border-color: #00a3c8;"
+        onclick="window.location.href='surgery.html';">
+    View More
+</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
