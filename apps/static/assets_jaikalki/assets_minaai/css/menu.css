@@ -207,6 +207,17 @@ video {
   border-radius: 4px;
 }
 
+/* Mobile Styles (Remove Margins) */
+@media (max-width: 1023px) {
+  .header-button span,
+  .wsmenu > .wsmenu-list > li.header-btn a {
+    margin-top: 0 !important; /* Remove margin on mobile */
+    margin-left: 0 !important; /* Remove margin on mobile */
+    display: flex;
+    align-items: center;
+  }
+}
+
 .wsmenu > .wsmenu-list > li.header-btn.green-btn a {
   background-color: #0dc176;
 }

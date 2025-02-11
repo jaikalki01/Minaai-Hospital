@@ -594,7 +594,6 @@
   /*   HERO
   /*------------------------------------------*/
 
-  .hero-section { margin-top: 70px; }
 
   #hero-5 { padding-top: 80px; padding-bottom: 145px; }
   #hero-4 { background-position: left center; padding-bottom: 0; margin-bottom: 100px; }
@@ -970,7 +969,6 @@
   /*   HERO
   /*------------------------------------------*/
 
-  .hero-section { margin-top: 70px; }
 
   /* Hero Carousel */
   #heroCarousel .carousel-item { min-height: 540px; }
@@ -1085,7 +1083,6 @@
   /*   HERO
   /*------------------------------------------*/
 
-  .hero-section { margin-top: 70px; }
 
   #hero-1 { text-align: center; padding-top: 80px; }
   #hero-4 { padding-bottom: 0; margin-bottom: 100px; }
@@ -1555,7 +1552,6 @@
   /*   HERO
   /*------------------------------------------*/
 
-  .hero-section { margin-top: 70px; }
 
   #hero-1 { text-align: center; padding-top: 70px; }
   #hero-4 { padding-top: 70px; padding-bottom: 0; margin-bottom: 100px; }
