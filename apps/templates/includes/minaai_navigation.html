@@ -12,13 +12,28 @@
     margin-bottom: 15px;
 }
 
-.wsmenu {
-    display: flex;
-    justify-content: flex-end;  /* Align items to the right */
-    align-items: center; /* Align vertically */
-    gap: 20px; /* Space between nav items */
-    margin-left: auto; /* Pushes it to the right */
+/* Desktop styles (1024px and above) */
+@media (min-width: 1024px) {
+    .wsmenu {
+        display: flex !important;
+        justify-content: flex-end !important;  /* Align items to the right */
+        align-items: center !important; /* Align vertically */
+        gap: 20px !important; /* Space between nav items */
+        margin-left: auto !important; /* Pushes it to the right */
+    }
 }
+
+/* Mobile styles (below 1024px) */
+@media (max-width: 1023px) {
+    .wsmenu {
+        display: block !important; /* Change layout for mobile */
+        text-align: center; /* Example: Center items on mobile */
+        gap: 10px !important; /* Reduce space between items */
+        margin-left: 0 !important; /* Reset left margin */
+    }
+}
+
+
 
 </style>
 
