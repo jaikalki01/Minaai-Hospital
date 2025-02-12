@@ -1,86 +1,74 @@
-			<footer id="footer-1" class="bg-image wide-40 footer division">
-				<div class="container">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+       .social-icons-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        /* ✅ Each List Item */
+        .social-icons-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;  /* Space between icon and text */
+            margin-bottom: 10px; /* Space between items */
+        }
+
+        /* ✅ Style for Icon */
+        .social-icons-list a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;  /* White circle */
+            text-decoration: none;
+            font-size: 22px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ✅ Text Style */
+        .social-icons-list span {
+            font-size: 18px;
+            font-weight: bold;
+            color: white; /* Adjust color based on your theme */
+        }
+
+        /* ✅ Specific Icon Colors */
+        .social-icons-list .instagram i { color: #E4405F; } /* Instagram */
+        .social-icons-list .facebook i { color: #1877F2; } /* Facebook */
+        .social-icons-list .youtube i { color: #FF0000; } /* YouTube */
+        .social-icons-list .twitter i { color: #1DA1F2; } /* Twitter */
+
+        /* ✅ Hover Effect */
+        .social-icons-list a:hover {
+            transform: scale(1.1);
+        }
+    </style>
 
 
+<footer id="footer-1" class="bg-image wide-40 footer division">
+				<div  class="container">
 					<!-- FOOTER CONTENT -->
-					<div class="row">
-
-
+					<div style="gap:50px" class="row">
 						<!-- FOOTER INFO -->
 						<div class="col-md-6 col-lg-3">
 							<div class="footer-info mb-40">
 
 								<!-- Footer Logo -->
 								<!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 360 x 80  pixels) -->
-								<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/footer-logo-white.png" width="180" height="40" alt="footer-logo">
+								<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="80" height="40" alt="footer-logo">
 
 								<!-- Text -->
-								<p class="p-sm mt-20">Aliquam orci nullam tempor sapien gravida donec an enim ipsum porta
-								   justo at velna auctor congue
+								<p class="p-sm mt-20">
+    								1st Floor, Ganesh Tower, Kharigaon, B.P Road, Bhayandar East <br>
+    									Thane- 401105. <br>
+    							<a style="color:white" href="mailto:minaaimultispecialityhospital@gmail.com">
+       							 minaaimultispecialityhospital@gmail.com
+    							</a> <br>
+    						8652010203 | 8691010203
 								</p>
-
-								<!-- Social Icons -->
-								<div class="footer-socials-links mt-20">
-									<ul class="foo-socials text-center clearfix">
-
-										<li><a href="#" class="ico-facebook"><i class="fab fa-facebook-f"></i></a></li>
-										<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
-										<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
-										<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
-
-										<!--
-										<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
-										<li><a href="#" class="ico-dribbble"><i class="fab fa-dribbble"></i></a></li>
-										<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
-										<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
-										<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
-										<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
-										<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>
-										<li><a href="#" class="ico-yelp"><i class="fab fa-yelp"></i></a></li>
-										<li><a href="#" class="ico-yahoo"><i class="fab fa-yahoo"></i></a></li>
-									    -->
-
-									</ul>
-								</div>
-
-							</div>
-						</div>
-
-
-						<!-- FOOTER CONTACTS -->
-						<div class="col-md-6 col-lg-3">
-							<div class="footer-box mb-40">
-
-								<!-- Title -->
-								<h5 class="h5-xs">Our Location</h5>
-
-								<!-- Address -->
-								<p>121 King Street, Melbourne,</p>
-								<p>Victoria 3000 Australia</p>
-
-								<!-- Email -->
-								<p class="foo-email">E: <a href="mailto:yourdomain@mail.com">hello@yourdomain.com</a></p>
-
-								<!-- Phone -->
-								<p>P: +12 9 8765 4321</p>
-
-							</div>
-						</div>
-
-
-						<!-- FOOTER WORKING HOURS -->
-						<div class="col-md-6 col-lg-3">
-							<div class="footer-box mb-40">
-
-								<!-- Title -->
-								<h5 class="h5-xs">Working Time</h5>
-
-								<!-- Working Hours -->
-								<p class="p-sm">Mon - Wed - <span>9:00 AM - 7:00 PM</span></p>
-								<p class="p-sm">Thursday - <span>9:00 AM - 6:30 PM</span></p>
-								<p class="p-sm">Friday - <span>9:00 AM - 6:00 PM</span></p>
-								<p class="p-sm">Sat - Sun - <span>Closed</span></p>
-
 							</div>
 						</div>
 
@@ -90,22 +78,50 @@
 							<div class="footer-box mb-40">
 
 								<!-- Title -->
+								<h5 class="h5-xs">Social Media Links</h5>
+								<div style="color: white;">
+									 <!-- ✅ Social Icons in List Format -->
+								<ul class="social-icons-list">
+									<li>
+										<a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+										<span>Instagram</span>
+									</li>
+									<li>
+										<a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+										<span>Facebook</span>
+									</li>
+									<li>
+										<a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+										<span>YouTube</span>
+									</li>
+									<li>
+										<a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+										<span>Twitter</span>
+									</li>
+								</ul>
+
+								</div>
+
+
+							</div>
+						</div>
+						<div class="col-md-6 col-lg-3">
+							<div class="footer-box mb-40">
+
+								<!-- Title -->
 								<h5 class="h5-xs">Emergency Cases</h5>
 
 								<!-- Footer List -->
-								<h5 class="h5-xl blue-color">1-800-123-4560</h5>
+								<h5 class="h5-xl blue-color">8652010203</h5>
 
 								<!-- Text -->
-								<p class="p-sm mt-15">Aliquam orci nullam undo tempor sapien gravida donec enim ipsum porta
-								   justo velna aucto magna
+								<p class="p-sm mt-15">Available 24/7 for urgent care.
+
 								</p>
 
 							</div>
 						</div>
-
-
 					</div>	  <!-- END FOOTER CONTENT -->
-
 
 					<!-- FOOTER COPYRIGHT -->
 					<div class="bottom-footer">
@@ -115,7 +131,5 @@
 							</div>
 						</div>
 					</div>
-
-
 				</div>	   <!-- End container -->
 			</footer>	<!-- END FOOTER-1 -->
