@@ -44,6 +44,52 @@
         .social-icons-list a:hover {
             transform: scale(1.1);
         }
+
+	 /* Floating WhatsApp Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            background-color: #25d366;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .whatsapp-button img {
+            width: 35px;
+            height: 35px;
+        }
+
+    .call-button {
+        position: fixed;
+        bottom: 90px; /* Position the call button above the WhatsApp button */
+        background-color: #34b7f1; /* Blue color for call button */
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 1000;
+    }
+
+    .call-button img {
+        width: 35px;
+        height: 35px;
+    }
+    .buttons{
+        margin-left: 10px;
+
+    }
+
     </style>
 
 
@@ -144,4 +190,14 @@
 						</div>
 					</div>
 				</div>	   <!-- End container -->
+
+	<div class="buttons">
+    <a href="tel:+918652010203 " target="_blank" class="call-button" title="Call us">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png"  alt="Phone Icon">
+</a>
+
+ <a href="https://wa.me/8652010203?text=Hi,%20I%20would%20like%20to%20request%20a%20call%20to%20discuss%20my%20requirements." target="_blank" class="whatsapp-button" title="Chat with us">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo">
+    </a>
+    </div>
 			</footer>	<!-- END FOOTER-1 -->
