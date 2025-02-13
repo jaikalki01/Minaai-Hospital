@@ -1,49 +1,54 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
 <style>
-       .social-icons-list {
-            list-style: none;
-            padding: 0;
-            margin: 20px 0;
-        }
+      .social-icons-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
 
-        /* ✅ Each List Item */
-        .social-icons-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;  /* Space between icon and text */
-            margin-bottom: 10px; /* Space between items */
-        }
+/* ✅ Make the Entire Link Clickable */
+.social-icons-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;  /* Space between icon and text */
+    margin-bottom: 10px; /* Space between items */
+}
 
-        /* ✅ Style for Icon */
-        .social-icons-list a {
-            width: 38px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background-color: white;  /* White circle */
-            text-decoration: none;
-            font-size: 22px;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-        }
+.social-icons-list a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 18px;
+    color: white; /* Adjust based on theme */
+    gap: 10px; /* Ensures spacing between icon and text */
+    padding: 5px 10px; /* Expand clickable area */
+    border-radius: 8px; /* Slight rounded corners */
+    transition: transform 0.2s ease-in-out;
+}
 
-        /* ✅ Text Style */
-        .social-icons-list span {
-            font-size: 18px;
-            font-weight: bold;
-            color: white; /* Adjust color based on your theme */
-        }
+/* ✅ Keep Circle Icon Styling */
+.social-icons-list a i {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: white;  /* White circle */
+    font-size: 22px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
 
-        /* ✅ Specific Icon Colors */
-        .social-icons-list .instagram i { color: #E4405F; } /* Instagram */
-        .social-icons-list .facebook i { color: #1877F2; } /* Facebook */
-        .social-icons-list .youtube i { color: #FF0000; } /* YouTube */
+/* ✅ Specific Icon Colors */
+.social-icons-list .instagram i { color: #E4405F; } /* Instagram */
+.social-icons-list .facebook i { color: #1877F2; } /* Facebook */
+.social-icons-list .youtube i { color: #FF0000; } /* YouTube */
 
-        /* ✅ Hover Effect */
-        .social-icons-list a:hover {
-            transform: scale(1.1);
-        }
+/* ✅ Hover Effect */
+.social-icons-list a:hover {
+    transform: scale(1.05);
+    background-color:rgb(184 209 255 / 20%); /* Subtle hover effect */
+}
 
 	 /* Floating WhatsApp Button */
         .whatsapp-button {
@@ -89,8 +94,18 @@
         margin-left: 10px;
 
     }
+.footer-email {
+    font-family: inherit !important; /* Ensures the font is inherited */
+    font-size: inherit !important;   /* Matches the font size */
+    font-weight: inherit !important; /* Ensures the weight is the same */
+    color: inherit !important;       /* Inherits the address text color */
+    display: block !important; /* Ensures alignment if needed */
+}
 
     </style>
+
+
+
 
 
 <footer id="footer-1" class="bg-image wide-40 footer division">
@@ -107,7 +122,7 @@
 
 								<!-- Text -->
 								<p class="p-sm mt-20">
-    								1st Floor, Ganesh Tower, Kharigaon, B.P Road, Bhayandar East <br>
+    								1st Floor, Ganesh Tower, Kharigaon, B.P Road,<br/> Bhayandar East <br>
     									Thane- 401105.
 							</div>
 						</div>
@@ -118,7 +133,7 @@
         <!-- Title -->
         <h5 class="h5-xs text-white mb-3">Contact Us</h5>
 
-        <p class="text-white mb-2"><strong>Email:</strong></p>
+        <p class="text-white"><strong>Email:</strong></p>
         <p>
             <a style="color:white" href="mailto:drgangwanidinesh@gmail.com" class="footer-email">
                 drgangwanidinesh@gmail.com
@@ -130,35 +145,31 @@
             </a>
         </p>
 
-        <p class="text-white mt-3"><strong>Phone:</strong></p>
+        <p class="text-white mb-2"><strong>Phone:</strong></p>
         <p class="footer-phone">8652010203 | 8691010203</p>
     </div>
 </div>
 
 						<div class="col-md-6 col-lg-3">
-							<div style="margin-left: 50px;" class="footer-box mb-40">
+							<div style="margin-left: 40px;" class="footer-box mb-40">
 								<!-- Title -->
 								<h5 class="h5-xs">Social Media Links</h5>
 								<div style="color: white;">
 									 <!-- ✅ Social Icons in List Format -->
 								<ul class="social-icons-list">
 									<li>
-										<a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
-										<span>Instagram</span>
+										<a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
 									</li>
 									<li>
-										<a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
-										<span>Facebook</span>
+										<a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+
 									</li>
 									<li>
-										<a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
-										<span>YouTube</span>
+										<a href="#" class="youtube"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+
 									</li>
 								</ul>
-
 								</div>
-
-
 							</div>
 						</div>
 
@@ -185,8 +196,11 @@
 					<div class="bottom-footer">
 						<div class="row">
 							<div class="col-md-12">
-								<p class="footer-copyright">&copy; 2025 <span>Jaikalki Technology</span>. All Rights Reserved</p>
-							</div>
+<p class="footer-copyright">
+        &copy; <span id="year"></span>
+        <a style="color:white; font-weight: 500;" href="https://jaikalki.com/">Jaikalki Technology Pvt. Ltd.</a>.
+        All Rights Reserved.
+    </p>							</div>
 						</div>
 					</div>
 				</div>	   <!-- End container -->
@@ -201,3 +215,12 @@
     </a>
     </div>
 			</footer>	<!-- END FOOTER-1 -->
+
+<script>
+
+    // Ensure the script runs after the page has loaded
+    document.addEventListener("DOMContentLoaded", function() {
+        var yearSpan = document.getElementById("year");
+        yearSpan.textContent = new Date().getFullYear();
+    });
+</script>

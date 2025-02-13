@@ -9,15 +9,23 @@
   {% endblock title %}
   <!-- Favicons -->
   {% block stylesheets %}
-
   {% endblock stylesheets %}
     <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/favicon.ico" rel="icon">
   <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<!-- FAVICON AND TOUCH ICONS  -->
+<link rel="shortcut icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" type="image/x-icon">
+<link rel="icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="152x152" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png">
+<link rel="apple-touch-icon" sizes="76x76" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png">
+<link rel="apple-touch-icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png">
 
   <!-- Vendor CSS Files -->
   <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/bootstrap.min.css" rel="stylesheet">
@@ -38,39 +46,12 @@
   <!-- Google search console Tags -->
 <meta name="google-site-verification" content="votjLVbeVkhqp7uoFCMybBNdpXLTjLLlnkGFZQrZ4i4" />
 
-
  <!-- Google tag (gtag.js) -->
-
-
-
 
 </head>
 <body class="index-page">
 
-		<!-- STYLE SWITCHER
-		============================================= -->
-		<div id="stlChanger">
-			<div class="blockChanger bgChanger">
-            	<a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
-                <div class="chBody">
-					<div class="stBlock text-center" style="margin:30px 20px 30px 16px">
-						<p>Choose Layout</p>
-						<a class="s_1" href="demo-1.html"><img src="images/color-scheme/l-01.jpg" width="175" height="120" alt="layout-image"></a>
-						<a class="s_1" href="demo-2.html"><img src="images/color-scheme/l-02.jpg" width="175" height="93" alt="layout-image"></a>
-						<a class="s_1" href="demo-3.html"><img src="images/color-scheme/l-03.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-4.html"><img src="images/color-scheme/l-04.jpg" width="175" height="100" alt="layout-image"></a>
-						<a class="s_1" href="demo-5.html"><img src="images/color-scheme/l-05.jpg" width="175" height="112" alt="layout-image"></a>
-						<a class="s_1" href="demo-6.html"><img src="images/color-scheme/l-06.jpg" width="175" height="100" alt="layout-image"></a>
-						<a class="s_1" href="demo-7.html"><img src="images/color-scheme/l-07.jpg" width="175" height="97" alt="layout-image"></a>
-						<a class="s_1" href="demo-8.html"><img src="images/color-scheme/l-08.jpg" width="175" height="91" alt="layout-image"></a>
-						<a class="s_1" href="demo-9.html"><img src="images/color-scheme/l-09.jpg" width="175" height="97" alt="layout-image"></a>
-						<a class="s_1" href="demo-10.html"><img src="images/color-scheme/l-10.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-11.html"><img src="images/color-scheme/l-11.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-12.html"><img src="images/color-scheme/l-12.jpg" width="175" height="125" alt="layout-image"></a>
-					</div>
-				</div>
-			</div>
-		</div>	  <!-- END SWITCHER -->
+
 <div id="page" class="page">
 
 {% include 'includes/minaai_navigation.html' %}
