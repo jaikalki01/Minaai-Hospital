@@ -1,91 +1,178 @@
-			<footer id="footer-1" class="bg-image wide-40 footer division">
-				<div class="container">
+
+<style>
+      .social-icons-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+/* ✅ Make the Entire Link Clickable */
+.social-icons-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;  /* Space between icon and text */
+    margin-bottom: 10px; /* Space between items */
+}
+
+.social-icons-list a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 18px;
+    color: white; /* Adjust based on theme */
+    gap: 10px; /* Ensures spacing between icon and text */
+    padding: 5px 10px; /* Expand clickable area */
+    border-radius: 8px; /* Slight rounded corners */
+    transition: transform 0.2s ease-in-out;
+}
+
+/* ✅ Keep Circle Icon Styling */
+.social-icons-list a i {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: white;  /* White circle */
+    font-size: 22px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ✅ Specific Icon Colors */
+.social-icons-list .instagram i { color: #E4405F; } /* Instagram */
+.social-icons-list .facebook i { color: #1877F2; } /* Facebook */
+.social-icons-list .youtube i { color: #FF0000; } /* YouTube */
+
+/* ✅ Hover Effect */
+.social-icons-list a:hover {
+    transform: scale(1.05);
+    background-color:rgb(184 209 255 / 20%); /* Subtle hover effect */
+}
+
+	 /* Floating WhatsApp Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            background-color: #25d366;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .whatsapp-button img {
+            width: 35px;
+            height: 35px;
+        }
+
+    .call-button {
+        position: fixed;
+        bottom: 90px; /* Position the call button above the WhatsApp button */
+        background-color: #34b7f1; /* Blue color for call button */
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 1000;
+    }
+
+    .call-button img {
+        width: 35px;
+        height: 35px;
+    }
+    .buttons{
+        margin-left: 10px;
+
+    }
+.footer-email {
+    font-family: inherit !important; /* Ensures the font is inherited */
+    font-size: inherit !important;   /* Matches the font size */
+    font-weight: inherit !important; /* Ensures the weight is the same */
+    color: inherit !important;       /* Inherits the address text color */
+    display: block !important; /* Ensures alignment if needed */
+}
+
+    </style>
 
 
+
+
+
+<footer id="footer-1" class="bg-image wide-40 footer division">
+				<div  class="container">
 					<!-- FOOTER CONTENT -->
-					<div class="row">
-
-
+					<div  class="row">
 						<!-- FOOTER INFO -->
 						<div class="col-md-6 col-lg-3">
 							<div class="footer-info mb-40">
 
 								<!-- Footer Logo -->
 								<!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 360 x 80  pixels) -->
-								<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/footer-logo-white.png" width="180" height="40" alt="footer-logo">
+								<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="80" height="40" alt="footer-logo">
 
 								<!-- Text -->
-								<p class="p-sm mt-20">Aliquam orci nullam tempor sapien gravida donec an enim ipsum porta
-								   justo at velna auctor congue
-								</p>
-
-								<!-- Social Icons -->
-								<div class="footer-socials-links mt-20">
-									<ul class="foo-socials text-center clearfix">
-
-										<li><a href="#" class="ico-facebook"><i class="fab fa-facebook-f"></i></a></li>
-										<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
-										<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
-										<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
-
-										<!--
-										<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
-										<li><a href="#" class="ico-dribbble"><i class="fab fa-dribbble"></i></a></li>
-										<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
-										<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
-										<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
-										<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
-										<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>
-										<li><a href="#" class="ico-yelp"><i class="fab fa-yelp"></i></a></li>
-										<li><a href="#" class="ico-yahoo"><i class="fab fa-yahoo"></i></a></li>
-									    -->
-
-									</ul>
-								</div>
-
+								<p class="p-sm mt-20">
+    								1st Floor, Ganesh Tower, Kharigaon, B.P Road,<br/> Bhayandar East <br>
+    									Thane- 401105.
 							</div>
 						</div>
-
-
-						<!-- FOOTER CONTACTS -->
-						<div class="col-md-6 col-lg-3">
-							<div class="footer-box mb-40">
-
-								<!-- Title -->
-								<h5 class="h5-xs">Our Location</h5>
-
-								<!-- Address -->
-								<p>121 King Street, Melbourne,</p>
-								<p>Victoria 3000 Australia</p>
-
-								<!-- Email -->
-								<p class="foo-email">E: <a href="mailto:yourdomain@mail.com">hello@yourdomain.com</a></p>
-
-								<!-- Phone -->
-								<p>P: +12 9 8765 4321</p>
-
-							</div>
-						</div>
-
-
-						<!-- FOOTER WORKING HOURS -->
-						<div class="col-md-6 col-lg-3">
-							<div class="footer-box mb-40">
-
-								<!-- Title -->
-								<h5 class="h5-xs">Working Time</h5>
-
-								<!-- Working Hours -->
-								<p class="p-sm">Mon - Wed - <span>9:00 AM - 7:00 PM</span></p>
-								<p class="p-sm">Thursday - <span>9:00 AM - 6:30 PM</span></p>
-								<p class="p-sm">Friday - <span>9:00 AM - 6:00 PM</span></p>
-								<p class="p-sm">Sat - Sun - <span>Closed</span></p>
-
-							</div>
-						</div>
-
 
 						<!-- FOOTER PHONE NUMBER -->
+						<div class="col-md-6 col-lg-3">
+    <div  class="footer-box mb-40">
+        <!-- Title -->
+        <h5 class="h5-xs text-white mb-3">Contact Us</h5>
+
+        <p class="text-white"><strong>Email:</strong></p>
+        <p>
+            <a style="color:white" href="mailto:drgangwanidinesh@gmail.com" class="footer-email">
+                drgangwanidinesh@gmail.com
+            </a>
+        </p>
+        <p>
+            <a style="color:white" href="mailto:minaaimultispecialityhospital@gmail.com" class="footer-email">
+                minaaimultispecialityhospital@gmail.com
+            </a>
+        </p>
+
+        <p class="text-white mb-2"><strong>Phone:</strong></p>
+        <p class="footer-phone">8652010203 | 8691010203</p>
+    </div>
+</div>
+
+						<div class="col-md-6 col-lg-3">
+							<div style="margin-left: 40px;" class="footer-box mb-40">
+								<!-- Title -->
+								<h5 class="h5-xs">Social Media Links</h5>
+								<div style="color: white;">
+									 <!-- ✅ Social Icons in List Format -->
+								<ul class="social-icons-list">
+									<li>
+										<a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+
+									</li>
+									<li>
+										<a href="#" class="youtube"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+
+									</li>
+								</ul>
+								</div>
+							</div>
+						</div>
+
 						<div class="col-md-6 col-lg-3">
 							<div class="footer-box mb-40">
 
@@ -93,29 +180,47 @@
 								<h5 class="h5-xs">Emergency Cases</h5>
 
 								<!-- Footer List -->
-								<h5 class="h5-xl blue-color">1-800-123-4560</h5>
+								<h5 class="h5-xl blue-color">8652010203</h5>
 
 								<!-- Text -->
-								<p class="p-sm mt-15">Aliquam orci nullam undo tempor sapien gravida donec enim ipsum porta
-								   justo velna aucto magna
+								<p class="p-sm mt-15">Available 24/7 for urgent care.
+
 								</p>
 
 							</div>
 						</div>
 
-
 					</div>	  <!-- END FOOTER CONTENT -->
-
 
 					<!-- FOOTER COPYRIGHT -->
 					<div class="bottom-footer">
 						<div class="row">
 							<div class="col-md-12">
-								<p class="footer-copyright">&copy; 2019 <span>MedService</span>. All Rights Reserved</p>
-							</div>
+<p class="footer-copyright">
+        &copy; <span id="year"></span>
+        <a style="color:white; font-weight: 500;" href="https://jaikalki.com/">Jaikalki Technology Pvt. Ltd.</a>.
+        All Rights Reserved.
+    </p>							</div>
 						</div>
 					</div>
-
-
 				</div>	   <!-- End container -->
+
+	<div class="buttons">
+    <a href="tel:+918652010203 " target="_blank" class="call-button" title="Call us">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png"  alt="Phone Icon">
+</a>
+
+ <a href="https://wa.me/8652010203?text=Hi,%20I%20would%20like%20to%20request%20a%20call%20to%20discuss%20my%20requirements." target="_blank" class="whatsapp-button" title="Chat with us">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo">
+    </a>
+    </div>
 			</footer>	<!-- END FOOTER-1 -->
+
+<script>
+
+    // Ensure the script runs after the page has loaded
+    document.addEventListener("DOMContentLoaded", function() {
+        var yearSpan = document.getElementById("year");
+        yearSpan.textContent = new Date().getFullYear();
+    });
+</script>
