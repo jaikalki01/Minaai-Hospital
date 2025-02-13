@@ -111,7 +111,7 @@ class Testimonial(db.Model, UserMixin):  # Fixed class name
     patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
     review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)  # Foreign key
+    user_id = db.Column(db.Integer, nullable=False)  # Foreign key
 
 # Appointment table
 class Appointment(db.Model, UserMixin):
@@ -126,15 +126,14 @@ class Appointment(db.Model, UserMixin):
     patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
     patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
     message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)  # Foreign key for user
+    user_id = db.Column(db.Integer, nullable=True)  # Foreign key for user
 
     # Relationships
-    department = db.relationship('Department', backref='appointments', lazy=True)
-    doctor = db.relationship('Doctorstable', backref='appointments', lazy=True)
-    user = db.relationship('User', backref='appointments', lazy=True)
+    #department = db.relationship('Department', backref='appointments', lazy=True)
+    #doctor = db.relationship('Doctorstable', backref='appointments', lazy=True)
+    #user = db.relationship('User', backref='appointments', lazy=True)
 
-    # Relationship to User (Assuming there's a Users table)
-    user = db.relationship('User', backref='testimonials', lazy=True)
+
 
     def is_super_admin(self):
             return self.access == ACCESS['super_admin']
