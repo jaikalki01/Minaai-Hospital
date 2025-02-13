@@ -66,72 +66,74 @@ class Users(db.Model, UserMixin):
     #roles = db.relationship('Role', secondary=user_roles, backref='users')  # Kept backref only here
     roles = db.relationship('Role', secondary=user_roles, lazy='dynamic', overlaps="users")
 
-# doctors table
-class Doctorstable(db.Model, UserMixin):
-    __tablename__ = 'doctorstable'
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(64), unique=True, nullable=False)
-    email = db.Column(db.String(64), unique=True, nullable=False)
-    degree = db.Column(db.String(64), nullable=False)
-    speciality = db.Column(db.String(64), nullable=False)
-    experience = db.Column(db.Integer, nullable=False)
-    description = db.Column(db.String(256), nullable=True)
-    user_id = db.Column(db.Integer, unique=True, nullable=False)
 
-# department table
-class Department(db.Model, UserMixin):
-    __tablename__ = 'department'
-
-    id = db.Column(db.Integer, primary_key=True)
-    category = db.Column(db.String(64), unique=True, nullable=False)
-    description = db.Column(db.String(256), nullable=True)
-
-    # Foreign key relationship with doctors table
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=True)
-
-    # Define relationship
-    doctor = db.relationship('Doctorstable', backref='department', lazy=True)
-
-# Cashless table
-class Cashless(db.Model, UserMixin):
-    __tablename__ = 'cashless'
-
-    id = db.Column(db.Integer, primary_key=True)
-    company_name = db.Column(db.String(128), unique=True, nullable=False)
-    links = db.Column(db.String(256), nullable=False)  # Removed unique=True
-    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-    description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
-
-# Testimonial table
-class Testimonial(db.Model, UserMixin):  # Fixed class name
-    __tablename__ = 'testimonial'  # Fixed table name
-
-    id = db.Column(db.Integer, primary_key=True)
-    patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
-    review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
-    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-    user_id = db.Column(db.Integer, nullable=False)  # Foreign key
-
-# Appointment table
-class Appointment(db.Model, UserMixin):
-    __tablename__ = 'appointment'
-
-    id = db.Column(db.Integer, primary_key=True)  # Added unique ID
-    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)  # Foreign key for department
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=False)  # Foreign key for doctor
-    visited_before = db.Column(db.Boolean, nullable=False, default=False)  # Boolean value
-    date = db.Column(db.DateTime, nullable=False)  # DateTime for appointment date
-    patient_name = db.Column(db.String(128), nullable=False)  # Fixed spelling & changed type
-    patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
-    patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
-    message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
-    user_id = db.Column(db.Integer, nullable=True)  # Foreign key for user
-
-    # Relationships
-    #department = db.relationship('Department', backref='appointments', lazy=True)
-    #doctor = db.relationship('Doctorstable', backref='appointments', lazy=True)
-    #user = db.relationship('User', backref='appointments', lazy=True)
+# # doctors table
+# class Doctorstable(db.Model, UserMixin):
+#     __tablename__ = 'doctorstable'
+#
+#     id = db.Column(db.Integer, primary_key=True)
+#     name = db.Column(db.String(64), unique=True, nullable=False)
+#     email = db.Column(db.String(64), unique=True, nullable=False)
+#     degree = db.Column(db.String(64), nullable=False)
+#     speciality = db.Column(db.String(64), nullable=False)
+#     experience = db.Column(db.Integer, nullable=False)
+#     description = db.Column(db.String(256), nullable=True)
+#     user_id = db.Column(db.Integer, unique=True, nullable=False)
+#
+# # department table
+# class Department(db.Model, UserMixin):
+#     __tablename__ = 'department'
+#
+#     id = db.Column(db.Integer, primary_key=True)
+#     category = db.Column(db.String(64), unique=True, nullable=False)
+#     description = db.Column(db.String(256), nullable=True)
+#
+#     # Foreign key relationship with doctors table
+#     doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=True)
+#
+#     # Define relationship
+#     doctor = db.relationship('Doctorstable', backref='department', lazy=True)
+#
+# # Cashless table
+# class Cashless(db.Model, UserMixin):
+#     __tablename__ = 'cashless'
+#
+#     id = db.Column(db.Integer, primary_key=True)
+#     company_name = db.Column(db.String(128), unique=True, nullable=False)
+#     links = db.Column(db.String(256), nullable=False)  # Removed unique=True
+#     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
+#     description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
+#
+# # Testimonial table
+# class Testimonial(db.Model, UserMixin):  # Fixed class name
+#     __tablename__ = 'testimonial'  # Fixed table name
+#
+#     id = db.Column(db.Integer, primary_key=True)
+#     patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
+#     review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
+#     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
+#     user_id = db.Column(db.Integer, nullable=False)  # Foreign key
+#
+# # Appointment table
+# class Appointment(db.Model, UserMixin):
+#     __tablename__ = 'appointment'
+#
+#     id = db.Column(db.Integer, primary_key=True)  # Added unique ID
+#     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)  # Foreign key for department
+#     doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=False)  # Foreign key for doctor
+#     visited_before = db.Column(db.Boolean, nullable=False, default=False)  # Boolean value
+#     date = db.Column(db.DateTime, nullable=False)  # DateTime for appointment date
+#     patient_name = db.Column(db.String(128), nullable=False)  # Fixed spelling & changed type
+#     patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
+#     patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
+#     message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
+#     user_id = db.Column(db.Integer, nullable=True)  # Foreign key for user
+#
+#     # Relationships
+#     #department = db.relationship('Department', backref='appointments', lazy=True)
+#     #doctor = db.relationship('Doctorstable', backref='appointments', lazy=True)
+#     #user = db.relationship('User', backref='appointments', lazy=True)
 
 
 
