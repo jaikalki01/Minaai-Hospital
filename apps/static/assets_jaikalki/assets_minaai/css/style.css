@@ -2725,12 +2725,12 @@ td.text-right {
 
 .info-1-img img,
 .info-2-img img {
-  max-width: none;
+
   display: inline-block;
 }
 
 .info-6-img { 
-  background-image: url(../images/info-6.jpg);
+  background-image: url(../minaai-image/IMG20250212180729.jpg);
   background-repeat: no-repeat;
   background-position: center center;   
   background-size: cover;
@@ -2739,6 +2739,7 @@ td.text-right {
   bottom: 0;
   width: 48%;
   left: 0;
+
 }
 
 .info-7-img { 
@@ -3866,6 +3867,7 @@ td.text-right {
   background-image: url(../images/banner-2.jpg);
   position: relative;
   z-index: 1;
+
 }
 
 #banner-4 {
