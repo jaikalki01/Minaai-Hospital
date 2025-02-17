@@ -280,11 +280,6 @@ def edit_user(user_token):
         # Render the forms
 
 
-
-
-
-
-
 @blueprint.route('admin/member_list', methods=['GET', 'POST'])
 @login_required
 @permission_required("member_list_view")
@@ -316,10 +311,6 @@ def member_list():
 
     else:
         return render_template('admin/page-403.html'), 403
-
-
-
-
 
 
 @blueprint.route('/user/<user_token>/add_details', methods=['GET', 'POST'])
@@ -498,14 +489,6 @@ def upload_profile_photo(user_token):
         return jsonify(success=False, message='Failed to upload profile photo.'), 400
 
 
-#from flask import request, redirect, url_for, flash
-
-
-
-
-
-
-
 
 @blueprint.route('/user/<user_token>/view_kyc')
 @login_required
@@ -515,17 +498,16 @@ def view_kyc(user_token):
     pass
 
 
-
-
 # Assuming blueprint is defined elsewhere
 @blueprint.route('admin/add_me_bro', methods=['GET','POST'])
+
 def add_me_bro():
     # Define the user details
-    username = "super_admin"
-    password = "Love@1718"
-    mobile = "8655402556"
-    email = "digipayments@gmail.com"
-    access = 1  # Assuming 1 corresponds to super admin
+    username = "minaai_hospital"
+    password = "Pass@1234"
+    mobile = "0123456789"
+    email = "minaai_hosptal@gmail.com"
+    access = 2  # Assuming 1 corresponds to super admin
 
     # Create a new user instance
     new_user = Users(
@@ -544,12 +526,6 @@ def add_me_bro():
 
     flash(f'User {new_user.username} registered successfully!', 'success')
     return redirect(url_for('admin_blueprint.dashboard'))  # Redirect to the user registration page or another page
-
-
-
-
-
-
 
 def get_user_list(page, per_page):
     # Get all usernames from /etc/passwd
@@ -584,15 +560,6 @@ def change_password(username):
             flash(f"Failed to change password: {str(e)}", 'danger')
 
     return redirect(url_for('admin_blueprint.create_email_for_user'))
-
-
-
-
-
-
-
-
-
 
 @blueprint.route('/roles_permissions_list', methods=['GET','POST'])
 @login_required
@@ -677,4 +644,127 @@ def change_user_password():
         return redirect(url_for('admin_blueprint.change_user_password'))
     return render_template('admin/dashboard/password_change.html',password_form=form
                           )
+
+#Admin page for minaai start from here
+
+
+@blueprint.route('/doctors')
+@login_required
+def doctors():
+    page = request.args.get('page', 1, type=int)
+    # limit = request.args.get('limit', 10, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    doctors = Doctors_profiles.query.paginate(page=page, per_page=per_page)
+    form = DoctorForm()
+    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form)
+
+@blueprint.route('/add_doctor', methods=[ 'POST'])
+@login_required
+def add_doctor():
+    form = DoctorForm()
+    try:
+        if form.validate_on_submit():
+            doctor = Doctors_profiles(
+                name=form.name.data,
+                email=form.email.data,
+                degree=form.degree.data,
+                speciality=form.speciality.data,
+                experience=form.experience.data,
+                description=form.description.data,
+                user_id=current_user.id
+            )
+            db.session.add(doctor)
+            db.session.commit()
+            flash('Doctor added successfully!', 'success')
+            return redirect(url_for('admin_blueprint.doctors'))
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form)
+
+@blueprint.route('/edit/<int:id>', methods=['GET', 'POST'])
+@login_required
+def edit_doctor(id):
+    doctor = Doctors_profiles.query.get_or_404(id)
+    form = DoctorForm(obj=doctor)
+    try:
+        if form.validate_on_submit():
+            doctor.name = form.name.data
+            doctor.email = form.email.data
+            doctor.degree = form.degree.data
+            doctor.speciality = form.speciality.data
+            doctor.experience = form.experience.data
+            doctor.description = form.description.data
+            db.session.commit()
+            flash('Doctor updated successfully!', 'success')
+            return redirect(url_for('admin_blueprint.doctors'))
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return redirect(url_for('admin_blueprint.doctors'))
+
+@blueprint.route('/delete/<int:id>', methods=['POST'])
+@login_required
+def delete_doctor(id):
+    try:
+        doctor = Doctors_profiles.query.get_or_404(id)
+        db.session.delete(doctor)
+        db.session.commit()
+        flash('Doctor deleted successfully!', 'success')
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return redirect(url_for('admin_blueprint.doctors'))
+
+#department
+@blueprint.route('/department', methods=['GET', 'POST'])
+@login_required
+def manage_department():
+    form = DepartmentForm()
+    page = request.args.get('page', 1, type=int)
+    # limit = request.args.get('limit', 10, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    departments = Department.query.paginate(page=page, per_page=per_page)  # Fetch all departments for display
+
+    if form.validate_on_submit():
+        if form.submit.data:  # Create new department
+            new_department = Department(
+                category=form.category.data,
+                description=form.description.data,
+                doctor_id=form.doctor_id.data
+            )
+            db.session.add(new_department)
+            db.session.commit()
+            flash('Department added successfully!', 'success')
+            return redirect(url_for('admin_blueprint.manage_department'))
+
+    return render_template('/admin/admin/department.html', form=form, departments=departments)
+
+@blueprint.route('/edit_department/<int:id>', methods=['GET', 'POST'])
+@login_required
+def edit_department(id):
+    department = Department.query.get_or_404(id)
+    page = request.args.get('page', 1, type=int)
+    # limit = request.args.get('limit', 10, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    departments = Department.query.paginate(page=page, per_page=per_page)  # Fetch all departments for display
+
+    form = DepartmentForm(obj=department)
+
+    if form.validate_on_submit():
+        department.category = form.category.data
+        department.description = form.description.data
+        department.doctor_id = form.doctor_id.data
+        db.session.commit()
+        flash('Department updated successfully!', 'success')
+        return redirect(url_for('admin_blueprint.manage_department'))
+    return render_template('/admin/admin/department.html', form=form, departments=departments, department=department)
+
+
+@blueprint.route('/delete_department/<int:id>', methods=['GET', 'POST'])
+@login_required
+def delete_department(id):
+    department = Department.query.get_or_404(id)
+
+    db.session.delete(department)
+    db.session.commit()
+    flash('Department deleted successfully!', 'success')
+    return redirect(url_for('admin_blueprint.manage_department'))
 

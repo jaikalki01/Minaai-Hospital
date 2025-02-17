@@ -46,7 +46,7 @@ def login():
         # Locate user
         user = Users.query.filter(
             Users.username == username,
-            or_(Users.access == ACCESS['super_admin'], Users.access == ACCESS['employee'])
+            or_(Users.access == ACCESS['super_admin'], Users.access == ACCESS['admin'])
         ).first()
         # Check the password
         if user and verify_pass(password, user.password):
