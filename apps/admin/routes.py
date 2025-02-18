@@ -768,3 +768,63 @@ def delete_department(id):
     flash('Department deleted successfully!', 'success')
     return redirect(url_for('admin_blueprint.manage_department'))
 
+# Cashless
+@blueprint.route('/cashless')
+@login_required
+def cashless():
+    page = request.args.get('page', 1, type=int)
+    # limit = request.args.get('limit', 10, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    cashless = Cashless.query.paginate(page=page, per_page=per_page)
+    form = CashlessForm()
+    return render_template('/admin/admin/cashless.html', cashless=cashless, form=form)
+
+@blueprint.route('/add_cashless', methods=[ 'POST'])
+@login_required
+def add_cashless():
+    form = CashlessForm()
+    try:
+        if form.validate_on_submit():
+            cashless = Cashless(
+                company_name=form.company_name.data,
+                links=form.links.data,
+                description=form.description.data,
+                user_id=current_user.id
+            )
+            db.session.add(cashless)
+            db.session.commit()
+            flash('Cashless added successfully!', 'success')
+            return redirect(url_for('admin_blueprint.cashless'))
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return render_template('/admin/admin/cashless.html', cashless=cashless, form=form)
+
+@blueprint.route('/edit_cashless/<int:id>', methods=['GET', 'POST'])
+@login_required
+def edit_cashless(id):
+    cashless =Cashless.query.get_or_404(id)
+    form = CashlessForm(obj=cashless)
+    try:
+        if form.validate_on_submit():
+            cashless.company_name = form.company_name.data
+            cashless.links = form.links.data
+            cashless.description = form.description.data
+            db.session.commit()
+            flash('Cashless updated successfully!', 'success')
+            return redirect(url_for('admin_blueprint.cashless'))
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return redirect(url_for('admin_blueprint.cashless'))
+
+@blueprint.route('/delete_cashless/<int:id>', methods=['POST'])
+@login_required
+def delete_cashless(id):
+    try:
+        cashless = Cashless.query.get_or_404(id)
+        db.session.delete(cashless)
+        db.session.commit()
+        flash('Cashless deleted successfully!', 'success')
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return redirect(url_for('admin_blueprint.cashless'))
+
