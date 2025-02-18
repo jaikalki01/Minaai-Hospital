@@ -30,7 +30,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="formModalLabel">Add Details</h5>
+                <h5 class="modal-title" id="formModalLabel">Add Department</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -55,7 +55,7 @@
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        {{ form.submit(class="btn btn-success") }}
+{{ form.submit(class="btn btn-success text-white") }}
                     </div>
                 </form>
             </div>
@@ -70,7 +70,7 @@
     </div>
     <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
         <button type="submit" class="btn btn-primary">Search</button>
-     <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#formModal">
+     <button type="button" class="btn btn-success text-white" data-bs-toggle="modal" data-bs-target="#formModal">
    Add Department
 </button>
     </div>
@@ -128,7 +128,7 @@
                         {{ form.doctor_id(class="form-control") }}
                     </div>
 
-                    <button type="submit" class="btn btn-success">Save Changes</button>
+                    <button type="submit" class="btn btn-success text-white">Save Changes</button>
                 </form>
             </div>
         </div>

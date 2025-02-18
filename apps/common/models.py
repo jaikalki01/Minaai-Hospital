@@ -257,7 +257,6 @@ class Cashless(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     company_name = db.Column(db.String(128), unique=True, nullable=False)
     links = db.Column(db.String(256), nullable=False)  # Removed unique=True
-    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
     description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
 

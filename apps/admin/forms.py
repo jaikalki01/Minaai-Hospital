@@ -238,7 +238,6 @@ class AssignRoleForm(FlaskForm):
     submit = SubmitField('Assign Role')
 
 # Admin forms start from here
-
 class DoctorForm(FlaskForm):
     name = StringField('Doctor Name', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
@@ -260,3 +259,9 @@ class DepartmentForm(FlaskForm):
     def __init__(self, *args, **kwargs):
         super(DepartmentForm, self).__init__(*args, **kwargs)
         self.doctor_id.choices = [(doc.id, doc.name) for doc in Doctors_profiles.query.all()]  # Populate doctor dropdown
+
+class CashlessForm(FlaskForm):
+    company_name = StringField('Cashless Name', validators=[DataRequired()])
+    links = StringField('links', validators=[DataRequired()])
+    description = TextAreaField('Description')
+    submit = SubmitField('Submit')
