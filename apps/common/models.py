@@ -22,9 +22,8 @@ ACCESS = {
 
     'super_admin': 1,
 
-    'b2b': 2,
-    'merchant': 3,
-    'employee': 4,
+    'admin': 2,
+
 
 
 
@@ -65,88 +64,17 @@ class Users(db.Model, UserMixin):
     #new_expanse = db.relationship("Expense", backref="user", lazy=True)
     #roles = db.relationship('Role', secondary=user_roles, backref='users')  # Kept backref only here
     roles = db.relationship('Role', secondary=user_roles, lazy='dynamic', overlaps="users")
-
-
-
-# # doctors table
-# class Doctorstable(db.Model, UserMixin):
-#     __tablename__ = 'doctorstable'
-#
-#     id = db.Column(db.Integer, primary_key=True)
-#     name = db.Column(db.String(64), unique=True, nullable=False)
-#     email = db.Column(db.String(64), unique=True, nullable=False)
-#     degree = db.Column(db.String(64), nullable=False)
-#     speciality = db.Column(db.String(64), nullable=False)
-#     experience = db.Column(db.Integer, nullable=False)
-#     description = db.Column(db.String(256), nullable=True)
-#     user_id = db.Column(db.Integer, unique=True, nullable=False)
-#
-# # department table
-# class Department(db.Model, UserMixin):
-#     __tablename__ = 'department'
-#
-#     id = db.Column(db.Integer, primary_key=True)
-#     category = db.Column(db.String(64), unique=True, nullable=False)
-#     description = db.Column(db.String(256), nullable=True)
-#
-#     # Foreign key relationship with doctors table
-#     doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=True)
-#
-#     # Define relationship
-#     doctor = db.relationship('Doctorstable', backref='department', lazy=True)
-#
-# # Cashless table
-# class Cashless(db.Model, UserMixin):
-#     __tablename__ = 'cashless'
-#
-#     id = db.Column(db.Integer, primary_key=True)
-#     company_name = db.Column(db.String(128), unique=True, nullable=False)
-#     links = db.Column(db.String(256), nullable=False)  # Removed unique=True
-#     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-#     description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
-#
-# # Testimonial table
-# class Testimonial(db.Model, UserMixin):  # Fixed class name
-#     __tablename__ = 'testimonial'  # Fixed table name
-#
-#     id = db.Column(db.Integer, primary_key=True)
-#     patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
-#     review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
-#     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-#     user_id = db.Column(db.Integer, nullable=False)  # Foreign key
-#
-# # Appointment table
-# class Appointment(db.Model, UserMixin):
-#     __tablename__ = 'appointment'
-#
-#     id = db.Column(db.Integer, primary_key=True)  # Added unique ID
-#     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)  # Foreign key for department
-#     doctor_id = db.Column(db.Integer, db.ForeignKey('doctorstable.id'), nullable=False)  # Foreign key for doctor
-#     visited_before = db.Column(db.Boolean, nullable=False, default=False)  # Boolean value
-#     date = db.Column(db.DateTime, nullable=False)  # DateTime for appointment date
-#     patient_name = db.Column(db.String(128), nullable=False)  # Fixed spelling & changed type
-#     patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
-#     patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
-#     message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
-#     user_id = db.Column(db.Integer, nullable=True)  # Foreign key for user
-#
-#     # Relationships
-#     #department = db.relationship('Department', backref='appointments', lazy=True)
-#     #doctor = db.relationship('Doctorstable', backref='appointments', lazy=True)
-#     #user = db.relationship('User', backref='appointments', lazy=True)
-
-
-
+    user_doctors = db.relationship("Doctors_profiles", back_populates='user', lazy=True)
+    cashless = db.relationship("Cashless", backref="users", lazy=True)
+    testimonial = db.relationship("Testimonial", backref="users", lazy=True)
+    appointment = db.relationship("Appointment", back_populates="user", lazy=True)
+    #new_phonebook = db.relationship("Phonebook", backref="user_phonebook", lazy=True)
     def is_super_admin(self):
             return self.access == ACCESS['super_admin']
 
-    def is_b2b(self):
-        return self.access == ACCESS['b2b']
-    def is_merchant(self):
-        return self.access == ACCESS['merchant']
+    def is_admin(self):
+        return self.access == ACCESS['admin']
 
-    def is_employee(self):
-        return self.access == ACCESS['employee']
 
     def allowed(self, access_level):
         return self.access >= access_level
@@ -179,30 +107,6 @@ class Users(db.Model, UserMixin):
 
     def __repr__(self):
         return str(self.username)
-
-    def get_associated_merchants(self):
-        if self.is_b2b():
-            current_user_token = self.user_token
-            return Users.query.filter(Users.ref.contains(current_user_token)).limit(7).all()
-        return []
-
-
-
-
-    def get_merchants_count(self):
-        if self.is_b2b():
-            current_user_token = self.user_token
-            return Users.query.filter(Users.ref.contains(current_user_token)).count()
-        return []
-
-
-
-    def get_associated_merchants_all(self):
-        if self.is_b2b():
-            current_user_token = self.user_token
-            return Users.query.filter(Users.ref.contains(current_user_token)).all()
-        return []
-
 
     def has_permission(self, permission_name):
         """Check if the user has a specific permission"""
@@ -275,6 +179,7 @@ class CallbackRequest(db.Model):
     subject = db.Column(db.String(100), nullable=False)
     message = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
 
 
 class UserKycDocs(db.Model):
@@ -317,20 +222,72 @@ class OAuth(OAuthConsumerMixin, db.Model):
     user = db.relationship(Users)
 
 
-"""
-class B2BMerchantMapping(db.Model):
-    __tablename__ = 'b2b_merchant_mapping'
+# Admin data tables start form here
+# doctors table
+class Doctors_profiles(db.Model):
+    __tablename__ = 'doctors_profiles'
 
     id = db.Column(db.Integer, primary_key=True)
-    b2b_user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)
-    merchant_user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)
+    name = db.Column(db.String(64), unique=False, nullable=False)
+    email = db.Column(db.String(64), unique=True, nullable=False)
+    degree = db.Column(db.String(64), nullable=False)
+    speciality = db.Column(db.String(64), nullable=False)
+    experience = db.Column(db.Integer, nullable=False)
+    description = db.Column(db.String(256), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
+    department = db.relationship("Department", back_populates="doctors", lazy=True)
+    appointment = db.relationship("Appointment", back_populates = "doctors", lazy=True)
+    user = db.relationship('Users', back_populates='user_doctors')
 
-    b2b_user = db.relationship("Users", foreign_keys=[b2b_user_id], backref="mapped_merchants")
-    merchant_user = db.relationship("Users", foreign_keys=[merchant_user_id], backref="b2b_mapped_to")
+# department table
+class Department(db.Model):
+    __tablename__ = 'department'
 
-    def __repr__(self):
-        return f"B2B User {self.b2b_user.username} -> Merchant {self.merchant_user.username}"""
+    id = db.Column(db.Integer, primary_key=True)
+    category = db.Column(db.String(64), unique=True, nullable=False)
+    description = db.Column(db.String(256), nullable=True)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=True)
+    appointment = db.relationship("Appointment", back_populates="department")
+    doctors = db.relationship('Doctors_profiles', back_populates ='department')
 
+# Cashless table
+class Cashless(db.Model):
+    __tablename__ = 'cashless'
+
+    id = db.Column(db.Integer, primary_key=True)
+    company_name = db.Column(db.String(128), unique=True, nullable=False)
+    links = db.Column(db.String(256), nullable=False)  # Removed unique=True
+    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
+    description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
+
+# Testimonial table
+class Testimonial(db.Model):  # Fixed class name
+    __tablename__ = 'testimonial'  # Fixed table name
+
+    id = db.Column(db.Integer, primary_key=True)
+    patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
+    review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
+    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
+
+# Appointment table
+class Appointment(db.Model):
+    __tablename__ = 'appointment'
+
+    id = db.Column(db.Integer, primary_key=True)  # Added unique ID
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)  # Foreign key for department
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=False)  # Foreign key for doctor
+    visited_before = db.Column(db.Boolean, nullable=False, default=False)  # Boolean value
+    date = db.Column(db.DateTime, nullable=False)  # DateTime for appointment date
+    patient_name = db.Column(db.String(128), nullable=False)  # Fixed spelling & changed type
+    patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
+    patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
+    message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
+    department = db.relationship('Department', back_populates = "appointment")
+    doctors = db.relationship('Doctors_profiles',back_populates = "appointment", lazy=True)
+    user = db.relationship('Users', back_populates='appointment')
 
 @login_manager.user_loader
 def user_loader(id):

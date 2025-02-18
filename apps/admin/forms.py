@@ -1,15 +1,19 @@
+from wtforms.fields.numeric import IntegerField
 from wtforms.fields.simple import TextAreaField
 from wtforms.validators import DataRequired, Length, ValidationError, NumberRange, InputRequired, Regexp
 
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SelectField, SubmitField, DateField, FloatField
 from wtforms.validators import DataRequired, Email, ValidationError
-from apps.common.models import  UserPin, hash_pin, ACCESS, Users  # Your User model
+from apps.common.models import *  # Your User model
 import uuid
 import re
 from wtforms.validators import Optional
 #from apps.authentication.util import *
 from datetime import datetime
+from wtforms_sqlalchemy.fields import QuerySelectMultipleField
+
+
 
 class PinForm(FlaskForm):
     pin = PasswordField('Enter your 6-digit PIN', validators=[
@@ -197,11 +201,6 @@ class PasswordForm(FlaskForm):
         if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password_data):
             raise ValidationError('Password must contain at least one special character.')
 
-
-
-
-
-
 class UserDetailsForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
@@ -237,3 +236,27 @@ class AssignRoleForm(FlaskForm):
     user_id = SelectField('User', coerce=int, validators=[DataRequired()])
     role_id = SelectField('Role', coerce=int, validators=[DataRequired()])
     submit = SubmitField('Assign Role')
+
+# Admin forms start from here
+
+class DoctorForm(FlaskForm):
+    name = StringField('Doctor Name', validators=[DataRequired()])
+    email = StringField('Email', validators=[DataRequired(), Email()])
+    degree = StringField('Degree', validators=[DataRequired()])
+    speciality = StringField('Speciality', validators=[DataRequired()])
+    experience = IntegerField('Experience (years)', validators=[DataRequired()])
+    description = TextAreaField('Description')
+    submit = SubmitField('Submit')
+
+class DepartmentForm(FlaskForm):
+    category = StringField('Department Category', validators=[DataRequired(), Length(min=2, max=64)])
+    description = TextAreaField('Description', validators=[Length(max=256)])
+    doctor_id = SelectField('Select Doctor', coerce=int, validators=[DataRequired()])  # Dropdown field
+
+    submit = SubmitField('Save')
+    edit = SubmitField('Edit')
+
+
+    def __init__(self, *args, **kwargs):
+        super(DepartmentForm, self).__init__(*args, **kwargs)
+        self.doctor_id.choices = [(doc.id, doc.name) for doc in Doctors_profiles.query.all()]  # Populate doctor dropdown
