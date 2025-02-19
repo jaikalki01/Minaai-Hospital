@@ -1,5 +1,6 @@
+from wtforms.fields.datetime import DateTimeField
 from wtforms.fields.numeric import IntegerField
-from wtforms.fields.simple import TextAreaField
+from wtforms.fields.simple import TextAreaField, BooleanField
 from wtforms.validators import DataRequired, Length, ValidationError, NumberRange, InputRequired, Regexp
 
 from flask_wtf import FlaskForm
@@ -257,6 +258,17 @@ class DepartmentForm(FlaskForm):
     description = TextAreaField('Description', validators=[Length(max=256)])
     submit = SubmitField('Save')
     edit = SubmitField('Edit')
+
+class AppointmentForm(FlaskForm):
+    department_id = SelectField('Department', coerce=int, validators=[DataRequired()])
+    doctor_id = SelectField('Doctor', coerce=int, validators=[DataRequired()])
+    visited_before = BooleanField('Visited Before')
+    date = DateTimeField('Appointment Date', format='%Y-%m-%d %H:%M', validators=[DataRequired()])
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    patient_email = StringField('Patient Email', validators=[DataRequired(), Email()])
+    patient_phone = StringField('Patient Phone', validators=[DataRequired()])
+    message = StringField('Message')
+    submit = SubmitField('Book Appointment')
 
 class CashlessForm(FlaskForm):
     company_name = StringField('Cashless Name', validators=[DataRequired()])

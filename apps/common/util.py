@@ -9,7 +9,7 @@ import binascii
 import random
 from functools import wraps
 
-from flask import flash, redirect, url_for
+from flask import flash, redirect, url_for, jsonify
 from flask_login import current_user
 
 #from apps.admin.forms import *
@@ -91,3 +91,31 @@ def generate_math_problem(_):
     num2 = random.randint(1, 10)
     correct_answer = num1 + num2
     return {"num1": num1, "num2": num2, "correct_answer": correct_answer}
+
+
+import logging
+
+
+# Configure Logging
+logging.basicConfig(level=logging.DEBUG)
+
+# Functions to fetch data with debugging
+async def get_doctors():
+    """Fetch all doctors asynchronously and return as a list of dictionaries."""
+    doctors = await db.session.execute(db.select(Doctors_profiles))
+    doctors_list = [{"id": doctor.id, "name": doctor.name} for doctor in doctors.scalars()]
+
+    print("Doctors List:", doctors_list)  # Debugging print
+    return doctors_list
+
+def get_departments():
+    """Fetch all departments and return as a list of dictionaries."""
+    departments = Department.query.all()
+    department_list = [{"id": dept.id, "category": dept.category} for dept in departments]
+    print("Fetched Departments:", department_list)  # Debug print
+    logging.debug(f"Fetched Departments: {department_list}")  # Logging for more persistent tracking
+    return department_list
+
+# Registering the filters
+
+

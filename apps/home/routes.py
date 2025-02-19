@@ -8,9 +8,10 @@ from functools import wraps
 from flask import Flask, render_template, redirect, request, session, url_for, flash, jsonify
 from flask_login import login_user, current_user, login_required
 from apps import db
+from apps.common.util import get_doctors
 from apps.home import blueprint
 from apps.home.forms import *
-from apps.common.models import CallbackRequest, Role, Permission
+from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment
 from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
@@ -59,7 +60,7 @@ def route_default():
     except TemplateNotFound:
         # Debug log (optional)
         # print(f"Template not found for default route")
-        return render_template('minaai/404.html'), 404
+        return render_template('minaai/404.html' ), 404
     except Exception as e:
         # Debug log (optional)
         # print(f"Error occurred: {e}")
@@ -184,4 +185,63 @@ def get_segment(request):
         return segment
     except:
         return None
+
+@blueprint.route('/get_doctors', methods=['GET'])
+def get_doctors():
+    """Fetch all doctors and return their id and name."""
+    doctors = Doctors_profiles.query.all()
+    doctor_list = [{"id": doctor.id, "name": doctor.name, "department":doctor.department.category} for doctor in doctors]
+    print("Doctor List:", doctor_list)  # Debugging print
+    return jsonify(doctor_list)
+
+@blueprint.route('/get_departments', methods=['GET'])
+def get_departments():
+    """Fetch all departments and return for dropdown selection."""
+    departments = Department.query.all()
+    department_list = [{"id": dept.id, "category": dept.category} for dept in departments]
+    print("Department List:", department_list)  # Debugging print
+    return jsonify(department_list)
+@blueprint.route('/submit_appointment', methods=['POST'])
+
+def submit_appointment():
+    """Handle appointment form submission."""
+
+    # Get form data
+    department_id = request.form.get('department')
+    doctor_id = request.form.get('doctor')
+    visited_before = True
+    date = request.form.get('date')
+    name = request.form.get('name')
+    email = request.form.get('email')
+    phone = request.form.get('phone')
+    message = request.form.get('message')
+    math_answer = request.form.get('math_answer')
+    correct_answer = request.form.get('correct_answer')
+
+    # Validate Math Problem
+    if str(math_answer) != str(correct_answer):
+        return jsonify({"status": "error", "message": "Math problem answer is incorrect!"})
+
+    # Create new Appointment object
+    new_appointment = Appointment(
+        department_id=department_id,
+        doctor_id=doctor_id,
+        visited_before=visited_before,
+        date=date,
+        patient_name=name,
+        patient_email=email,
+        patient_phone=phone,
+        message=message,
+        user_id=1
+    )
+
+    try:
+        # Save to database
+        db.session.add(new_appointment)
+        db.session.commit()
+        return jsonify({"status": "success", "message": "Appointment successfully scheduled!"})
+    except Exception as e:
+        print("Error saving appointment:", e)
+        db.session.rollback()
+        return jsonify({"status": "error", "message": "An error occurred. Please try again."})
 

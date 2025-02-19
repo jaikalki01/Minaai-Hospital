@@ -842,3 +842,86 @@ def delete_cashless(id):
         flash(f'Error: {str(e)}', 'danger')
     return redirect(url_for('admin_blueprint.cashless'))
 
+@blueprint.route('/appointments', methods=['GET'])
+@login_required
+def appointments():
+    """Fetch and display all appointments in the admin panel."""
+    appointments = Appointment.query.all()
+    appointment_list = []
+
+    for appt in appointments:
+        # Get department and doctor names
+        department = Department.query.get(appt.department_id)
+        doctor = Doctors_profiles.query.get(appt.doctor_id)
+
+        appointment_list.append({
+            "id": appt.id,
+            "patient_name": appt.patient_name,
+            "patient_email": appt.patient_email,
+            "patient_phone": appt.patient_phone,
+            "date": appt.date.strftime("%Y-%m-%d"),
+            "time": appt.date.strftime("%H:%M"),
+            "visited_before": "Yes" if appt.visited_before else "No",
+            "department": department.category if department else "N/A",
+            "doctor_name": doctor.name if doctor else "N/A",
+            "description": appt.message
+        })
+
+    return render_template('admin/admin/appointment.html', appointments=appointment_list, form=AppointmentForm())
+
+
+@blueprint.route('/add_appointment', methods=['GET', 'POST'])
+def add_appointment():
+    form = AppointmentForm()
+
+    # Load departments and doctors for dropdowns
+    form.department_id.choices = [(d.id, d.name) for d in Department.query.all()]
+    form.doctor_id.choices = [(d.id, d.name) for d in Doctors_profiles.query.all()]
+
+    if form.validate_on_submit():
+        new_appointment = Appointment(
+            department_id=form.department_id.data,
+            doctor_id=form.doctor_id.data,
+            visited_before=form.visited_before.data,
+            date=form.date.data,
+            patient_name=form.patient_name.data,
+            patient_email=form.patient_email.data,
+            patient_phone=form.patient_phone.data,
+            message=form.message.data,
+            user_id=current_user.id  # Assuming user is logged in
+        )
+        db.session.add(new_appointment)
+        db.session.commit()
+        flash('Appointment added successfully!', 'success')
+        return redirect(url_for('admin_blueprint.appointments'))
+
+    return render_template('admin/appointment.html', form=form)
+
+
+@blueprint.route('/edit_appointment/<int:id>', methods=['POST'])
+@login_required
+def edit_appointment(id):
+    """Edit an appointment by ID."""
+    appointment = Appointment.query.get_or_404(id)
+
+    # Update appointment details from form data
+    appointment.patient_name = request.form['patient_name']
+    appointment.doctor_id = request.form['doctor_name']
+    appointment.date = request.form['date']
+    appointment.message = request.form.get('description', '')
+
+    db.session.commit()
+    flash('Appointment updated successfully!', 'success')
+
+    return redirect(url_for('admin_blueprint.appointments'))
+
+
+@blueprint.route('/delete_appointment/<int:id>', methods=['POST'])
+@login_required
+def delete_appointment(id):
+    """Delete an appointment by ID."""
+    appointment = Appointment.query.get_or_404(id)
+    db.session.delete(appointment)
+    db.session.commit()
+    flash('Appointment deleted successfully!', 'success')
+    return redirect(url_for('admin_blueprint.appointments'))

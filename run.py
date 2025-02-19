@@ -10,7 +10,7 @@ from   sys import exit
 
 from apps.config import config_dict
 from apps import create_app, db
-from apps.common.util import generate_math_problem
+from apps.common.util import generate_math_problem, get_doctors,get_departments
 # WARNING: Don't run with debug turned on in production!
 DEBUG = (os.getenv('DEBUG', 'False') == 'True')
 
@@ -38,6 +38,9 @@ if DEBUG:
     app.logger.info('ASSETS_ROOT      = ' + app_config.ASSETS_ROOT )
 
 app.jinja_env.filters['math_problem'] = generate_math_problem
+app.jinja_env.filters['get_doctors'] = lambda _: get_doctors
+
+app.jinja_env.filters['get_departments'] = lambda _: get_departments
 
 if __name__ == "__main__":
     app.run(debug=True)

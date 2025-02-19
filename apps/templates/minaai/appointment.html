@@ -27,9 +27,6 @@
 				</div>	<!-- End container -->
 			</div>	<!-- END BREADCRUMB -->
 
-
-
-
 			<!-- APPOINTMENT PAGE
 			============================================= -->
 			<div id="appointment-page" class="wide-60 appointment-page-section division">
@@ -45,82 +42,150 @@
 								<h3 class="h3-md steelblue-color">Book an Appointment</h3>
 
 								<!-- APPOINTMENT FORM -->
-								<div id="appointment-form-holder" class="text-center">
+								 {% set math = ''|math_problem %}
+
+
+								<div  class="text-center">
 									<form name="appointmentform" class="row appointment-form">
 
-										<!-- Form Select -->
-						                <div id="input-department" class="col-md-12 input-department">
-						                    <select id="inlineFormCustomSelect1" name="department" class="custom-select department" required>
-						                        <option value="">Select Department</option>
-						                      	<option>Pediatrics Department</option>
-						                      	<option>Neurology Department</option>
-						                      	<option>Haematology Department</option>
-						                      	<option>X-Ray Diagnostic Department</option>
-						                      	<option>Cardiology Department</option>
-						                      	<option>MRI Department</option>
-						                      	<option>Laboratory Services</option>
-						                      	<option>Other</option>
-						                    </select>
-						                </div>
+    <!-- Department Dropdown -->
 
-						                <!-- Form Select -->
-						                <div id="input-doctor" class="col-md-12 input-doctor">
-						                    <select id="inlineFormCustomSelect2" name="doctor" class="custom-select doctor" required>
-						                        <option value="">Select Doctor</option>
-						                      	<option>Jonathan Barnes D.M.</option>
-						                      	<option>Hannah Harper D.M.</option>
-						                      	<option>Matthew Anderson D.M.</option>
-						                      	<option>Megan Coleman D.M.</option>
-						                      	<option>Joshua Elledge D.M.</option>
-						                      	<option>Other</option>
-						                    </select>
-						                </div>
 
-						                 <!-- Form Select -->
-						                <div id="input-patient" class="col-md-12 input-patient">
-						                    <select id="inlineFormCustomSelect3" name="patient" class="custom-select patient" required>
-						                        <option value="">Have You Visited Us Before?*</option>
-												<option>New Patient</option>
-												<option>Returning Patient</option>
-												<option>Other</option>
-						                    </select>
-						                </div>
+    <!-- Doctor Dropdown -->
+    <div id="input-doctor" class="col-md-12 input-doctor">
+        <select id="inlineFormCustomSelect2" name="doctor" class="custom-select doctor" required>
+            <option value="">Select Doctor</option>
+        </select>
+    </div>
+										<div id="input-department" class="col-md-12 input-department">
+        <input id="inlineFormCustomSelect1" type="text" name="department" class="custom-select department" required>
 
-						                <!-- Contact Form Input -->
-						                <div id="input-date" class="col-lg-12">
-						                	<input id="datetimepicker" type="text" name="date" class="form-control date" placeholder="Appointment Date" required>
-						                </div>
 
-						                <!-- Contact Form Input -->
-						                <div id="input-name" class="col-lg-12">
-						                	<input type="text" name="name" class="form-control name" placeholder="Enter Your Name*" required>
-						                </div>
+    </div>
 
-						                <div id="input-email" class="col-lg-12">
-						                	<input type="text" name="email" class="form-control email" placeholder="Enter Your Email*" required>
-						                </div>
+    <!-- Patient Type -->
+    <div id="input-patient" class="col-md-12 input-patient">
+        <select id="inlineFormCustomSelect3" name="patient" class="custom-select patient" required>
+            <option value="">Have You Visited Us Before?*</option>
+            <option>New Patient</option>
+            <option>Returning Patient</option>
+            <option>Other</option>
+        </select>
+    </div>
 
-						                <div id="input-phone" class="col-lg-12">
-						                	<input type="tel" name="phone" class="form-control phone" placeholder="Enter Your Phone Number*" required>
-						                </div>
+    <!-- Appointment Date -->
+    <div id="input-date" class="col-lg-12">
+        <input id="datetimepicker" type="text" name="date" class="form-control date" placeholder="Appointment Date" required>
+    </div>
 
-						                <div id="input-message" class="col-lg-12 input-message">
-						                	<textarea class="form-control message" name="message" rows="6" placeholder="Your Message ..."></textarea>
-						                </div>
+    <!-- Name -->
+    <div id="input-name" class="col-lg-12">
+        <input type="text" name="name" class="form-control name" placeholder="Enter Your Name*" required>
+    </div>
 
-						                <!-- Contact Form Button -->
-						                <div class="col-lg-12 form-btn">
-						                	<button type="submit" class="btn btn-blue blue-hover submit">Request an Appointment</button>
-						                </div>
+    <!-- Email -->
+    <div id="input-email" class="col-lg-12">
+        <input type="text" name="email" class="form-control email" placeholder="Enter Your Email*" required>
+    </div>
 
-						                <!-- Contact Form Message -->
-						                <div class="col-lg-12 appointment-form-msg text-center">
-						                	<div class="sending-msg"><span class="loading"></span></div>
-						                </div>
+    <!-- Phone -->
+    <div id="input-phone" class="col-lg-12">
+        <input type="tel" name="phone" class="form-control phone" placeholder="Enter Your Phone Number*" required>
+    </div>
 
-					                </form>
+    <!-- Message -->
+    <div id="input-message" class="col-lg-12 input-message">
+        <textarea class="form-control message" name="message" rows="6" placeholder="Your Message ..."></textarea>
+    </div>
+
+    <!-- Math Problem for Anti-Spam -->
+    <div class="col-12">
+        <label for="mathProblem">Solve this problem to submit the form:</label>
+        <div id="mathProblem">
+            <strong>{{ math.num1 }} + {{ math.num2 }} = ?</strong>
+        </div>
+        <input type="number" name="math_answer" class="form-control" placeholder="Your Answer" required>
+        <input type="hidden" name="correct_answer" value="{{ math.correct_answer }}">
+    </div>
+
+    <!-- Submit Button -->
+    <div class="col-lg-12 form-btn">
+        <button type="submit" class="btn btn-blue blue-hover submit">Request an Appointment</button>
+    </div>
+
+    <!-- Form Message -->
+    <div class="col-lg-12 appointment-form-msg text-center">
+        <div class="sending-msg"><span class="loading"></span></div>
+    </div>
+
+</form>
+
 
 								</div>	<!-- END APPOINTMENT FORM -->
+							<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // Load Departments
+
+
+    // Load Doctors
+ $(document).ready(function() {
+    // Load doctors and populate the dropdown
+    $.getJSON('/get_doctors', function(data) {
+        var doctorDropdown = $('#inlineFormCustomSelect2');
+        var departmentDropdown = $('#inlineFormCustomSelect1');
+
+        // Clear existing options
+        doctorDropdown.empty();
+        departmentDropdown.empty();
+
+        // Add default options
+        doctorDropdown.append('<option value="">Select Doctor</option>');
+        departmentDropdown.append('<option value="">Select Department</option>');
+
+        // Store department info for later use
+        var departmentMap = {};
+
+        // Populate doctor dropdown and collect department info
+        $.each(data, function(key, value) {
+            doctorDropdown.append('<option value="' + value.id + '" data-department="' + value.department + '">' + value.name + '</option>');
+            departmentMap[value.department] = value.department; // Store unique departments
+        });
+
+        // Populate department dropdown
+        $.each(departmentMap, function(key, value) {
+            departmentDropdown.append('<option value="' + key + '">' + value + '</option>');
+        });
+    });
+
+    // When a doctor is selected, auto-select the corresponding department
+    $('#inlineFormCustomSelect2').on('change', function() {
+        var selectedDoctor = $(this).find('option:selected');
+        var department = selectedDoctor.data('department');
+
+        if (department) {
+            $('#inlineFormCustomSelect1').val(department);
+        } else {
+            $('#inlineFormCustomSelect1').val('');
+        }
+    });
+});
+
+    // Submit Appointment Form
+    $('form[name="appointmentform"]').on('submit', function(e) {
+        e.preventDefault();
+        var formData = $(this).serialize();
+        $.post('/submit_appointment', formData, function(response) {
+            if (response.status === 'success') {
+                alert(response.message);
+                location.reload();
+            } else {
+                alert(response.message);
+            }
+        });
+    });
+</script>
+
+
 				 			</div>
 				 		</div>	<!-- END SERVICE DETAILS -->
 
