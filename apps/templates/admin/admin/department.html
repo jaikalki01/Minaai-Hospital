@@ -48,10 +48,7 @@
                         {{ form.description(rows=4, cols=30, class="form-control") }}
                     </div>
 
-                    <div class="mb-3">
-                        {{ form.doctor_id.label }}<br>
-                        {{ form.doctor_id(class="form-control") }}
-                    </div>
+
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -83,7 +80,6 @@
                     <th>ID</th>
                     <th>Category</th>
                     <th>Description</th>
-                    <th>Doctor Name</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -93,7 +89,6 @@
                     <td>{{ loop.index }}</td>
                     <td>{{ department.category }}</td>
                     <td>{{ department.description }}</td>
-                     <td>{{ department.doctors.name }}</td>
            <td>
 <!-- Trigger Edit Modal -->
 <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editDepartmentModal{{ department.id }}">Edit</button>
@@ -119,14 +114,9 @@
                     </div>
 
                     <div class="mb-3">
-                        {{ form.description.label }}<br>
-                        {{ form.description(rows=4, cols=30, class="form-control", value=department.description) }}
-                    </div>
-
-                    <div class="mb-3">
-                        {{ form.doctor_id.label }}<br>
-                        {{ form.doctor_id(class="form-control") }}
-                    </div>
+    <label for="description" class="form-label">Description</label>
+    <textarea class="form-control" id="description" name="description">{{ department.description or '' }}</textarea>
+</div>
 
                     <button type="submit" class="btn btn-success text-white">Save Changes</button>
                 </form>

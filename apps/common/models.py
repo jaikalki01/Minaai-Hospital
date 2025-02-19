@@ -166,10 +166,6 @@ class UserContact(db.Model):
     c_markup_payout = db.Column(db.Float, nullable=False, default=0.5)  # Default markup for 'c'
     b_markup_payout = db.Column(db.Float, nullable=False, default=0.5)  # Default markup for 'b'
 
-
-
-
-
 class CallbackRequest(db.Model):
     __tablename__ = 'CallbackRequest'
     id = db.Column(db.Integer, primary_key=True)
@@ -228,27 +224,38 @@ class Doctors_profiles(db.Model):
     __tablename__ = 'doctors_profiles'
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(64), unique=False, nullable=False)
-    email = db.Column(db.String(64), unique=True, nullable=False)
-    degree = db.Column(db.String(64), nullable=False)
-    speciality = db.Column(db.String(64), nullable=False)
+    name = db.Column(db.Text, nullable=False)
+    email = db.Column(db.String(200), unique=True, nullable=False)
+    degree = db.Column(db.Text, nullable=False)
+    speciality = db.Column(db.Text, nullable=False)
     experience = db.Column(db.Integer, nullable=False)
-    description = db.Column(db.String(256), nullable=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
-    department = db.relationship("Department", back_populates="doctors", lazy=True)
-    appointment = db.relationship("Appointment", back_populates = "doctors", lazy=True)
-    user = db.relationship('Users', back_populates='user_doctors')
+    description = db.Column(db.Text, nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)
 
-# department table
+    # Foreign key to Department table
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)
+
+    # Relationships
+    user = db.relationship('Users', back_populates='user_doctors')
+    department = db.relationship('Department', back_populates='doctors')  # ✅ Add this
+    appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
+
+
 class Department(db.Model):
     __tablename__ = 'department'
 
     id = db.Column(db.Integer, primary_key=True)
-    category = db.Column(db.String(64), unique=True, nullable=False)
-    description = db.Column(db.String(256), nullable=True)
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=True)
-    appointment = db.relationship("Appointment", back_populates="department")
-    doctors = db.relationship('Doctors_profiles', back_populates ='department')
+    category = db.Column(db.String(200), unique=True, nullable=False)
+    description = db.Column(db.Text, nullable=True)
+
+    # Relationship with doctors
+    doctors = db.relationship('Doctors_profiles', back_populates='department', lazy=True)
+
+    # ✅ Add this relationship to fix the error
+    appointments = db.relationship("Appointment", back_populates="department")  # Fixed ✅
+
+
+
 
 # Cashless table
 class Cashless(db.Model):
@@ -270,23 +277,25 @@ class Testimonial(db.Model):  # Fixed class name
     image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
 
-# Appointment table
 class Appointment(db.Model):
     __tablename__ = 'appointment'
 
-    id = db.Column(db.Integer, primary_key=True)  # Added unique ID
-    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)  # Foreign key for department
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=False)  # Foreign key for doctor
-    visited_before = db.Column(db.Boolean, nullable=False, default=False)  # Boolean value
-    date = db.Column(db.DateTime, nullable=False)  # DateTime for appointment date
-    patient_name = db.Column(db.String(128), nullable=False)  # Fixed spelling & changed type
-    patient_email = db.Column(db.String(128), nullable=False)  # Fixed spelling & removed unique=True
-    patient_phone = db.Column(db.String(20), nullable=False)  # Phone numbers don't need to be unique
-    message = db.Column(db.String(512), nullable=True)  # Increased length & removed unique=True
-    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
-    department = db.relationship('Department', back_populates = "appointment")
-    doctors = db.relationship('Doctors_profiles',back_populates = "appointment", lazy=True)
+    id = db.Column(db.Integer, primary_key=True)
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=False)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=False)
+    visited_before = db.Column(db.Boolean, nullable=False, default=False)
+    date = db.Column(db.DateTime, nullable=False)
+    patient_name = db.Column(db.String(128), nullable=False)
+    patient_email = db.Column(db.String(128), nullable=False)
+    patient_phone = db.Column(db.String(20), nullable=False)
+    message = db.Column(db.String(512), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)
+
+    # ✅ Match the name to `appointments` in Department
+    department = db.relationship('Department', back_populates="appointments")  # Fixed ✅
+    doctors = db.relationship('Doctors_profiles', back_populates="appointment", lazy=True)
     user = db.relationship('Users', back_populates='appointment')
+
 
 @login_manager.user_loader
 def user_loader(id):
