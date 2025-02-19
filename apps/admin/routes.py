@@ -646,24 +646,34 @@ def change_user_password():
                           )
 
 #Admin page for minaai start from here
-
-
-@blueprint.route('/doctors')
+@blueprint.route('/doctors', methods=["GET", 'POST'])
 @login_required
 def doctors():
     page = request.args.get('page', 1, type=int)
-    # limit = request.args.get('limit', 10, type=int)
     per_page = request.args.get('per_page', 10, type=int)
-    doctors = Doctors_profiles.query.paginate(page=page, per_page=per_page)
-    form = DoctorForm()
-    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form)
 
-@blueprint.route('/add_doctor', methods=[ 'POST'])
-@login_required
-def add_doctor():
+    # ✅ Fetch doctors with department names
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.email,
+            Doctors_profiles.degree,
+            Doctors_profiles.speciality,
+            Doctors_profiles.experience,
+            Doctors_profiles.description,
+            Doctors_profiles.department_id,  # ✅ Fetch department ID
+            Department.category.label("department_name"),
+        )
+        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        .paginate(page=page, per_page=per_page)
+    )
+
     form = DoctorForm()
-    try:
-        if form.validate_on_submit():
+    form.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]  # ✅ Populate choices
+
+    if form.validate_on_submit():
+        try:
             doctor = Doctors_profiles(
                 name=form.name.data,
                 email=form.email.data,
@@ -671,34 +681,41 @@ def add_doctor():
                 speciality=form.speciality.data,
                 experience=form.experience.data,
                 description=form.description.data,
-                user_id=current_user.id
+                user_id=current_user.id,
+                department_id=form.department_id.data
             )
             db.session.add(doctor)
             db.session.commit()
             flash('Doctor added successfully!', 'success')
             return redirect(url_for('admin_blueprint.doctors'))
-    except Exception as e:
-        flash(f'Error: {str(e)}', 'danger')
-    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form)
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
 
-@blueprint.route('/edit/<int:id>', methods=['GET', 'POST'])
+    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, departments=Department.query.all())
+
+@blueprint.route('/edit/<int:id>', methods=['POST'])
 @login_required
 def edit_doctor(id):
     doctor = Doctors_profiles.query.get_or_404(id)
     form = DoctorForm(obj=doctor)
-    try:
-        if form.validate_on_submit():
+
+    # ✅ Populate departments dynamically
+    form.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]
+
+    if form.validate_on_submit():
+        try:
             doctor.name = form.name.data
             doctor.email = form.email.data
             doctor.degree = form.degree.data
             doctor.speciality = form.speciality.data
             doctor.experience = form.experience.data
             doctor.description = form.description.data
+            doctor.department_id = form.department_id.data
             db.session.commit()
             flash('Doctor updated successfully!', 'success')
-            return redirect(url_for('admin_blueprint.doctors'))
-    except Exception as e:
-        flash(f'Error: {str(e)}', 'danger')
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
+
     return redirect(url_for('admin_blueprint.doctors'))
 
 @blueprint.route('/delete/<int:id>', methods=['POST'])
@@ -728,7 +745,6 @@ def manage_department():
             new_department = Department(
                 category=form.category.data,
                 description=form.description.data,
-                doctor_id=form.doctor_id.data
             )
             db.session.add(new_department)
             db.session.commit()
@@ -751,12 +767,10 @@ def edit_department(id):
     if form.validate_on_submit():
         department.category = form.category.data
         department.description = form.description.data
-        department.doctor_id = form.doctor_id.data
         db.session.commit()
         flash('Department updated successfully!', 'success')
         return redirect(url_for('admin_blueprint.manage_department'))
     return render_template('/admin/admin/department.html', form=form, departments=departments, department=department)
-
 
 @blueprint.route('/delete_department/<int:id>', methods=['GET', 'POST'])
 @login_required

@@ -35,7 +35,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form method="POST" action="{{ url_for('admin_blueprint.add_doctor') }}">
+        <form method="POST" >
           {{ form.hidden_tag() }}
           <div class="mb-3">
             {{ form.name.label(class="form-label") }}
@@ -50,6 +50,10 @@
             {{ form.degree(class="form-control") }}
           </div>
           <div class="mb-3">
+          {{ form.department_id.label }}<br>
+          {{ form.department_id(class="form-control") }}
+          </div>
+          <div class="mb-3">
             {{ form.speciality.label(class="form-label") }}
             {{ form.speciality(class="form-control") }}
           </div>
@@ -61,13 +65,13 @@
             {{ form.description.label(class="form-label") }}
             {{ form.description(class="form-control") }}
           </div>
-      </div>
+
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                   <button type="submit" class="btn btn-success text-white">Add Doctor</button>
-
       </div>
         </form>
+          </div>
     </div>
   </div>
 </div>
@@ -92,18 +96,20 @@
                     <th>Name</th>
                     <th>Email</th>
                     <th>Degree</th>
+                    <th>Department</th>
                     <th>Speciality</th>
                     <th>Experience</th>
                     <th>Actions</th>
         </tr>
     </thead>
     <tbody>
-         {% for doctor in doctors %}
+         {% for doctor in doctors.items %}
         <tr>
                     <td>{{ loop.index }}</td>
                     <td>{{ doctor.name }}</td>
                     <td>{{ doctor.email }}</td>
                     <td>{{ doctor.degree }}</td>
+                    <td>{{ doctor.department_name}}</td>
                     <td>{{ doctor.speciality }}</td>
                     <td>{{ doctor.experience }} years</td>
            <td>
@@ -136,6 +142,18 @@
                                         <label for="degree" class="form-label">Degree</label>
                                         <input type="text" class="form-control" name="degree" value="{{ doctor.degree }}" required>
                                     </div>
+                               <div class="mb-3">
+    <label for="department" class="form-label">Department</label>
+    <select class="form-select" name="department_id" required>
+        <option value="" disabled>Select Department</option>
+        {% for department in departments %}
+            <option value="{{ department.id }}"
+                {% if doctor and doctor.department_id == department.id %}selected{% endif %}>
+                {{ department.category }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
                                     <div class="mb-3">
                                         <label for="speciality" class="form-label">Speciality</label>
                                         <input type="text" class="form-control" name="speciality" value="{{ doctor.speciality }}" required>
@@ -156,39 +174,35 @@
                     </div>
         {% endfor %}
          </tbody>
-
 </table>
-
-
-
    </div>
     <!-- Pagination Controls -->
-    <nav aria-label="User Pagination">
-        <ul class="pagination">
-            {% if doctors.has_prev %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=doctors.prev_num, per_page=users.per_page) }}">Previous</a>
-                </li>
-            {% endif %}
+<nav>
+    <ul class="pagination">
+        {% if doctors.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=doctors.prev_num) }}">Previous</a>
+        </li>
+        {% endif %}
 
-            {% for page_num in doctors.iter_pages() %}
-                {% if page_num %}
-                    <li class="page-item {% if doctors.page == page_num %}active{% endif %}">
-                        <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=page_num, per_page=doctors.per_page) }}">{{ page_num }}</a>
-                    </li>
-                {% endif %}
-            {% endfor %}
+        {% for page_num in doctors.iter_pages() %}
+        {% if page_num %}
+        <li class="page-item {% if page_num == doctors.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=page_num) }}">{{ page_num }}</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">...</span></li>
+        {% endif %}
+        {% endfor %}
 
-            {% if doctors.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=doctors.next_num, per_page=doctors.per_page) }}">Next</a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
+        {% if doctors.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin_blueprint.doctors', page=doctors.next_num) }}">Next</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
 </div>
-
-
 
 {% endblock content %}
 
