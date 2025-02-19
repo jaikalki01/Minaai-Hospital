@@ -240,7 +240,6 @@ class Doctors_profiles(db.Model):
     department = db.relationship('Department', back_populates='doctors')  # ✅ Add this
     appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
 
-
 class Department(db.Model):
     __tablename__ = 'department'
 
@@ -253,9 +252,6 @@ class Department(db.Model):
 
     # ✅ Add this relationship to fix the error
     appointments = db.relationship("Appointment", back_populates="department")  # Fixed ✅
-
-
-
 
 # Cashless table
 class Cashless(db.Model):

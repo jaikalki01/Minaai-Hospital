@@ -245,24 +245,18 @@ class DoctorForm(FlaskForm):
     speciality = StringField('Speciality', validators=[DataRequired()])
     experience = IntegerField('Experience (years)', validators=[DataRequired()])
     description = TextAreaField('Description')
-
     department_id = SelectField('Select Department', coerce=int, validators=[DataRequired()])  # ✅ Corrected
-
     submit = SubmitField('Submit')
 
     def __init__(self, *args, **kwargs):
         super(DoctorForm, self).__init__(*args, **kwargs)
         self.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]  # ✅ Populate departments correctly
 
-
-
 class DepartmentForm(FlaskForm):
     category = StringField('Department Category', validators=[DataRequired(), Length(min=2, max=64)])
     description = TextAreaField('Description', validators=[Length(max=256)])
     submit = SubmitField('Save')
     edit = SubmitField('Edit')
-
-
 
 class CashlessForm(FlaskForm):
     company_name = StringField('Cashless Name', validators=[DataRequired()])

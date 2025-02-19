@@ -646,8 +646,6 @@ def change_user_password():
                           )
 
 #Admin page for minaai start from here
-
-
 @blueprint.route('/doctors', methods=["GET", 'POST'])
 @login_required
 def doctors():
@@ -695,8 +693,6 @@ def doctors():
 
     return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, departments=Department.query.all())
 
-
-
 @blueprint.route('/edit/<int:id>', methods=['POST'])
 @login_required
 def edit_doctor(id):
@@ -721,9 +717,6 @@ def edit_doctor(id):
             flash(f'Error: {str(e)}', 'danger')
 
     return redirect(url_for('admin_blueprint.doctors'))
-
-
-
 
 @blueprint.route('/delete/<int:id>', methods=['POST'])
 @login_required
@@ -778,7 +771,6 @@ def edit_department(id):
         flash('Department updated successfully!', 'success')
         return redirect(url_for('admin_blueprint.manage_department'))
     return render_template('/admin/admin/department.html', form=form, departments=departments, department=department)
-
 
 @blueprint.route('/delete_department/<int:id>', methods=['GET', 'POST'])
 @login_required
