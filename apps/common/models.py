@@ -239,6 +239,18 @@ class Doctors_profiles(db.Model):
     user = db.relationship('Users', back_populates='user_doctors')
     department = db.relationship('Department', back_populates='doctors')  # ✅ Add this
     appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
+    image = db.relationship('DoctorImage', back_populates='doctor', uselist=False, cascade="all, delete")
+
+class DoctorImage(db.Model):
+    __tablename__ = 'doctor_image'
+
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), unique=True, nullable=False,primary_key=True)
+    image_url = db.Column(db.String(255), nullable=False)
+
+    # One-to-one relationship with Doctors_profiles
+    doctor = db.relationship('Doctors_profiles', back_populates='image')
+
+
 
 class Department(db.Model):
     __tablename__ = 'department'
@@ -253,6 +265,16 @@ class Department(db.Model):
     # ✅ Add this relationship to fix the error
     appointments = db.relationship("Appointment", back_populates="department")  # Fixed ✅
 
+    image = db.relationship('DepartmentImage', back_populates='department', uselist=False, cascade="all, delete")
+
+class DepartmentImage(db.Model):
+    __tablename__ = 'department_image'
+
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), unique=True, nullable=False,primary_key=True)
+    image_url = db.Column(db.String(255), nullable=False)
+
+    # One-to-one relationship with department
+    department = db.relationship('Department', back_populates='image')
 # Cashless table
 class Cashless(db.Model):
     __tablename__ = 'cashless'

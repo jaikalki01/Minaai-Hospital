@@ -770,7 +770,7 @@ def edit_department(id):
         db.session.commit()
         flash('Department updated successfully!', 'success')
         return redirect(url_for('admin_blueprint.manage_department'))
-    return render_template('/admin/admin/department.html', form=form, departments=departments, department=department)
+    return render_template('/admin/admin/department_list.html', form=form, departments=departments, department=department)
 
 @blueprint.route('/delete_department/<int:id>', methods=['GET', 'POST'])
 @login_required
@@ -925,3 +925,109 @@ def delete_appointment(id):
     db.session.commit()
     flash('Appointment deleted successfully!', 'success')
     return redirect(url_for('admin_blueprint.appointments'))
+
+
+# Get absolute path for doctor upload directory
+
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif','png'}
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def add_or_update_doctor_image(doctor_id, file):
+    if file and allowed_file(file.filename):
+        filename = secure_filename(f"doctor_{doctor_id}.{file.filename.rsplit('.', 1)[1].lower()}")
+        #filepath = os.path.join(MINAAI_ROOT, filename)
+        filepath = os.path.join('apps', 'static', 'assets_jaikalki', 'assets_minaai', 'images', "uploads", filename)
+
+        # Check if doctor already has an image
+        existing_image = DoctorImage.query.filter_by(doctor_id=doctor_id).first()
+
+        if existing_image:
+            old_filepath = existing_image.image_url
+            if old_filepath and os.path.exists(old_filepath):
+                os.remove(old_filepath)  # Delete old image file
+
+            existing_image.image_url = filepath  # Update new image path
+        else:
+            new_image = DoctorImage(doctor_id=doctor_id, image_url=filepath)
+            db.session.add(new_image)
+
+        # Save the new file
+        try:
+            file.save(filepath)
+            db.session.commit()
+            return {"message": "Doctor image uploaded successfully.", "status": "success", "image_path": "/" + filepath}
+        except Exception as e:
+            db.session.rollback()
+            return {"message": f"Error updating image: {str(e)}", "status": "error"}
+    else:
+        return {"message": "Invalid file format.", "status": "error"}
+
+
+@blueprint.route('/upload_doctor_image', methods=['POST'])
+@login_required
+def upload_doctor_image():
+    if 'file' not in request.files:
+        return jsonify({"message": "No file uploaded.", "status": "error"})
+
+    file = request.files['file']
+    doctor_id = request.form.get('doctor_id')
+
+    if not doctor_id:
+        return jsonify({"message": "Doctor ID is required.", "status": "error"})
+
+    response = add_or_update_doctor_image(doctor_id, file)
+    return jsonify(response)
+
+# Get absolute path for department upload directory
+
+def add_or_update_department_image(department_id, file):
+    if file and allowed_file(file.filename):
+        filename = secure_filename(f"department_{department_id}.{file.filename.rsplit('.', 1)[1].lower()}")
+        #filepath = os.path.join(MINAAI_ROOT, filename)
+        filepath = os.path.join('apps', 'static', 'assets_jaikalki', 'assets_minaai', 'images', "uploads", filename)
+
+        # Check if doctor already has an image
+        existing_image = DepartmentImage.query.filter_by(department_id=department_id).first()
+
+        if existing_image:
+            old_filepath = existing_image.image_url
+            if old_filepath and os.path.exists(old_filepath):
+                os.remove(old_filepath)  # Delete old image file
+
+            existing_image.image_url = filepath  # Update new image path
+        else:
+            new_image = DepartmentImage(department_id=department_id, image_url=filepath)
+            db.session.add(new_image)
+
+        # Save the new file
+        try:
+            file.save(filepath)
+            db.session.commit()
+            return {"message": "Department image uploaded successfully.", "status": "success", "image_path": "/" + filepath}
+        except Exception as e:
+            db.session.rollback()
+            return {"message": f"Error updating image: {str(e)}", "status": "error"}
+    else:
+        return {"message": "Invalid file format.", "status": "error"}
+
+
+@blueprint.route('/upload_department_image', methods=['POST'])
+@login_required
+def upload_department_image():
+    if 'file' not in request.files:
+        flash("No file uploaded.", "error")
+        return redirect(request.referrer)
+
+    file = request.files['file']
+    department_id = request.form.get('department_id')
+
+    if not department_id:
+        flash("Department ID is required.", "error")
+        return redirect(request.referrer)
+
+    response = add_or_update_department_image(department_id, file)
+
+    flash(response["message"], response["status"])
+    return redirect(request.referrer)  # Redirect back to the previous page
