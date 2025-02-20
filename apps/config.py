@@ -27,6 +27,7 @@ class Config(object):
     ASSETS_ROOT_NEW = os.getenv('ASSETS_ROOT_NEW', '/static/assets_new')
     JAIKALKI_ROOT = os.getenv('JAIKALKI_ROOT', '/static/assets_jaikalki')
 
+
     # Social Auth (Optional Github Integration)
     SOCIAL_AUTH_GITHUB = False
     GITHUB_ID = os.getenv('GITHUB_ID')

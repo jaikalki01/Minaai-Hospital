@@ -118,8 +118,11 @@
    <form action="{{ url_for('admin_blueprint.delete_doctor', id=doctor.id) }}" method="post" class="d-inline">
                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</button>
                         </form>
-           </td>
+                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#upload_image{{ doctor.id }}">Upload Img</button>
+
+                     </td>
         </tr>
+
          <div class="modal fade" id="editDoctorModal{{ doctor.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
@@ -172,10 +175,38 @@
                         </div>
                     </div>
                     </div>
-        {% endfor %}
+
+          <div class="modal fade" id="upload_image{{ doctor.id }}" tabindex="-1" aria-labelledby="upload_image" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Upload Image</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                           <form method="POST" action="{{ url_for('admin_blueprint.upload_doctor_image') }}" class="upload-form" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <input type="hidden" class="form-control" name="doctor_id" value="{{ doctor.id }}" required>
+
+    <div class="mb-3">
+        <label for="fileInput" class="form-label">Upload Image</label>
+        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+</form>
+  </div>
+                        </div>
+                    </div>
+                    </div>
+
+
+         {% endfor %}
          </tbody>
 </table>
    </div>
+
+
     <!-- Pagination Controls -->
 <nav>
     <ul class="pagination">
@@ -209,6 +240,8 @@
 <!-- Specific Page JS goes HERE  -->
 {% block javascripts %}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const flashMessages = {{ get_flashed_messages(with_categories=True) | tojson | safe }};
@@ -230,6 +263,56 @@
                     confirmButtonText: 'Try Again'
                 });
             }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $(".upload-form").submit(function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            let form = $(this)[0]; // Get the form element
+            let formData = new FormData(form); // Create FormData object
+            let modalId = $(this).closest(".modal").attr("id"); // Get modal ID
+
+            $.ajax({
+                url: $(this).attr("action"), // Get form action URL
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                beforeSend: function () {
+                    Swal.fire({
+                        title: "Uploading...",
+                        text: "Please wait while we upload the image.",
+                        icon: "info",
+                        showConfirmButton: false,
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                success: function (response) {
+                    if (response.status === "success") {
+                        Swal.fire({
+                            title: "Success!",
+                            text: response.message,
+                            icon: "success",
+                            timer: 2000,
+                            showConfirmButton: false
+                        }).then(() => {
+                            $("#" + modalId).modal("hide"); // Close modal
+                            location.reload(); // Reload page to update image
+                        });
+                    } else {
+                        Swal.fire("Error!", response.message, "error");
+                    }
+                },
+                error: function () {
+                    Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                }
+            });
         });
     });
 </script>

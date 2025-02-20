@@ -90,6 +90,8 @@
 <!-- Trigger Edit Modal -->
 <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editDepartmentModal{{ department.id }}">Edit</button>
     <a href="{{ url_for('admin_blueprint.delete_department', id=department.id) }}" class="btn btn-danger btn-sm">Delete</a>
+    <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#upload_image{{ department.id }}">Upload Img</button>
+
 </td>
                 </tr>
 
@@ -121,6 +123,29 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="upload_image{{ department.id }}" tabindex="-1" aria-labelledby="upload_image" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Upload Image</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                           <form method="POST" action="{{ url_for('admin_blueprint.upload_department_image') }}" class="upload-form" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <input type="hidden" class="form-control" name="department_id" value="{{ department.id }}" required>
+
+    <div class="mb-3">
+        <label for="fileInput" class="form-label">Upload Image</label>
+        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+</form>
+  </div>
+                        </div>
+                    </div>
+                    </div>
 
 <!-- Edit Department Button -->
 
@@ -156,6 +181,9 @@
 {% endblock content %}
 
 {% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const flashMessages = {{ get_flashed_messages(with_categories=True) | tojson | safe }};
