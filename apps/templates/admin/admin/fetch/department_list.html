@@ -2,31 +2,102 @@
 
 {% block content %}
 
-    <h2>Departments List</h2>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>category</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
+<style>
+table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+    }
+
+    thead {
+        background-color: #f8f9fa;
+        text-align: left;
+         font-weight: normal !important;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .a1 {
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+    .btn{
+    border: 1px solid black;
+        padding: 8px;
+    border-radius: 5px;
+    background-color: #e2faff;
+    }
+
+    .a1:hover {
+        text-decoration: none;
+    }
+</style>
+
+<div id="breadcrumb" class="division">
+				<div class="container">
+					<div class="row">
+						<div class="col">
+							<div class=" breadcrumb-holder">
+
+								<!-- Breadcrumb Nav -->
+								<nav aria-label="breadcrumb">
+								  	<ol class="breadcrumb">
+								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
+								    	<li class="breadcrumb-item active" aria-current="page">Departments</li>
+								  	</ol>
+								</nav>
+
+								<!-- Title -->
+								<h4 class="h4-sm steelblue-color">Departments</h4>
+
+							</div>
+						</div>
+					</div>  <!-- End row -->
+				</div>	<!-- End container -->
+			</div>	<!-- END BREADCRUMB -->
+
+
+<div style="padding:30px">
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th style="width: 50%">Description</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
             {% for department in departments %}
-            <tr>
-                <td>{{ loop.index }}</td>
-                <td>{{ department.category }}</td>
-                <td>{{ department.description if department.description else 'N/A' }}</td>
-                 <td>
- <a href="{{ url_for('home_blueprint.department_profile', token=department.token) }}">
+             <tr>
+            <td>{{ department.category }}</td>
+            <td>{{ department.description if department.description else 'N/A' }}</td>
+            <td>
+                <button class="btn">
+                <a class="a1" href="{{ url_for('home_blueprint.department_profile', token=department.token) }}">
                     View Profile
                 </a>
-
-        </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    </button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </div>
  {% endblock content %}
 
 {% block javascripts %}
