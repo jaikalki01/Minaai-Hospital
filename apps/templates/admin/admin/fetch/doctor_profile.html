@@ -1,0 +1,24 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+    <h2>Doctor Profile</h2>
+    <div class="profile-container">
+        <p><strong>Name:</strong> {{ doctor.name }}</p>
+        <p><strong>Email:</strong> {{ doctor.email }}</p>
+        <p><strong>Degree:</strong> {{ doctor.degree }}</p>
+        <p><strong>Speciality:</strong> {{ doctor.speciality }}</p>
+        <p><strong>Experience:</strong> {{ doctor.experience }} years</p>
+        <p><strong>Department:</strong> {{ doctor.department_name if doctor.department_name else 'N/A' }}</p>
+        <p><strong>Description:</strong> {{ doctor.description if doctor.description else 'N/A' }}</p>
+<img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/' + profile_image) }}"
+     alt="Doctor Photo"
+     width="150">
+
+    </div>
+
+ {% endblock content %}
+
+<!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
+{% block javascripts %}
+
+{% endblock javascripts %}

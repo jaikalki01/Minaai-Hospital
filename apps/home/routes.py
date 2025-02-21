@@ -245,3 +245,50 @@ def submit_appointment():
         db.session.rollback()
         return jsonify({"status": "error", "message": "An error occurred. Please try again."})
 
+@blueprint.route('/doctors_list', methods=['GET'])
+def doctors_list():
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.email,
+            Doctors_profiles.degree,
+            Doctors_profiles.speciality,
+            Doctors_profiles.experience,
+            Doctors_profiles.description,
+            Doctors_profiles.token,  # ✅ Include token for profile links
+            Department.category.label("department_name"),
+        )
+        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        .all()
+    )
+
+    return render_template('/admin/admin//fetch/doctors_list.html', doctors=doctors)
+
+@blueprint.route('/doctor/<token>')
+def doctor_profile(token):
+    doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
+    profile_image = f"doctor_{doctor.id}.jpg"
+    return render_template('admin/admin/fetch/doctor_profile.html', doctor=doctor , profile_image=profile_image)
+
+@blueprint.route('/department_list', methods=['GET'])
+def department_list():
+    departments = (
+        db.session.query(
+            Department.id,
+            Department.category,
+            Department.description,
+            Department.token,  # ✅ Include token for profile links
+        )
+        .select_from(Department)  # ✅ Explicitly selecting Department
+        .all()
+    )
+
+    return render_template('/admin/admin/fetch/department_list.html', departments=departments)
+
+@blueprint.route('/department/<token>')
+def department_profile(token):
+    department = Department.query.filter_by(token=token).first_or_404()
+    profile_image = f"department_{department.id}.png"
+    return render_template('admin/admin/fetch/department_profile.html', department=department , profile_image=profile_image)
+

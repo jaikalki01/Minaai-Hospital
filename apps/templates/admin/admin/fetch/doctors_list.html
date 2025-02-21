@@ -1,0 +1,45 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+
+    <h2>Doctors List</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Degree</th>
+                <th>Speciality</th>
+                <th>Experience (Years)</th>
+                <th>Department</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ doctor.name }}</td>
+                <td>{{ doctor.email }}</td>
+                <td>{{ doctor.degree }}</td>
+                <td>{{ doctor.speciality }}</td>
+                <td>{{ doctor.experience }}</td>
+                <td>{{ doctor.department_name if doctor.department_name else 'N/A' }}</td>
+                <td>{{ doctor.description if doctor.description else 'N/A' }}</td>
+                 <td>
+ <a href="{{ url_for('home_blueprint.doctor_profile', token=doctor.token) }}">
+                    View Profile
+                </a>
+
+        </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+ {% endblock content %}
+
+<!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
+{% block javascripts %}
+
+{% endblock javascripts %}

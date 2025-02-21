@@ -1,0 +1,19 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+    <h2>Department Profile</h2>
+    <div class="profile-container">
+        <p><strong>Name:</strong> {{ department.category }}</p>
+        <p><strong>Description:</strong> {{ department.description if department.description else 'N/A' }}</p>
+<img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/' + profile_image) }}"
+     alt="Department Photo"
+     width="150">
+
+    </div>
+
+ {% endblock content %}
+
+<!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
+{% block javascripts %}
+
+{% endblock javascripts %}
