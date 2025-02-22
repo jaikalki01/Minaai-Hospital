@@ -2,6 +2,7 @@
 """
 Copyright (c) 2019 - present AppSeed.us
 """
+import secrets
 from enum import unique
 
 from flask_login import UserMixin
@@ -234,12 +235,17 @@ class Doctors_profiles(db.Model):
 
     # Foreign key to Department table
     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)
+    token = db.Column(db.String(64), unique=True, nullable=False, default=lambda: secrets.token_hex(16))
+
+
+
 
     # Relationships
     user = db.relationship('Users', back_populates='user_doctors')
     department = db.relationship('Department', back_populates='doctors')  # ✅ Add this
     appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
     image = db.relationship('DoctorImage', back_populates='doctor', uselist=False, cascade="all, delete")
+
 
 class DoctorImage(db.Model):
     __tablename__ = 'doctor_image'
@@ -250,14 +256,14 @@ class DoctorImage(db.Model):
     # One-to-one relationship with Doctors_profiles
     doctor = db.relationship('Doctors_profiles', back_populates='image')
 
-
-
 class Department(db.Model):
     __tablename__ = 'department'
 
     id = db.Column(db.Integer, primary_key=True)
     category = db.Column(db.String(200), unique=True, nullable=False)
     description = db.Column(db.Text, nullable=True)
+    token = db.Column(db.String(64), unique=True, nullable=False, default=lambda: secrets.token_hex(16))
+
 
     # Relationship with doctors
     doctors = db.relationship('Doctors_profiles', back_populates='department', lazy=True)

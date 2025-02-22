@@ -1,4 +1,79 @@
 <style>
+	@media (min-width: 768px) {
+/* Mega menu container */
+.wsmegamenu {
+    background: #ffffff;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 800px;
+    padding: 10px !important;
+}
+
+/* Container row alignment */
+.wsmegamenu .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Individual department column */
+.wsmegamenu ul {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #ddd;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover effect for list items */
+.wsmegamenu ul:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Department title */
+.wsmegamenu .title {
+    font-weight: 600;
+    font-size: 18px;
+    color: #222;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* Doctor name links */
+.wsmegamenu a {
+    display: block;
+    padding: 10px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover effect on doctor links */
+.wsmegamenu a:hover {
+    background: #007bff;
+    color: #ffffff;
+    box-shadow: 0px 3px 10px rgba(0, 123, 255, 0.3);
+    transform: translateX(5px);
+}
+
+/* No doctors available message */
+.wsmegamenu .no-doctors {
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+    padding: 15px;
+    font-style: italic;
+}
+}
+
+
 
 
 	.wsmainwp {
@@ -29,6 +104,11 @@
     }
 }
 
+li a[href="/department_list"] {
+    padding-right: 4px !important;
+    padding-left: 4x !important;
+
+}
 
 
 </style>
@@ -94,59 +174,50 @@
 					          	</li>	<!-- END DROPDOWN MENU -->
 
 					          	<!-- PAGES -->
-					          	<li aria-haspopup="true"><a href="/department_list.html">Department <span class="wsarrow"></span></a>
-									<ul class="sub-menu link-list">
-<!--										<li aria-haspopup="true"><a href="Rheumatology.html">Rheumatology</a></li>-->
-<!--					              		<li aria-haspopup="true"><a href="department_page.html">Pulmonology</a></li>-->
-<!--					              		<li aria-haspopup="true"><a href="surgery.html">Surgery</a></li>-->
-<!--										<li aria-haspopup="true"><a href="department.html">View All</a></li>-->
+					          	<li><a href="/department_list">Departments</a>
+<!--									<ul class="sub-menu link-list">-->
+<!--&lt;!&ndash;										<li aria-haspopup="true"><a href="Rheumatology.html">Rheumatology</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="department_page.html">Pulmonology</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="surgery.html">Surgery</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;										<li aria-haspopup="true"><a href="department.html">View All</a></li>&ndash;&gt;-->
 
-					           		</ul>
+<!--					           		</ul>-->
 					          	</li>	<!-- END DROPDOWN MENU -->
 
 					          	<!-- HALF MENU -->
 
 					          <!-- END HALF MENU -->
 
-								<li aria-haspopup="true"><a href="/profile.html">Doctor's Profile <span class="wsarrow"></span></a>
-            						<div class="wsmegamenu clearfix">
-             							<div class="container">
-               								<div class="row">
+								<li aria-haspopup="true">
+    <a href="/doctors_list">Doctor's Profile <span class="wsarrow"></span></a>
+    <div class="wsmegamenu clearfix">
+        <div class="container">
+            <div class="row">
+                {% if doctors_by_department %}
+                    {% for department, doctors in doctors_by_department.items() %}
+                    <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                        <li class="title">{{ department }}</li>
+                        {% for doctor in doctors %}
+                            <li aria-haspopup="true">
+                                <a href="{{ doctor.profile_link }}">{{ doctor.name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    {% endfor %}
+                {% else %}
+                    <ul class="col-lg-12 col-md-12 col-xs-12 link-list">
+                        <li class="title">No doctors available</li>
+                    </ul>
+                {% endif %}
+            </div>  <!-- End row -->
+        </div>  <!-- End container -->
+    </div>  <!-- End wsmegamenu -->
+</li>
 
-               									<!-- MEGAMENU LINKS -->
-               									<ul class="col-lg-4 col-md-12 col-xs-12 link-list">
-								                    <li class="title">Rheumatology</li>
-								                    <li aria-haspopup="true"><a href="DR. RAMVILAS NAGI.html">DR. RAMVILAS NAGI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. DIMPLE DOSHI">DR. DIMPLE DOSHI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. ABHISHEK CHATURVEDI.html">DR. ABHISHEK CHATURVEDI</a></li>
-								                </ul>
-
-								                <!-- MEGAMENU LINKS -->
-               									<ul class="col-lg-4 col-md-12 col-xs-12 link-list">
-								                     <li class="title">Pulmonology</li>
-								                    <li aria-haspopup="true"><a href="DR. RAMVILAS NAGI.html">DR. RAMVILAS NAGI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. DIMPLE DOSHI">DR. DIMPLE DOSHI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. ABHISHEK CHATURVEDI.html">DR. ABHISHEK CHATURVEDI</a></li>
-								                </ul>
-
-								                <!-- MEGAMENU LINKS -->
-               									<ul class="col-lg-4 col-md-12 col-xs-12 link-list">
-								                   <li class="title">Surgery</li>
-								                    <li aria-haspopup="true"><a href="DR. RAMVILAS NAGI.html">DR. RAMVILAS NAGI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. DIMPLE DOSHI">DR. DIMPLE DOSHI</a></li>
-					              		<li aria-haspopup="true"><a href="DR. ABHISHEK CHATURVEDI.html">DR. ABHISHEK CHATURVEDI</a></li>
-								                </ul>
-
-							                </div>  <!-- End row -->
-							            </div>  <!-- End container -->
-							        </div>  <!-- End wsmegamenu -->
-							    </li>	<!-- END PAGES -->
 													          	<li aria-haspopup="true"><a href="#">Mega Menu <span class="wsarrow"></span></a>
             						<div class="wsmegamenu clearfix">
              							<div class="container">
                								<div class="row">
-
-
                									<!-- MEGAMENU QUICK LINKS -->
                									<ul class="col-lg-3 col-md-12 col-xs-12 link-list">
 								                    <li class="title">Quick Links:</li>

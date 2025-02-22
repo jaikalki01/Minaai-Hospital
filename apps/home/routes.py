@@ -245,3 +245,137 @@ def submit_appointment():
         db.session.rollback()
         return jsonify({"status": "error", "message": "An error occurred. Please try again."})
 
+@blueprint.route('/doctors_list', methods=['GET'])
+def doctors_list():
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.email,
+            Doctors_profiles.degree,
+            Doctors_profiles.speciality,
+            Doctors_profiles.experience,
+            Doctors_profiles.description,
+            Doctors_profiles.token,
+            Department.category.label("department_name"),
+        )
+        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        .all()
+    )
+
+    # Convert the query result to a list of dictionaries and add profile_image path
+    doctors_with_images = []
+    for doctor in doctors:
+        profile_image = f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"
+        doctor_dict = doctor._asdict()  # Convert named tuple to dictionary
+        doctor_dict["profile_image"] = profile_image  # Set profile image path
+        doctors_with_images.append(doctor_dict)
+
+
+
+    return render_template('/admin/admin/fetch/doctors_list.html', doctors=doctors_with_images)
+
+@blueprint.context_processor
+def inject_doctors():
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.token,
+            Doctors_profiles.speciality,
+            Department.category.label("department_name"),
+        )
+        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        .all()
+    )
+
+    doctors_by_department = {}
+    for doctor in doctors:
+        profile_link = f"/doctor/{doctor.token}"
+
+        if doctor.department_name not in doctors_by_department:
+            doctors_by_department[doctor.department_name] = []
+
+        doctors_by_department[doctor.department_name].append({
+            "name": doctor.name,
+            "profile_link": profile_link
+        })
+
+    return {'doctors_by_department': doctors_by_department}  # Now available in all templates
+
+@blueprint.route('/doctor/<token>')
+def doctor_profile(token):
+    doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
+    profile_image = f"doctor_{doctor.id}.jpg"
+    return render_template('admin/admin/fetch/doctor_profile.html', doctor=doctor , profile_image=profile_image)
+
+
+@blueprint.route('/department_list', methods=['GET'])
+def department_list():
+    departments = db.session.query(
+        Department.id,
+        Department.category,
+        Department.description,
+        Department.token  # ✅ Include token for profile links
+    ).all()
+
+    department_data = []
+    for department in departments:
+        doctors = db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.speciality,
+            Doctors_profiles.token
+        ).filter_by(department_id=department.id).all()
+
+        department_data.append({
+            'id': department.id,
+            'category': department.category,
+            'description': department.description or 'N/A',
+            'token': department.token,
+            'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/department_{department.id}.jpg",  # ✅ Department image
+            'doctors': [{
+                'id': doctor.id,
+                'name': doctor.name,
+                'speciality': doctor.speciality,
+                'token': doctor.token,
+                'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"  # ✅ Doctor profile image
+            } for doctor in doctors]
+        })
+
+    return render_template('/admin/admin/fetch/department_list.html', departments=department_data)
+
+@blueprint.route('/department/<token>')
+def department_profile(token):
+    department = Department.query.filter_by(token=token).first_or_404()
+    profile_image = f"department_{department.id}.jpg"
+    return render_template('admin/admin/fetch/department_profile.html', department=department , profile_image=profile_image)
+
+@blueprint.route('/doctors_list_department', methods=['GET'])
+def get_departments_with_doctors():
+    result = []
+    departments = db.session.query(Department).all()
+
+    for department in departments:
+        doctors = db.session.query(Doctors_profiles).filter_by(department_id=department.id).all()
+
+        result.append({
+            "department_id": department.id,
+            "department_name": department.category,
+            "doctors": [
+                {
+                    "id": doctor.id,
+                    "name": doctor.name,
+                    "email": doctor.email,
+                    "degree": doctor.degree,
+                    "speciality": doctor.speciality,
+                    "experience": doctor.experience,
+                    "description": doctor.description,
+                    "user_id": doctor.user_id,
+                    "token": doctor.token
+                }
+                for doctor in doctors
+            ]
+        })
+
+    return render_template('admin/admin/fetch/department_list.html', departments=result)
