@@ -271,8 +271,37 @@ def doctors_list():
         doctor_dict["profile_image"] = profile_image  # Set profile image path
         doctors_with_images.append(doctor_dict)
 
+
+
     return render_template('/admin/admin/fetch/doctors_list.html', doctors=doctors_with_images)
 
+@blueprint.context_processor
+def inject_doctors():
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.token,
+            Doctors_profiles.speciality,
+            Department.category.label("department_name"),
+        )
+        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        .all()
+    )
+
+    doctors_by_department = {}
+    for doctor in doctors:
+        profile_link = f"/doctor/{doctor.token}"
+
+        if doctor.department_name not in doctors_by_department:
+            doctors_by_department[doctor.department_name] = []
+
+        doctors_by_department[doctor.department_name].append({
+            "name": doctor.name,
+            "profile_link": profile_link
+        })
+
+    return {'doctors_by_department': doctors_by_department}  # Now available in all templates
 
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
