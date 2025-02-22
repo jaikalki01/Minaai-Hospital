@@ -333,7 +333,7 @@ def department_list():
             'category': department.category,
             'description': department.description or 'N/A',
             'token': department.token,
-            'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/department_{department.id}.png",  # ✅ Department image
+            'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/department_{department.id}.jpg",  # ✅ Department image
             'doctors': [{
                 'id': doctor.id,
                 'name': doctor.name,
@@ -348,7 +348,7 @@ def department_list():
 @blueprint.route('/department/<token>')
 def department_profile(token):
     department = Department.query.filter_by(token=token).first_or_404()
-    profile_image = f"department_{department.id}.png"
+    profile_image = f"department_{department.id}.jpg"
     return render_template('admin/admin/fetch/department_profile.html', department=department , profile_image=profile_image)
 
 @blueprint.route('/doctors_list_department', methods=['GET'])
