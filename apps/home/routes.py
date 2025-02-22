@@ -256,14 +256,23 @@ def doctors_list():
             Doctors_profiles.speciality,
             Doctors_profiles.experience,
             Doctors_profiles.description,
-            Doctors_profiles.token,  # ✅ Include token for profile links
+            Doctors_profiles.token,
             Department.category.label("department_name"),
         )
         .outerjoin(Department, Doctors_profiles.department_id == Department.id)
         .all()
     )
 
-    return render_template('/admin/admin//fetch/doctors_list.html', doctors=doctors)
+    # Convert the query result to a list of dictionaries and add profile_image path
+    doctors_with_images = []
+    for doctor in doctors:
+        profile_image = f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"
+        doctor_dict = doctor._asdict()  # Convert named tuple to dictionary
+        doctor_dict["profile_image"] = profile_image  # Set profile image path
+        doctors_with_images.append(doctor_dict)
+
+    return render_template('/admin/admin/fetch/doctors_list.html', doctors=doctors_with_images)
+
 
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
@@ -271,20 +280,41 @@ def doctor_profile(token):
     profile_image = f"doctor_{doctor.id}.jpg"
     return render_template('admin/admin/fetch/doctor_profile.html', doctor=doctor , profile_image=profile_image)
 
+
 @blueprint.route('/department_list', methods=['GET'])
 def department_list():
-    departments = (
-        db.session.query(
-            Department.id,
-            Department.category,
-            Department.description,
-            Department.token,  # ✅ Include token for profile links
-        )
-        .select_from(Department)  # ✅ Explicitly selecting Department
-        .all()
-    )
+    departments = db.session.query(
+        Department.id,
+        Department.category,
+        Department.description,
+        Department.token  # ✅ Include token for profile links
+    ).all()
 
-    return render_template('/admin/admin/fetch/department_list.html', departments=departments)
+    department_data = []
+    for department in departments:
+        doctors = db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.speciality,
+            Doctors_profiles.token
+        ).filter_by(department_id=department.id).all()
+
+        department_data.append({
+            'id': department.id,
+            'category': department.category,
+            'description': department.description or 'N/A',
+            'token': department.token,
+            'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/department_{department.id}.png",  # ✅ Department image
+            'doctors': [{
+                'id': doctor.id,
+                'name': doctor.name,
+                'speciality': doctor.speciality,
+                'token': doctor.token,
+                'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"  # ✅ Doctor profile image
+            } for doctor in doctors]
+        })
+
+    return render_template('/admin/admin/fetch/department_list.html', departments=department_data)
 
 @blueprint.route('/department/<token>')
 def department_profile(token):
@@ -292,3 +322,31 @@ def department_profile(token):
     profile_image = f"department_{department.id}.png"
     return render_template('admin/admin/fetch/department_profile.html', department=department , profile_image=profile_image)
 
+@blueprint.route('/doctors_list_department', methods=['GET'])
+def get_departments_with_doctors():
+    result = []
+    departments = db.session.query(Department).all()
+
+    for department in departments:
+        doctors = db.session.query(Doctors_profiles).filter_by(department_id=department.id).all()
+
+        result.append({
+            "department_id": department.id,
+            "department_name": department.category,
+            "doctors": [
+                {
+                    "id": doctor.id,
+                    "name": doctor.name,
+                    "email": doctor.email,
+                    "degree": doctor.degree,
+                    "speciality": doctor.speciality,
+                    "experience": doctor.experience,
+                    "description": doctor.description,
+                    "user_id": doctor.user_id,
+                    "token": doctor.token
+                }
+                for doctor in doctors
+            ]
+        })
+
+    return render_template('admin/admin/fetch/department_list.html', departments=result)

@@ -2,106 +2,90 @@
 
 {% block content %}
 <style>
-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 16px;
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 40px;
     }
 
-    thead {
-        background-color: #f8f9fa;
-        text-align: left;
-         font-weight: normal !important;
+    .doctor-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        width: 300px;
+        text-align: center;
+        padding: 20px;
     }
 
-    th, td {
-        padding: 12px;
+    .doctor-card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-bottom: 15px;
     }
 
-    tbody tr {
-        border-bottom: 1px solid #ddd;
+    .doctor-card h3 {
+        margin: 10px 0;
+        color: #333;
     }
 
-    tbody tr:last-child {
-        border-bottom: none;
+    .doctor-card p {
+        color: #666;
+        margin: 5px 0;
     }
 
-    tbody tr:hover {
-        background-color: #f1f1f1;
-    }
-
-    .a1 {
+    .view-profile {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 12px;
+        background-color: #007bff;
+        color: #fff;
         text-decoration: none;
-        color: #007bff;
+        border-radius: 5px;
         font-weight: bold;
     }
-    .btn{
-    border: 1px solid black;
-        padding: 8px;
-    border-radius: 5px;
-    background-color: #e2faff;
-    }
 
-    .a1:hover {
-        text-decoration: none;
+    .view-profile:hover {
+        background-color: #0056b3;
     }
 </style>
-			<div id="breadcrumb" class="division">
-				<div class="container">
-					<div class="row">
-						<div class="col">
-							<div class=" breadcrumb-holder">
 
-								<!-- Breadcrumb Nav -->
-								<nav aria-label="breadcrumb">
-								  	<ol class="breadcrumb">
-								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
-								    	<li class="breadcrumb-item active" aria-current="page">Doctors Profile</li>
-								  	</ol>
-								</nav>
-
-								<!-- Title -->
-								<h4 class="h4-sm steelblue-color">Doctors Profile</h4>
-
-							</div>
-						</div>
-					</div>  <!-- End row -->
-				</div>	<!-- End container -->
-			</div>	<!-- END BREADCRUMB -->
-
-<div style="padding:20px">
-<table>
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Experience (Years)</th>
-            <th>Department</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for doctor in doctors %}
-        <tr>
-            <td>{{ doctor.name }}</td>
-            <td>{{ doctor.email }}</td>
-            <td>{{ doctor.experience }}</td>
-            <td>{{ doctor.department_name if doctor.department_name else 'N/A' }}</td>
-            <td>
-                <button class="btn">
-                <a class="a1" href="{{ url_for('home_blueprint.doctor_profile', token=doctor.token) }}">
-                    View Profile
-                </a>
-                    </button>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div id="breadcrumb" class="division">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="breadcrumb-holder">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Doctors Profile</li>
+                        </ol>
+                    </nav>
+                    <h4 class="h4-sm steelblue-color">Doctors Profile</h4>
+                </div>
+            </div>
+        </div>
     </div>
- {% endblock content %}
+</div>
 
-<!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
+<div class="card-container">
+    {% for doctor in doctors %}
+    <div class="doctor-card">
+        <img src="{{ url_for('static', filename=doctor.profile_image) }}"
+     class="doctor-img" alt="{{ doctor.name }}">
+
+        <h3>{{ doctor.name }}</h3>
+        <p><strong>Experience:</strong> {{ doctor.experience }} years</p>
+        <p><strong>Department:</strong> {{ doctor.department_name if doctor.department_name else 'N/A' }}</p>
+        <a class="view-profile" href="{{ url_for('home_blueprint.doctor_profile', token=doctor.token) }}">View Profile</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}
+
 {% block javascripts %}
-
 {% endblock javascripts %}
