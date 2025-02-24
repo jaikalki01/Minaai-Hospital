@@ -782,6 +782,79 @@ def delete_department(id):
     flash('Department deleted successfully!', 'success')
     return redirect(url_for('admin_blueprint.manage_department'))
 
+#testimonials
+@blueprint.route('/testimonials', methods=["GET", "POST"])
+@login_required
+def testimonials():
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+
+    testimonials = (
+        db.session.query(
+            Testimonial.id,
+            Testimonial.patient_name,
+            Testimonial.feedback,
+            Testimonial.rating,
+            Testimonial.created_at,
+            Doctors_profiles.name.label("doctor_name"),
+        )
+        .join(Doctors_profiles, Testimonial.doctor_id == Doctors_profiles.id)
+        .paginate(page=page, per_page=per_page)
+    )
+
+    form = TestimonialForm()
+    form.doctor_id.choices = [(doc.id, doc.name) for doc in Doctors_profiles.query.all()]
+
+    if form.validate_on_submit():
+        try:
+            new_testimonial = Testimonial(
+                doctor_id=form.doctor_id.data,
+                patient_name=form.patient_name.data,
+                feedback=form.feedback.data,
+                rating=form.rating.data,
+            )
+            db.session.add(new_testimonial)
+            db.session.commit()
+            flash('Testimonial added successfully!', 'success')
+            return redirect(url_for('admin_blueprint.testimonials'))
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
+
+    return render_template('/admin/admin/testimonials.html', testimonials=testimonials, form=form)
+
+@blueprint.route('/edit_testimonial/<int:id>', methods=["POST"])
+@login_required
+def edit_testimonial(id):
+    testimonial = Testimonial.query.get_or_404(id)
+    form = TestimonialForm(obj=testimonial)
+
+    form.doctor_id.choices = [(doc.id, doc.name) for doc in Doctors_profiles.query.all()]
+
+    if form.validate_on_submit():
+        try:
+            testimonial.doctor_id = form.doctor_id.data
+            testimonial.patient_name = form.patient_name.data
+            testimonial.feedback = form.feedback.data
+            testimonial.rating = form.rating.data
+            db.session.commit()
+            flash('Testimonial updated successfully!', 'success')
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
+
+    return redirect(url_for('admin_blueprint.testimonials'))
+
+@blueprint.route('/delete_testimonial/<int:id>', methods=['POST'])
+@login_required
+def delete_testimonial(id):
+    try:
+        testimonial = Testimonial.query.get_or_404(id)
+        db.session.delete(testimonial)
+        db.session.commit()
+        flash('Testimonial deleted successfully!', 'success')
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+    return redirect(url_for('admin_blueprint.testimonials'))
+
 # Cashless
 @blueprint.route('/cashless')
 @login_required
