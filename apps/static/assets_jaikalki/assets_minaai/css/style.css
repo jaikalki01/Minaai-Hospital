@@ -1286,6 +1286,13 @@ p.header-widget-phone {
   margin-bottom: 0;
 }
 
+@media screen and (max-width: 776px) {
+    .txt-widget-avatars {
+        width: 126% !important;
+        height: auto !important;
+        max-height: 400px;
+    }
+}
 
 
 
@@ -2588,7 +2595,7 @@ td.text-right {
 #info-6,
 #info-7,
 #info-8,
-#info-9 {
+#info-9,#info-10 {
   position: relative;
   padding-top: 100px;
   padding-bottom: 100px;
@@ -2597,7 +2604,7 @@ td.text-right {
 #info-5 .container {
   overflow: hidden;
 }
-
+} /* Keep it positioned properly */
 /*------------------------------------------*/
 /*   INFO TEXT
 /*------------------------------------------*/ 
@@ -2732,14 +2739,16 @@ td.text-right {
 .info-6-img { 
   background-image: url(../minaai-image/IMG20250212180729.jpg);
   background-repeat: no-repeat;
-  background-position: center center;   
+  background-position: center center;
   background-size: cover;
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 48%;
+  width: 50%;
   left: 0;
 
+ max-width: 663px;
+  height: 752px;
 }
 
 .info-7-img { 
@@ -2778,9 +2787,31 @@ td.text-right {
   left: 50%;
 }
 
+.info-10-img {
+  background-image: url(../minaai-image/IMG202502131228511.jpg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: absolute;
+  top: 0px;
+  bottom: 0;
+  width: 50%;
+  left: 0;
+ max-width: 667px;
+  height: 584px;
 
+}
 
-
+@media (max-width: 575px) {
+    .info-10-img {
+        background-position: center center;
+        position: relative;
+        left: 0;
+        height: 400px;
+        width: auto !important;
+        margin-top: 80px;
+    }
+}
 /* ==========================================================================
   09. TABS
   =========================================================================== */
