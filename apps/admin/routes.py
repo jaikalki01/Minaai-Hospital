@@ -869,7 +869,6 @@ def appointments():
 
     return render_template('admin/admin/appointment.html', appointments=appointment_list, form=AppointmentForm())
 
-
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
 def add_appointment():
     form = AppointmentForm()
@@ -897,7 +896,6 @@ def add_appointment():
 
     return render_template('admin/appointment.html', form=form)
 
-
 @blueprint.route('/edit_appointment/<int:id>', methods=['POST'])
 @login_required
 def edit_appointment(id):
@@ -915,7 +913,6 @@ def edit_appointment(id):
 
     return redirect(url_for('admin_blueprint.appointments'))
 
-
 @blueprint.route('/delete_appointment/<int:id>', methods=['POST'])
 @login_required
 def delete_appointment(id):
@@ -925,7 +922,6 @@ def delete_appointment(id):
     db.session.commit()
     flash('Appointment deleted successfully!', 'success')
     return redirect(url_for('admin_blueprint.appointments'))
-
 
 # Get absolute path for doctor upload directory
 

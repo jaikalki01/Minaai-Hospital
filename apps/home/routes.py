@@ -201,8 +201,8 @@ def get_departments():
     department_list = [{"id": dept.id, "category": dept.category} for dept in departments]
     print("Department List:", department_list)  # Debugging print
     return jsonify(department_list)
-@blueprint.route('/submit_appointment', methods=['POST'])
 
+@blueprint.route('/submit_appointment', methods=['POST'])
 def submit_appointment():
     """Handle appointment form submission."""
 
@@ -308,7 +308,6 @@ def doctor_profile(token):
     doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
     profile_image = f"doctor_{doctor.id}.jpg"
     return render_template('admin/admin/fetch/doctor_profile.html', doctor=doctor , profile_image=profile_image)
-
 
 @blueprint.route('/department_list', methods=['GET'])
 def department_list():
