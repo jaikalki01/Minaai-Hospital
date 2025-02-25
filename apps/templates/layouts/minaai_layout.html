@@ -83,7 +83,9 @@
 
 {% endblock content %}
 
-
+{% if request.path != "/appointment.html" %}
+    {% include 'includes/appointment.html' %}
+{% endif %}
       {% include 'includes/minaai_footer.html' %}
   </div>
 

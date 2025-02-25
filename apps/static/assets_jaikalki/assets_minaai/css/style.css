@@ -1286,13 +1286,6 @@ p.header-widget-phone {
   margin-bottom: 0;
 }
 
-@media screen and (max-width: 776px) {
-    .txt-widget-avatars {
-        width: 126% !important;
-        height: auto !important;
-        max-height: 400px;
-    }
-}
 
 
 
@@ -1306,9 +1299,22 @@ p.header-widget-phone {
 }
 
 #hero-1 {
-  background-image: url(../images/hero-1.jpg);
+  background-image: url('../minaai-image/home-banner.jpg');
+  background-size: cover;  /* Ensures the entire image is visible */
+  background-repeat: no-repeat;
+  background-position: center;
   padding-top: 30px;
+  height: 100vh;  /* Adjust height as needed */
+  width: 100%;
 }
+#hero-1 .hero-txt {
+  position: absolute;
+  top: 50%;
+  left: 17%;
+  transform: translateY(-50%);
+  max-width: 100%;
+}
+
 
 #hero-4 {
   background-image: url(../images/hero-4.jpg);
@@ -1515,7 +1521,7 @@ p.header-widget-phone {
 /*------------------------------------------*/
 
 #hero-1 .hero-txt {
-  margin-top: -60px;
+  margin-top: 243px;
 }
 
 #hero-3 .caption-txt {
@@ -1561,11 +1567,12 @@ p.header-widget-phone {
 /*------------------------------------------*/ 
 
 #hero-1 h2 {
-  font-size: 4.5rem;
+  font-size: 3.5rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0;
   margin-bottom: 25px;
+  font-family: revert-layer;
 }
 
 #hero-1 h5,
@@ -4910,6 +4917,7 @@ p.footer-copyright span {
   padding-bottom: 20px;
   margin-bottom: 25px;
   border-bottom: 1px solid #ddd;
+  text-align: center;
 }
 
 /*------------------------------------------*/
@@ -5789,4 +5797,38 @@ nav a#pull {
   opacity: 0.8;
 }
 
+
+/*-------------------- mobile responsive ------------- */
+
+
+
+@media screen and (max-width: 776px) {
+    .txt-widget-avatars {
+        width: 115% !important;
+        height: auto !important;
+        max-height: 400px;
+    }
+
+
+  #hero-1 {
+  background-image: url('../minaai-image/mb-banner.jpg');
+  background-size: cover;  /* Ensures the entire image is visible */
+  background-repeat: no-repeat;
+  background-position: center;
+  padding-top: 30px;
+  height: 100vh;  /* Adjust height as needed */
+  width: 100%;
+}
+
+
+
+
+#hero-1 .hero-txt {
+position:relative;
+left:0;
+top:0;
+
+
+}
+}
 

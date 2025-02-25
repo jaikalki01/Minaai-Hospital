@@ -1,0 +1,110 @@
+
+
+
+<div id="appointment-page" class="wide-60 appointment-page-section division">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="txt-block pr-30">
+                    <h3 class="h3-md steelblue-color">Book an Appointment</h3>
+                    {% set math = ''|math_problem %}
+                    <div class="text-center">
+                        <form name="appointmentform" class="row appointment-form">
+                            <div id="input-doctor" class="col-md-12 input-doctor">
+                                <select id="inlineFormCustomSelect2" name="doctor" class="custom-select doctor" required>
+                                    <option value="">Select Doctor</option>
+                                </select>
+                            </div>
+                            <div id="input-department" class="col-md-12 input-department">
+                                <input id="inlineFormCustomSelect1" type="text" name="department" class="custom-select department" required>
+                            </div>
+                            <div id="input-patient" class="col-md-12 input-patient">
+                                <select id="inlineFormCustomSelect3" name="patient" class="custom-select patient" required>
+                                    <option value="">Have You Visited Us Before?*</option>
+                                    <option>New Patient</option>
+                                    <option>Returning Patient</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div id="input-date" class="col-lg-12">
+                                <input id="datetimepicker" type="text" name="date" class="form-control date" placeholder="Appointment Date" required>
+                            </div>
+                            <div id="input-name" class="col-lg-12">
+                                <input type="text" name="name" class="form-control name" placeholder="Enter Your Name*" required>
+                            </div>
+                            <div id="input-email" class="col-lg-12">
+                                <input type="text" name="email" class="form-control email" placeholder="Enter Your Email*" required>
+                            </div>
+                            <div id="input-phone" class="col-lg-12">
+                                <input type="tel" name="phone" class="form-control phone" placeholder="Enter Your Phone Number*" required>
+                            </div>
+                            <div id="input-message" class="col-lg-12 input-message">
+                                <textarea class="form-control message" name="message" rows="6" placeholder="Your Message ..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="mathProblem">Solve this problem to submit the form:</label>
+                                <div id="mathProblem">
+                                    <strong>{{ math.num1 }} + {{ math.num2 }} = ?</strong>
+                                </div>
+                                <input type="number" name="math_answer" class="form-control" placeholder="Your Answer" required>
+                                <input type="hidden" name="correct_answer" value="{{ math.correct_answer }}">
+                            </div>
+                            <div class="col-lg-12 form-btn">
+                                <button type="submit" class="btn btn-blue blue-hover submit">Request an Appointment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <aside id="sidebar" class="col-lg-4">
+                <div id="txt-widget" class="sidebar-div mb-50">
+                    <h5 class="h5-sm steelblue-color">The Heart Of Hospital</h5>
+                    <div class="txt-widget-unit mb-15 clearfix d-flex align-items-center">
+                        <div class="txt-widget-avatar">
+                            <img class="txt-widget-avatars" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180722.jpg"
+                                 alt="txt-widget-avatar" style="height: 680px; width: 123%; margin-top: 10px; box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2), -10px -10px 20px rgba(0, 0, 0, 0.2); object-fit: cover; border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $.getJSON('/get_doctors', function(data) {
+            var doctorDropdown = $('#inlineFormCustomSelect2');
+            var departmentDropdown = $('#inlineFormCustomSelect1');
+            doctorDropdown.empty();
+            departmentDropdown.empty();
+            doctorDropdown.append('<option value="">Select Doctor</option>');
+            departmentDropdown.append('<option value="">Select Department</option>');
+            var departmentMap = {};
+            $.each(data, function(key, value) {
+                doctorDropdown.append('<option value="' + value.id + '" data-department="' + value.department + '">' + value.name + '</option>');
+                departmentMap[value.department] = value.department;
+            });
+            $.each(departmentMap, function(key, value) {
+                departmentDropdown.append('<option value="' + key + '">' + value + '</option>');
+            });
+        });
+        $('#inlineFormCustomSelect2').on('change', function() {
+            var selectedDoctor = $(this).find('option:selected');
+            var department = selectedDoctor.data('department');
+            $('#inlineFormCustomSelect1').val(department ? department : '');
+        });
+        $('form[name="appointmentform"]').on('submit', function(e) {
+            e.preventDefault();
+            var formData = $(this).serialize();
+            $.post('/submit_appointment', formData, function(response) {
+                alert(response.message);
+                if (response.status === 'success') {
+                    location.reload();
+                }
+            });
+        });
+    });
+</script>
+

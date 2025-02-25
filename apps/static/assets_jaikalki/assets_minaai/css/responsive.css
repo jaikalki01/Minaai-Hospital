@@ -1570,7 +1570,7 @@
   #heroCarousel .carousel-item { min-height: 500px; }
 
   /* Hero Text */
-  #hero-1 .hero-txt { margin-top: 0; margin-bottom: 0; }
+
   #hero-2 .caption-txt { margin-top: -20px; }
   #hero-3 .caption-txt { margin-top: -80px; padding-left: 0; }
   .hero-5-strip { padding: 20px 40px; }
@@ -1582,7 +1582,7 @@
 
   /* Hero Headers */
   #hero-1 h2 { font-size: 2.85rem; margin-bottom: 15px; }
-  #hero-1 h5, #hero-4 h5, .hero-5-strip h5, #hero-7 h5, #hero-8 h5, #hero-9 h5, #hero-12 h5 { font-size: 1rem; margin-bottom: 20px; }
+  #hero-1 h5, #hero-4 h5, .hero-5-strip h5, #hero-7 h5, #hero-8 h5, #hero-9 h5, #hero-12 h5 { font-size: 1rem; margin-bottom: 20px;margin-top: -19px; }
   #hero-2 h2 { font-size: 2.15rem; margin-bottom: 20px; }
   #hero-3 h2 { font-size: 3.25rem; letter-spacing: -1px; margin-bottom: 20px; padding-right: 10%; }
   #hero-4 h2 { font-size: 2.15rem; margin-bottom: 20px; }
@@ -1612,7 +1612,7 @@
   #hero-2 .box-list i, #hero-31 .box-list i, #hero-12 .box-list i { display: none; }
 
   /* Hero Buttons */
-  .hero-section .btn { margin-top: 15px; }
+  .hero-section .btn { margin-top: -19px; }
   #hero-6 .hero-section .btn.mr-10 { margin-right: 0; }
   #hero-6 .hero-section .btn { margin: 10px 10px 0; }
 
