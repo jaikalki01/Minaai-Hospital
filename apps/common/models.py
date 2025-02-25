@@ -67,7 +67,7 @@ class Users(db.Model, UserMixin):
     roles = db.relationship('Role', secondary=user_roles, lazy='dynamic', overlaps="users")
     user_doctors = db.relationship("Doctors_profiles", back_populates='user', lazy=True)
     cashless = db.relationship("Cashless", backref="users", lazy=True)
-    testimonial = db.relationship("Testimonial", backref="users", lazy=True)
+    testimonials = db.relationship("Testimonial", backref="users", lazy=True)
     appointment = db.relationship("Appointment", back_populates="user", lazy=True)
     #new_phonebook = db.relationship("Phonebook", backref="user_phonebook", lazy=True)
     def is_super_admin(self):
@@ -236,9 +236,7 @@ class Doctors_profiles(db.Model):
     # Foreign key to Department table
     department_id = db.Column(db.Integer, db.ForeignKey('department.id'), nullable=True)
     token = db.Column(db.String(64), unique=True, nullable=False, default=lambda: secrets.token_hex(16))
-
-
-
+    testimonials = db.relationship('Testimonial', back_populates='doctor', cascade="all, delete")
 
     # Relationships
     user = db.relationship('Users', back_populates='user_doctors')
@@ -255,6 +253,7 @@ class DoctorImage(db.Model):
 
     # One-to-one relationship with Doctors_profiles
     doctor = db.relationship('Doctors_profiles', back_populates='image')
+
 
 class Department(db.Model):
     __tablename__ = 'department'
@@ -292,14 +291,33 @@ class Cashless(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
 
 # Testimonial table
-class Testimonial(db.Model):  # Fixed class name
-    __tablename__ = 'testimonial'  # Fixed table name
+class Testimonial(db.Model):
+    __tablename__ = 'testimonials'
 
     id = db.Column(db.Integer, primary_key=True)
-    patient_name = db.Column(db.String(128), unique=True, nullable=False)  # Fixed spelling
-    review = db.Column(db.String(512), nullable=False)  # Increased length for detailed reviews
-    image = db.Column(db.String(256), nullable=False)  # Increased length for image URLs
-    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=True)  # ✅ Add this if needed
+    patient_name = db.Column(db.String(200), nullable=False)
+    feedback = db.Column(db.Text, nullable=False)
+    rating = db.Column(db.Integer, nullable=False)  # 1-5 rating system
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Relationship
+    doctor = db.relationship('Doctors_profiles', back_populates='testimonials')
+    user = db.relationship('Users', back_populates='testimonials', foreign_keys=[user_id])
+    image = db.relationship('TestimonialImage', back_populates='testimonial', uselist=False, cascade="all, delete")
+
+
+class TestimonialImage(db.Model):
+    __tablename__ = 'testimonial_image'
+
+    testimonial_id = db.Column(db.Integer, db.ForeignKey('testimonials.id'), unique=True, nullable=False,primary_key=True)
+    image_url = db.Column(db.String(255), nullable=False)
+
+    # One-to-one relationship with Doctors_profiles
+    testimonial = db.relationship('Testimonial', back_populates='image')
+
+
 
 class Appointment(db.Model):
     __tablename__ = 'appointment'

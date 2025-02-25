@@ -5,7 +5,7 @@ Copyright (c) 2019 - present AppSeed.us
 import os
 import random
 
-from flask import Flask, render_template, redirect, request, session, url_for, flash
+from flask import Flask, render_template, redirect, request, session, url_for, flash,current_app
 from flask_login import login_user, current_user, login_required
 from werkzeug.utils import secure_filename
 
@@ -782,6 +782,71 @@ def delete_department(id):
     flash('Department deleted successfully!', 'success')
     return redirect(url_for('admin_blueprint.manage_department'))
 
+#testimonials
+@blueprint.route('/testimonials', methods=["GET", "POST"])
+@login_required
+def testimonials():
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+
+    testimonials = Testimonial.query.paginate(page=page, per_page=per_page)
+
+    form = TestimonialForm()
+
+    if form.validate_on_submit():
+        try:
+            new_testimonial = Testimonial(
+                user_id=current_user.id,  # ✅ Automatically assign the logged-in user
+                patient_name=form.patient_name.data,
+                feedback=form.feedback.data,
+                rating=form.rating.data,
+            )
+            db.session.add(new_testimonial)
+            db.session.commit()
+            flash('Testimonial added successfully!', 'success')
+            return redirect(url_for('admin_blueprint.testimonials'))
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
+
+    return render_template('/admin/admin/testimonials.html', testimonials=testimonials, form=form)
+
+
+
+@blueprint.route('/edit_testimonial/<int:id>', methods=["POST"])
+@login_required
+def edit_testimonial(id):
+    testimonial = Testimonial.query.get_or_404(id)
+    form = TestimonialForm(obj=testimonial)
+
+    if form.validate_on_submit():
+        try:
+            testimonial.user_id = testimonial.user_id or current_user.id  # ✅ Preserve or set user
+            testimonial.patient_name = form.patient_name.data
+            testimonial.feedback = form.feedback.data
+            testimonial.rating = form.rating.data
+            db.session.commit()
+            flash('Testimonial updated successfully!', 'success')
+        except Exception as e:
+            flash(f'Error: {str(e)}', 'danger')
+
+    return redirect(url_for('admin_blueprint.testimonials'))
+
+
+@blueprint.route('/delete_testimonial/<int:id>', methods=["POST"])
+@login_required
+def delete_testimonial(id):
+    testimonial = Testimonial.query.get_or_404(id)
+
+    try:
+        db.session.delete(testimonial)
+        db.session.commit()
+        flash('Testimonial deleted successfully!', 'success')
+    except Exception as e:
+        flash(f'Error: {str(e)}', 'danger')
+
+    return redirect(url_for('admin_blueprint.testimonials'))
+
+
 # Cashless
 @blueprint.route('/cashless')
 @login_required
@@ -925,7 +990,7 @@ def delete_appointment(id):
 
 # Get absolute path for doctor upload directory
 
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif','png'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -1027,3 +1092,69 @@ def upload_department_image():
 
     flash(response["message"], response["status"])
     return redirect(request.referrer)  # Redirect back to the previous page
+
+# testimonial
+
+def add_or_update_testimonial_image(testimonial_id, file):
+    if file and allowed_file(file.filename):
+        filename = secure_filename(f"testimonial_{testimonial_id}.{file.filename.rsplit('.', 1)[1].lower()}")
+
+        # Ensure upload directory exists
+        static_dir = os.path.join(current_app.root_path, 'static', 'assets_jaikalki', 'assets_minaai', 'images',
+                                  "uploads")
+        os.makedirs(static_dir, exist_ok=True)
+
+        filepath = os.path.join(static_dir, filename)  # Full system path
+        web_path = f"/static/assets_jaikalki/assets_minaai/images/uploads/{filename}"  # Web path
+
+        # Ensure testimonial exists
+        testimonial_exists = Testimonial.query.get(testimonial_id)
+        if not testimonial_exists:
+            return {"message": "Testimonial ID does not exist.", "status": "error"}
+
+        # Check if testimonial already has an image
+        existing_image = TestimonialImage.query.filter_by(testimonial_id=testimonial_id).first()
+
+        if existing_image:
+            old_filepath = existing_image.image_url
+            old_image_path = os.path.join(current_app.root_path, old_filepath.lstrip('/'))
+
+            # Delete old image file if exists
+            if old_filepath and os.path.exists(old_image_path):
+                os.remove(old_image_path)
+
+            existing_image.image_url = web_path  # Update new image path
+        else:
+            new_image = TestimonialImage(testimonial_id=testimonial_id, image_url=web_path)
+            db.session.add(new_image)
+
+        # Save the new file
+        try:
+            file.save(filepath)
+            db.session.commit()
+            return {"message": "Testimonial image uploaded successfully.", "status": "success", "image_path": web_path}
+        except Exception as e:
+            db.session.rollback()
+            return {"message": f"Error updating image: {str(e)}", "status": "error"}
+    else:
+        return {"message": "Invalid file format.", "status": "error"}
+
+
+@blueprint.route('/upload_testimonial_image', methods=['POST'])
+@login_required
+def upload_testimonial_image():
+    if 'file' not in request.files:
+        return jsonify({"message": "No file uploaded.", "status": "error"})
+
+    file = request.files['file']
+    try:
+        testimonial_id = int(request.form.get('testimonial_id'))
+    except ValueError:
+        return jsonify({"message": "Invalid Testimonial ID.", "status": "error"})
+
+
+    response = add_or_update_testimonial_image(testimonial_id, file)
+    flash(response["message"], response["status"])
+    return redirect(request.referrer)  # Redirect back to the previous page
+
+

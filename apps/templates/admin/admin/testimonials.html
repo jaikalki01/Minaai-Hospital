@@ -1,0 +1,181 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Testimonials {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}{% endblock stylesheets %}
+
+{% block content %}
+
+  <div class="py-4" style="padding-bottom: 0px !important;">
+      <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
+          <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
+              <li class="breadcrumb-item">
+                  <a href="#">
+                      <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                  </a>
+              </li>
+              <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Testimonials</li>
+          </ol>
+      </nav>
+      <div class="d-flex justify-content-between w-100 flex-wrap">
+          <div class="mb-3 mb-lg-0">
+              <h1 class="h4">Testimonials</h1>
+          </div>
+      </div>
+  </div>
+
+<div class="container pt-4" style="padding-top: 0px !important;">
+   <div class="modal fade" id="addTestimonialModal" tabindex="-1" aria-labelledby="addTestimonialModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addTestimonialModalLabel">Add Testimonial</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+       <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Patient Name:</label> {{ form.patient_name(class="form-control") }}
+    <label>Feedback:</label> {{ form.feedback(class="form-control") }}
+    <label>Rating:</label> {{ form.rating(class="form-control") }}
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+      </div>
+    </div>
+  </div>
+</div>
+     <hr>
+    <div class="row mb-3">
+    <div class="col-md-8">
+        <input type="text" class="form-control" id="searchBar" placeholder="Search Users..." aria-label="Search Users">
+    </div>
+    <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" class="btn btn-success text-white" data-bs-toggle="modal" data-bs-target="#addTestimonialModal">
+  Add Testimonial
+</button>
+    </div>
+</div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead class="thead-dark">
+                <tr>
+               <th>ID</th>
+                    <th>Name</th>
+                    <th>Message</th>
+                    <th>Rating</th>
+                    <th>Created at</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for testimonial in testimonials.items %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ testimonial.patient_name }}</td>
+                    <td>{{ testimonial.feedback }}</td>
+                    <td>{{ testimonial.rating }}</td>
+                    <td>{{testimonial.created_at}}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editTestimonialModal{{ testimonial.id }}">Edit</button>
+                        <form action="{{ url_for('admin_blueprint.delete_testimonial', id=testimonial.id) }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</button>
+                        </form>
+                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#upload_image{{ testimonial.id }}">Upload Img</button>
+                    </td>
+                </tr>
+
+                <div class="modal fade" id="editTestimonialModal{{ testimonial.id }}" tabindex="-1" aria-labelledby="editTestimonialModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Edit Testimonial</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form method="POST" action="{{ url_for('admin_blueprint.edit_testimonial', id=testimonial.id) }}">
+                                    {{ form.hidden_tag() }}
+                                    <div class="mb-3">
+                                        <label for="patient_name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" name="patient_name" value="{{ testimonial.patient_name }}" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="feedback" class="form-label">Message</label>
+                                        <textarea class="form-control" name="feedback">{{ testimonial.feedback }}</textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="rating" class="form-label">Rating</label>
+                                        <input type="number" class="form-control" name="rating" value="{{ testimonial.rating }}" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-success">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="upload_image{{ testimonial.id }}" tabindex="-1" aria-labelledby="upload_image" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Upload Image</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                           <form method="POST" action="{{ url_for('admin_blueprint.upload_testimonial_image') }}" class="upload-form" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <input type="hidden" class="form-control" name="testimonial_id" value="{{ testimonial.id }}" required>
+
+    <div class="mb-3">
+        <label for="fileInput" class="form-label">Upload Image</label>
+        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+</form>
+  </div>
+                        </div>
+                    </div>
+                    </div>
+
+                {% endfor %}
+            </tbody>
+        </table>
+   </div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashMessages = {{ get_flashed_messages(with_categories=True) | tojson | safe }};
+        flashMessages.forEach(function(message) {
+            if (message[0] === 'success') {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: message[1],
+                    confirmButtonText: 'Okay'
+                });
+            } else if (message[0] === 'danger') {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: message[1],
+                    confirmButtonText: 'Try Again'
+                });
+            }
+        });
+    });
+</script>
+
+
+{% endblock javascripts %}
+

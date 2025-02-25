@@ -259,6 +259,13 @@ class DepartmentForm(FlaskForm):
     submit = SubmitField('Save')
     edit = SubmitField('Edit')
 
+class TestimonialForm(FlaskForm):
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    feedback = TextAreaField('Feedback', validators=[DataRequired(), Length(min=10, max=500)])
+    rating = IntegerField('Rating (1-5)', validators=[DataRequired(), NumberRange(min=1, max=5)])
+    submit = SubmitField('Submit')
+
+
 class AppointmentForm(FlaskForm):
     department_id = SelectField('Department', coerce=int, validators=[DataRequired()])
     doctor_id = SelectField('Doctor', coerce=int, validators=[DataRequired()])
