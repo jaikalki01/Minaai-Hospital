@@ -50,6 +50,18 @@
 	{% endblock title %}
 {% block stylesheets %}
 <style>
+.fixed-doctor-card {
+        height: 400px; /* Adjust as needed */
+        width: 100%;
+    }
+
+    .fixed-doctor-img1 {
+        height: 200px !important; /* Fixed height for images */
+        object-fit: fill; /* Ensures the image maintains aspect ratio and fills the area */
+        width: 100%;
+        margin-bottom:5px;
+        border-radius: 10px !important;
+    }
 	 /* Testimonial Card Styling */
 
 	 .testimonial-img img {
@@ -816,163 +828,31 @@
 </section>
 			<!-- DOCTORS-1
 			============================================= -->
-	<section id="doctors-1" class="wide-40 doctors-section division">
-	<div class="container">
+<section id="medical-team" class="py-5" style="margin-bottom:20px">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1 section-title text-center">
+                <h3 class="h3-md steelblue-color">Our Expert Medical Team</h3>
+                <p>At Minaai Multispeciality Hospital, our team of highly qualified doctors is dedicated to providing advanced healthcare solutions with personalized patient care.</p>
+            </div>
+        </div>
 
-		<!-- SECTION TITLE -->
-		<div class="row">
-			<div class="col-lg-10 offset-lg-1 section-title">
-
-				<!-- Title 	-->
-				<h3 class="h3-md steelblue-color">Our Expert Medical Team</h3>
-
-				<!-- Text -->
-				<p>At Minaai Multispeciality Hospital, our team of highly qualified doctors is dedicated to providing advanced healthcare solutions with personalized patient care.</p>
-
-			</div>
-		</div>	 <!-- END SECTION TITLE -->
-
-		<div class="row">
-
-			<!-- DOCTOR #1 -->
-			<div class="col-md-6 col-lg-3">
-				<div class="doctor-1">
-
-					<!-- Doctor Photo -->
-					<div class="hover-overlay text-center">
-
-						<!-- Photo -->
-						<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/doctor-1.jpg" alt="doctor-foto">
-						<div class="item-overlay"></div>
-
-						<!-- Profile Link -->
-						<div class="profile-link">
-							<a class="btn btn-sm btn-tra-white black-hover" href="doctor-1.html" title="">View More Info</a>
-						</div>
-
-					</div>
-
-					<!-- Doctor Meta -->
-					<div class="doctor-meta">
-
-						<h5 class="h5-sm steelblue-color">Dr. Aakash Mehta</h5>
-						<span class="blue-color">Chief Medical Officer</span>
-
-						<p class="p-sm grey-color">With over 20 years of experience, Dr. Mehta leads our team in delivering exceptional medical care with a focus on patient well-being.</p>
-
-					</div>
-
-				</div>
-			</div>	<!-- END DOCTOR #1 -->
-
-			<!-- DOCTOR #2 -->
-			<div class="col-md-6 col-lg-3">
-				<div class="doctor-1">
-
-					<!-- Doctor Photo -->
-					<div class="hover-overlay text-center">
-
-						<!-- Photo -->
-						<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/doctor-2.jpg" alt="doctor-photo-minaai">
-						<div class="item-overlay"></div>
-
-						<!-- Profile Link -->
-						<div class="profile-link">
-							<a class="btn btn-sm btn-tra-white black-hover" href="doctor-2.html" title="">View More Info</a>
-						</div>
-
-					</div>
-
-					<!-- Doctor Meta -->
-					<div class="doctor-meta">
-
-						<h5 class="h5-sm steelblue-color">Dr. Neha Sharma</h5>
-						<span class="blue-color">Senior Anesthesiologist</span>
-
-						<p class="p-sm grey-color">Dr. Sharma specializes in advanced anesthesia techniques, ensuring patient safety and comfort during surgical procedures.</p>
-
-					</div>
-
-				</div>
-			</div>	<!-- END DOCTOR #2 -->
-
-			<!-- DOCTOR #3 -->
-			<div class="col-md-6 col-lg-3">
-				<div class="doctor-1">
-
-					<!-- Doctor Photo -->
-					<div class="hover-overlay text-center">
-
-						<!-- Photo -->
-						<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/doctor-3.jpg" alt="doctor-photo-minaai">
-						<div class="item-overlay"></div>
-
-						<!-- Profile Link -->
-						<div class="profile-link">
-							<a class="btn btn-sm btn-tra-white black-hover" href="doctor-1.html" title="">View More Info</a>
-						</div>
-
-					</div>
-
-					<!-- Doctor Meta -->
-					<div class="doctor-meta">
-
-						<h5 class="h5-sm steelblue-color">Dr. Rajiv Malhotra</h5>
-						<span class="blue-color">Cardiologist</span>
-
-						<p class="p-sm grey-color">An expert in heart health, Dr. Malhotra provides cutting-edge treatments for cardiac conditions, from preventive care to complex interventions.</p>
-
-					</div>
-
-				</div>
-			</div>	<!-- END DOCTOR #3 -->
-
-			<!-- DOCTOR #4 -->
-			<div class="col-md-6 col-lg-3">
-				<div class="doctor-1">
-
-					<!-- Doctor Photo -->
-					<div class="hover-overlay text-center">
-
-						<!-- Photo -->
-						<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/doctor-4.jpg" alt="doctor-photo-minaai">
-						<div class="item-overlay"></div>
-
-						<!-- Profile Link -->
-						<div class="profile-link">
-							<a class="btn btn-sm btn-tra-white black-hover" href="doctor-1.html" title="">View More Info</a>
-						</div>
-
-					</div>
-
-					<!-- Doctor Meta -->
-					<div class="doctor-meta">
-
-						<h5 class="h5-sm steelblue-color">Dr. Pooja Nair</h5>
-						<span class="blue-color">Neurosurgeon</span>
-
-						<p class="p-sm grey-color">Dr. Nair specializes in treating neurological disorders, including brain and spine surgeries, with precision and expertise.</p>
-
-					</div>
-
-				</div>
-			</div>	<!-- END DOCTOR #4 -->
-
-		</div>	    <!-- End row -->
-
-		<!-- ALL DOCTORS BUTTON -->
-		<div class="row">
-			<div class="col-md-12 text-center">
-				<div class="all-doctors mb-40">
-					<a href="doctors_list" class="btn btn-blue blue-hover">Meet All Doctors</a>
-				</div>
-			</div>
-		</div>
-
-	</div>	   <!-- End container -->
-</section>	<!-- END DOCTORS-1 -->
-
-
+        <div class="row text-center g-0">
+            {% for doctor in top_doctors %}
+            <div class="col-lg-3 col-md-6 col-sm-12 d-flex justify-content-center">
+                <div class="card fixed-doctor-card shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <img src="{{ doctor.image_url }}" alt="{{ doctor.name }}" class="img-fluid fixed-doctor-img1">
+                        <h5 class="card-title text-dark">{{ doctor.name }}</h5>
+                        <p class="text-muted">{{ doctor.speciality }}</p>
+						<a href="doctors_list" class="btn btn-blue blue-hover">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 
 <section id="info-10" class="bg-blue info-section division">
 
