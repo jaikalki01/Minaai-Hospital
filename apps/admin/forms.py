@@ -260,15 +260,10 @@ class DepartmentForm(FlaskForm):
     edit = SubmitField('Edit')
 
 class TestimonialForm(FlaskForm):
-    doctor_id = SelectField('Select Doctor', coerce=int, validators=[DataRequired()])
     patient_name = StringField('Patient Name', validators=[DataRequired()])
     feedback = TextAreaField('Feedback', validators=[DataRequired(), Length(min=10, max=500)])
     rating = IntegerField('Rating (1-5)', validators=[DataRequired(), NumberRange(min=1, max=5)])
     submit = SubmitField('Submit')
-
-    def __init__(self, *args, **kwargs):
-        super(TestimonialForm, self).__init__(*args, **kwargs)
-        self.doctor_id.choices = [(doc.id, doc.name) for doc in Doctors_profiles.query.all()]
 
 
 class AppointmentForm(FlaskForm):

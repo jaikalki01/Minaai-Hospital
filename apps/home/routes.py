@@ -11,7 +11,7 @@ from apps import db
 from apps.common.util import get_doctors
 from apps.home import blueprint
 from apps.home.forms import *
-from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment
+from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage
 from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
@@ -303,6 +303,37 @@ def inject_doctors():
 
     return {'doctors_by_department': doctors_by_department}  # Now available in all templates
 
+
+@blueprint.context_processor
+def inject_testimonials():
+    testimonials = (
+        db.session.query(
+            Testimonial.patient_name,
+            Testimonial.feedback,
+            Testimonial.rating,
+            Testimonial.created_at,
+        TestimonialImage.image_url  # Join image URL
+    )
+        .outerjoin(TestimonialImage, Testimonial.id == TestimonialImage.testimonial_id)  # Ensure correct join
+        .order_by(Testimonial.created_at.desc())  # Latest testimonials first
+        .limit(5)  # Fetch only the available entries (up to 5)
+        .all()
+    )
+
+    formatted_testimonials = [
+        {
+            "patient_name": t.patient_name,
+            "feedback": t.feedback,
+            "rating": t.rating,
+            "created_at": t.created_at.strftime('%b %d, %Y'),
+            "image_url": t.image_url if t.image_url else "{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181859.jpg"  # Default avatar fallback
+        }
+        for t in testimonials
+    ]
+
+    return {"latest_testimonials": formatted_testimonials}  # Available in all templates
+
+
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
     doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
@@ -378,3 +409,4 @@ def get_departments_with_doctors():
         })
 
     return render_template('admin/admin/fetch/department_list.html', departments=result)
+
