@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
     {% block title %}
-
-
   {% endblock title %}
   <!-- Favicons -->
   {% block stylesheets %}
   {% endblock stylesheets %}
-    <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/favicon.ico" rel="icon">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/favicon.ico" rel="icon">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/minaai-layout/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -20,13 +18,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
 <!-- FAVICON AND TOUCH ICONS  -->
-<link rel="shortcut icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png" type="image/x-icon">
-<link rel="icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png" type="image/x-icon">
-<link rel="apple-touch-icon" sizes="152x152" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
-<link rel="apple-touch-icon" sizes="120x120" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
-<link rel="apple-touch-icon" sizes="76x76" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
-<link rel="apple-touch-icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/"{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
-
+<link rel="shortcut icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png" type="image/x-icon">
+<link rel="icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="152x152" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
+<link rel="apple-touch-icon" sizes="76x76" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/minai-logo.png">
+<link rel="apple-touch-icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/assets_minaai/images/minaai-layout/minai-logo.png">
+ <link rel="icon" type="image/x-icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/favicon.ico">
   <!-- Vendor CSS Files -->
   <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/bootstrap.min.css" rel="stylesheet">
   <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/css/animate.css" rel="stylesheet">
@@ -85,7 +83,9 @@
 
 {% endblock content %}
 
-
+{% if request.path != "/appointment.html" %}
+    {% include 'includes/appointment.html' %}
+{% endif %}
       {% include 'includes/minaai_footer.html' %}
   </div>
 
