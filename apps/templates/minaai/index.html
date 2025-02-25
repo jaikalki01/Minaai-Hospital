@@ -49,6 +49,45 @@
 	{% endblock title %}
 {% block stylesheets %}
 <style>
+	 /* Testimonial Card Styling */
+
+	 .testimonial-img img {
+    width: 100px; /* Fixed width */
+    height: 100px; /* Fixed height */
+    object-fit: cover; /* Ensures the image fills the area without distortion */
+    border-radius: 50%; /* Circular image */
+    border: 3px solid #007bff; /* Optional border for styling */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow effect */
+}
+
+    .testimonial-card {
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        border-radius: 12px;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .testimonial-icon {
+        font-size: 50px;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .rating i {
+        font-size: 18px;
+    }
+
+    /* Responsive Spacing */
+    @media (max-width: 768px) {
+        .testimonial-card {
+            margin-bottom: 20px;
+        }
+    }
 	.img1{
 	width: 100%;
     height: 550px !important;
@@ -736,279 +775,42 @@
  	</div>	    <!-- End container -->
 </section>	 <!-- END VIDEO-1 -->
 
-
-
-			<!-- TESTIMONIALS-2
-			============================================= -->
-			<section id="reviews-2" class="bg-lightgrey wide-100 reviews-section division">
-				<div class="container">
-
-
-					<!-- SECTION TITLE -->	
-					<div class="row">	
-						<div class="col-lg-10 offset-lg-1 section-title">		
-
-							<!-- Title 	-->	
-							<h3 class="h3-md steelblue-color">What Our Patients Say</h3>	
+<!-- my testimonial-->
+<section id="testimonials" class="py-5 bg-light">
+    <div class="container">
+       <div class="col-lg-10 offset-lg-1 section-title">
+							<!-- Title 	-->
+							<h3 class="h3-md steelblue-color">What Our Patients Say</h3>
 
 							<!-- Text -->
 							<p><p>We take pride in delivering exceptional healthcare. Here's what our patients have to say about their experiences
 							</p>
-						</div> 
-					</div>	 <!-- END SECTION TITLE -->
-				
-					
-					<!-- TESTIMONIALS CONTENT -->
-					<div class="row">
-						<div class="col-md-12">					
-							<div class="owl-carousel owl-theme reviews-holder">
-
-						
-								<!-- TESTIMONIAL #1 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-1.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-											<p>"The care I received was beyond excellent. The staff was compassionate and the doctors were very thorough in their diagnosis and treatment."
-										</p>	
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Rajesh Kumar</h5>
-											<span>Programmer</span>
-										</div>							
-																
-									</div>						
-								</div>	<!--END  TESTIMONIAL #1 -->
-						
-						
-								<!-- TESTIMONIAL #2 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-2.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-										<p>"I’m extremely grateful to the Minaai Hospital team for their expertise. The treatment was precise, and they always made sure I was comfortable throughout."
-										</p>
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm"> Aarti Desai</h5>
-											<span>Project Manager</span>
-										</div>
-
-									</div>						
-								</div>	<!-- END TESTIMONIAL #2 -->
-						
-						
-								<!-- TESTIMONIAL #3 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-3.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-										<p>"Minaai Hospital provided me with the best possible care. The advanced technology and the professionalism of the staff made my recovery much easier."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Sanjay Reddy</h5>
-											<span>Photographer</span>
-										</div>
-
-									</div>						
-								</div>	<!-- END TESTIMONIAL #3 -->
-
-
-								<!-- TESTIMONIAL #4 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-4.jpg" alt="testimonial-avatar">
-										</div>	
-																
-										<!-- Testimonial Text -->
-										<p>"Thank you, Minaai Hospital, for the excellent care. The doctors took the time to explain everything to me, making me feel confident in my treatment plan."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Neha Sharma</h5>
-											<span>Teacher</span>
-										</div>
-					
-									</div>						
-								</div>	<!-- END TESTIMONIAL #4 -->
-								
-								
-								<!-- TESTIMONIAL #5 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-5.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-										<p>"From the moment I arrived, the staff made me feel like family. I had a smooth experience, and I am now recovering well thanks to their dedication."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Deepak Gupta</h5>
-											<span>Entrepreneur</span>
-										</div>						
-																
-									</div>						
-								</div>	<!-- END TESTIMONIAL #5 -->
-								
-								
-								<!-- TESTIMONIAL #6 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-6.jpg" alt="testimonial-avatar">
-										</div>	
-																
-										<!-- Testimonial Text -->
-									<p>"The level of care I received during my treatment at Minaai Hospital was exceptional. I would recommend it to anyone seeking high-quality healthcare."
-										</p>
-
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm"> Pooja Iyer</h5>
-											<span>Nurse</span>
-										</div>
-
-									</div>						
-								</div>	<!-- END TESTIMONIAL #6 -->
-								
-								
-								<!-- TESTIMONIAL #7 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-7.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-										<p>"The hospital’s team of doctors and staff made my treatment process as comfortable as possible. Their support was invaluable to my recovery."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm"> Vikram Singh.</h5>
-											<span> Student</span>
-										</div>
-
-									</div>						
-								</div>	<!-- END TESTIMONIAL #7 -->
-
-
-								<!-- TESTIMONIAL #8 -->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>	
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-8.jpg" alt="testimonial-avatar">
-										</div>
-																
-										<!-- Testimonial Text -->
-										<p>"Minaai Multispeciality Hospital’s commitment to patient care is unmatched. I felt heard, cared for and well-informed throughout my treatement."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Radhika Mehta</h5>
-											<span>Homemaker</span>
-										</div>							
-																
-									</div>						
-								</div>	<!-- END TESTIMONIAL #8 -->
-
-
-								<!-- TESTIMONIAL #9-->
-								<div class="review-2">
-									<div class="review-txt text-center">
-
-										<!-- Quote -->
-										<div class="quote"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/quote.png" alt="quote-img" /></div>
-
-										<!-- Author Avatar -->
-										<div class="testimonial-avatar">
-											<img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/review-author-9.jpg" alt="testimonial-avatar">
-										</div>	
-																
-										<!-- Testimonial Text -->
-											<p>"I’ve had excellent experiences with the services at Minaai Hospital. The medical professionals are not only knowledgeable but also compassionate."
-										</p>
-
-										<!-- Testimonial Author -->
-										<div class="review-author">
-											<h5 class="h5-sm">Pradeep Patel</h5>
-											<span>Business Owner</span>
-										</div>
-						
-									</div>						
-								</div>	<!-- END TESTIMONIAL #9 -->
-
-							
-							</div>
-						</div>									
-					</div>	<!-- END TESTIMONIALS CONTENT --> 
-							
-						
-				</div>	   <!-- End container -->
-			</section>	 <!-- END TESTIMONIALS-2 -->
-
-
-
-
+						</div>
+        <div class="row">
+            {% for testimonial in latest_testimonials %}
+            <div class="col-md-4">
+                <div class="card testimonial-card shadow-lg border-0">
+                    <div class="card-body text-center">
+                        <div class="testimonial-img mb-3">
+    <img src="{{ testimonial.image_url }}"
+         alt="Patient Image"
+         class="rounded-circle img-fluid">
+</div>
+                        <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
+                        <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
+                        <p class="rating text-warning">
+                            {% for _ in range(testimonial.rating) %}
+                                <i class="fas fa-star"></i>
+                            {% endfor %}
+                        </p>
+                        <p class="text-muted small">Posted on {{ testimonial.created_at }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 			<!-- DOCTORS-1
 			============================================= -->
 	<section id="doctors-1" class="wide-40 doctors-section division">
