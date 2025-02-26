@@ -11,7 +11,7 @@ from apps import db
 from apps.common.util import get_doctors
 from apps.home import blueprint
 from apps.home.forms import *
-from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage, DoctorImage
+from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage, DoctorImage,Cashless,CashlessImage
 from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
@@ -311,10 +311,6 @@ def inject_doctors_index():
 
     return {"top_doctors": formatted_doctors}
 
-
-
-
-
 @blueprint.context_processor
 def inject_doctors():
     doctors = (
@@ -342,7 +338,6 @@ def inject_doctors():
         })
 
     return {'doctors_by_department': doctors_by_department}  # Now available in all templates
-
 
 @blueprint.context_processor
 def inject_testimonials():
@@ -372,6 +367,33 @@ def inject_testimonials():
     ]
 
     return {"latest_testimonials": formatted_testimonials}  # Available in all templates
+
+@blueprint.context_processor
+def inject_cashless_providers():
+    cashless_providers = (
+        db.session.query(
+            Cashless.company_name,
+            Cashless.links,
+            Cashless.description,
+        CashlessImage.image_url  # Add image_url here
+
+    )
+        .outerjoin(CashlessImage, Cashless.id == CashlessImage.cashless_id)  # Ensure image is fetched
+        .order_by(Cashless.company_name)
+        .all()
+    )
+
+    formatted_providers = [
+        {
+            "company_name": provider.company_name,
+            "links": provider.links if provider.links else "#",
+            "description": provider.description,
+            "image": provider.image_url if provider.image_url else "/static/default_provider.png"# Ensure default fallback
+        }
+        for provider in cashless_providers
+    ]
+
+    return {"cashless_providers": formatted_providers}  # Now available in all templates
 
 
 @blueprint.route('/doctor/<token>')

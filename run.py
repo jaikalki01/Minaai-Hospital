@@ -43,5 +43,5 @@ app.jinja_env.filters['get_doctors'] = lambda _: get_doctors
 app.jinja_env.filters['get_departments'] = lambda _: get_departments
 
 if __name__ == "__main__":
-    app.run(debug=True)
-    #app.run(host="0.0.0.0", debug=True)
+    #app.run(debug=True)
+    app.run(host="0.0.0.0", debug=True)

@@ -1,0 +1,108 @@
+{% extends "layouts/minaai_layout.html" %}
+
+{% block content %}
+<style>
+    .view-profile {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 12px;
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .view-profile:hover {
+        background-color: #0056b3;
+    }
+
+    .provider-container {
+        background-color: white;
+        padding: 30px;
+        border: 1px solid #BFBFBF;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        transition: transform 0.3s ease-in-out;
+        margin-bottom: 40px;
+    }
+
+    .provider-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 10px 0;
+    }
+
+    .provider-text {
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .provider-img {
+        width: 100%;
+        max-width: 250px;
+        height: 200px;
+        object-fit: contain;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+</style>
+
+<div id="breadcrumb" class="division">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="breadcrumb-holder">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Cashless Providers</li>
+                        </ol>
+                    </nav>
+                    <h4 class="h4-sm steelblue-color">Cashless Providers</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="cashless-providers py-5">
+    <div class="container">
+        <div class="row">
+            {% for provider in cashless_providers %}
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <img src="{{ provider.image if provider.image else url_for('static', filename='default_provider.png') }}"
+                             class="provider-img"
+                             alt="{{ provider.company_name }} Logo">
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">{{ provider.company_name }}</h2>
+                        <p class="provider-text">{{ provider.links if provider.links else 'N/A' }}</p>
+                        <a href="{{ 'https://' + provider.links if 'http' not in provider.links else provider.links }}"
+   class="view-profile"
+   target="_blank">
+   Visit Website
+</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+
+{% endblock content %}
+
+{% block javascripts %}
+
+{% endblock javascripts %}

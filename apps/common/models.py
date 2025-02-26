@@ -244,7 +244,6 @@ class Doctors_profiles(db.Model):
     appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
     image = db.relationship('DoctorImage', back_populates='doctor', uselist=False, cascade="all, delete")
 
-
 class DoctorImage(db.Model):
     __tablename__ = 'doctor_image'
 
@@ -254,7 +253,7 @@ class DoctorImage(db.Model):
     # One-to-one relationship with Doctors_profiles
     doctor = db.relationship('Doctors_profiles', back_populates='image')
 
-
+# Department table
 class Department(db.Model):
     __tablename__ = 'department'
 
@@ -290,13 +289,25 @@ class Cashless(db.Model):
     description = db.Column(db.String(512), nullable=False)  # Fixed typo and increased length
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=False)  # Foreign key to Users
 
+    # Relationship
+    image = db.relationship('CashlessImage', back_populates='cashless_relation', uselist=False, cascade="all, delete")
+
+class CashlessImage(db.Model):
+    __tablename__ = 'cashless_image'
+
+    cashless_id = db.Column(db.Integer, db.ForeignKey('cashless.id'), unique=True, nullable=False,primary_key=True)
+    image_url = db.Column(db.String(255), nullable=False)
+
+    # One-to-one relationship with Doctors_profiles
+    cashless_relation = db.relationship('Cashless', back_populates='image')
+
 # Testimonial table
 class Testimonial(db.Model):
     __tablename__ = 'testimonials'
 
     id = db.Column(db.Integer, primary_key=True)
     doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=True)  # ✅ Add this if needed
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), nullable=True)
     patient_name = db.Column(db.String(200), nullable=False)
     feedback = db.Column(db.Text, nullable=False)
     rating = db.Column(db.Integer, nullable=False)  # 1-5 rating system
@@ -306,7 +317,6 @@ class Testimonial(db.Model):
     doctor = db.relationship('Doctors_profiles', back_populates='testimonials')
     user = db.relationship('Users', back_populates='testimonials', foreign_keys=[user_id])
     image = db.relationship('TestimonialImage', back_populates='testimonial', uselist=False, cascade="all, delete")
-
 
 class TestimonialImage(db.Model):
     __tablename__ = 'testimonial_image'

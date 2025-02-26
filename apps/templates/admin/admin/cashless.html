@@ -7,6 +7,7 @@
 
 {% block content %}
 
+
   <div class="py-4" style="padding-bottom: 0px !important;">
       <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
           <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -94,6 +95,7 @@
    <form action="{{ url_for('admin_blueprint.delete_cashless', id=cashless.id) }}" method="post" class="d-inline">
                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</button>
                         </form>
+               <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#upload_image{{ cashless.id }}">Upload Img</button>
            </td>
         </tr>
          <div class="modal fade" id="editDoctorModal{{ cashless.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel" aria-hidden="true">
@@ -124,36 +126,64 @@
                         </div>
                     </div>
                     </div>
+
+                         <div class="modal fade" id="upload_image{{ cashless.id }}" tabindex="-1" aria-labelledby="upload_image" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Upload Image</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                           <form method="POST" action="{{ url_for('admin_blueprint.upload_cashless_image') }}" class="upload-form" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <input type="hidden" class="form-control" name="cashless_id" value="{{ cashless.id }}" required>
+
+    <div class="mb-3">
+        <label for="fileInput" class="form-label">Upload Image</label>
+        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+</form>
+  </div>
+                        </div>
+                    </div>
+                    </div>
+
         {% endfor %}
          </tbody>
 
 </table>
    </div>
     <!-- Pagination Controls -->
-    <nav aria-label="User Pagination">
-        <ul class="pagination">
-            {% if cashless.has_prev %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=cashless.prev_num, per_page=users.per_page) }}">Previous</a>
-                </li>
-            {% endif %}
 
-            {% for page_num in cashless.iter_pages() %}
-                {% if page_num %}
-                    <li class="page-item {% if cashless.page == page_num %}active{% endif %}">
-                        <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=page_num, per_page=cashless.per_page) }}">{{ page_num }}</a>
-                    </li>
-                {% endif %}
-            {% endfor %}
-
-            {% if cashless.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=cashless.next_num, per_page=cashless.per_page) }}">Next</a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
 </div>
+  <nav>
+            <ul class="pagination">
+                {% if cashless.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=cashless.prev_num) }}">Previous</a>
+                </li>
+                {% endif %}
+
+                {% for page_num in cashless.iter_pages() %}
+                {% if page_num %}
+                <li class="page-item {% if page_num == cashless.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=page_num) }}">{{ page_num }}</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+                {% endfor %}
+
+                {% if cashless.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin_blueprint.cashless', page=cashless.next_num) }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
 {% endblock content %}
 
 <!-- Specific Page JS goes HERE  -->
