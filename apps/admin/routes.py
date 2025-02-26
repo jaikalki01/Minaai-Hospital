@@ -810,8 +810,6 @@ def testimonials():
 
     return render_template('/admin/admin/testimonials.html', testimonials=testimonials, form=form)
 
-
-
 @blueprint.route('/edit_testimonial/<int:id>', methods=["POST"])
 @login_required
 def edit_testimonial(id):
@@ -831,7 +829,6 @@ def edit_testimonial(id):
 
     return redirect(url_for('admin_blueprint.testimonials'))
 
-
 @blueprint.route('/delete_testimonial/<int:id>', methods=["POST"])
 @login_required
 def delete_testimonial(id):
@@ -845,7 +842,6 @@ def delete_testimonial(id):
         flash(f'Error: {str(e)}', 'danger')
 
     return redirect(url_for('admin_blueprint.testimonials'))
-
 
 # Cashless
 @blueprint.route('/cashless')
@@ -1154,6 +1150,68 @@ def upload_testimonial_image():
 
 
     response = add_or_update_testimonial_image(testimonial_id, file)
+    flash(response["message"], response["status"])
+    return redirect(request.referrer)  # Redirect back to the previous page
+
+# cashless
+def add_or_update_cashless_image(cashless_id, file):
+    if file and allowed_file(file.filename):
+        filename = secure_filename(f"cashless_{cashless_id}.{file.filename.rsplit('.', 1)[1].lower()}")
+
+        # Ensure upload directory exists
+        static_dir = os.path.join(current_app.root_path, 'static', 'assets_jaikalki', 'assets_minaai', 'images', "uploads")
+        os.makedirs(static_dir, exist_ok=True)
+
+        filepath = os.path.join(static_dir, filename)  # Full system path
+        web_path = f"/static/assets_jaikalki/assets_minaai/images/uploads/{filename}"  # Web path
+
+        # Ensure testimonial exists
+        cashless_exists = Cashless.query.get(cashless_id)
+        if not cashless_exists:
+            return {"message": "Cashless ID does not exist.", "status": "error"}
+
+        # Check if testimonial already has an image
+        existing_image = CashlessImage.query.filter_by(cashless_id=cashless_id).first()
+
+        if existing_image:
+            old_filepath = existing_image.image_url
+            old_image_path = os.path.join(current_app.root_path, old_filepath.lstrip('/'))
+
+            # Delete old image file if exists
+            if old_filepath and os.path.exists(old_image_path):
+                os.remove(old_image_path)
+
+            existing_image.image_url = web_path  # Update new image path
+        else:
+            new_image = CashlessImage(cashless_id=cashless_id, image_url=web_path)
+            db.session.add(new_image)
+
+        # Save the new file
+        try:
+            file.save(filepath)
+            db.session.commit()
+            return {"message": "Cashless image uploaded successfully.", "status": "success", "image_path": web_path}
+        except Exception as e:
+            db.session.rollback()
+            return {"message": f"Error updating image: {str(e)}", "status": "error"}
+    else:
+        return {"message": "Invalid file format.", "status": "error"}
+
+
+@blueprint.route('/upload_cashless_image', methods=['POST'])
+@login_required
+def upload_cashless_image():
+    if 'file' not in request.files:
+        return jsonify({"message": "No file uploaded.", "status": "error"})
+
+    file = request.files['file']
+    try:
+        cashless_id = int(request.form.get('cashless_id'))
+    except ValueError:
+        return jsonify({"message": "Invalid Cashless ID.", "status": "error"})
+
+
+    response = add_or_update_cashless_image(cashless_id, file)
     flash(response["message"], response["status"])
     return redirect(request.referrer)  # Redirect back to the previous page
 
