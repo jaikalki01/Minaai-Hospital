@@ -5,13 +5,13 @@ Copyright (c) 2019 - present AppSeed.us
 import random
 from functools import wraps
 
-from flask import Flask, render_template, redirect, request, session, url_for, flash, jsonify
+from flask import Flask, render_template, redirect, request, session, url_for, flash, jsonify,current_app
 from flask_login import login_user, current_user, login_required
 from apps import db
 from apps.common.util import get_doctors
 from apps.home import blueprint
 from apps.home.forms import *
-from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage
+from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage, DoctorImage
 from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
@@ -273,7 +273,47 @@ def doctors_list():
 
 
 
-    return render_template('/admin/admin/fetch/doctors_list.html', doctors=doctors_with_images)
+    return render_template('/minaai/doctors_list.html', doctors=doctors_with_images)
+
+from flask import current_app, url_for
+
+from flask import current_app, url_for
+
+@blueprint.context_processor
+def inject_doctors_index():
+    doctors = (
+        db.session.query(
+            Doctors_profiles.id,
+            Doctors_profiles.name,
+            Doctors_profiles.token,
+            Doctors_profiles.speciality,
+            DoctorImage.image_url
+        )
+        .outerjoin(DoctorImage, DoctorImage.doctor_id == Doctors_profiles.id)
+        .order_by(db.func.random())
+        .limit(4)
+        .all()
+    )
+
+    formatted_doctors = [
+        {
+            "name": doctor.name,
+            "speciality": doctor.speciality,
+            "image_url": (
+                url_for('static', filename=doctor.image_url.replace("\\", "/").replace("apps/static/", ""))
+                if doctor.image_url
+                else url_for('static', filename='assets_minaai/images/minai-logo.png')  # Default image
+            ),
+            "profile_link": f"/doctor/{doctor.token}"
+        }
+        for doctor in doctors
+    ]
+
+    return {"top_doctors": formatted_doctors}
+
+
+
+
 
 @blueprint.context_processor
 def inject_doctors():
@@ -338,7 +378,7 @@ def inject_testimonials():
 def doctor_profile(token):
     doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
     profile_image = f"doctor_{doctor.id}.jpg"
-    return render_template('admin/admin/fetch/doctor_profile.html', doctor=doctor , profile_image=profile_image)
+    return render_template('/minaai/doctor_profile.html', doctor=doctor , profile_image=profile_image)
 
 @blueprint.route('/department_list', methods=['GET'])
 def department_list():
@@ -373,13 +413,13 @@ def department_list():
             } for doctor in doctors]
         })
 
-    return render_template('/admin/admin/fetch/department_list.html', departments=department_data)
+    return render_template('/minaai/department_list.html', departments=department_data)
 
 @blueprint.route('/department/<token>')
 def department_profile(token):
     department = Department.query.filter_by(token=token).first_or_404()
     profile_image = f"department_{department.id}.jpg"
-    return render_template('admin/admin/fetch/department_profile.html', department=department , profile_image=profile_image)
+    return render_template('/minaai/department_profile.html', department=department , profile_image=profile_image)
 
 @blueprint.route('/doctors_list_department', methods=['GET'])
 def get_departments_with_doctors():
@@ -408,5 +448,5 @@ def get_departments_with_doctors():
             ]
         })
 
-    return render_template('admin/admin/fetch/department_list.html', departments=result)
+    return render_template('/minaai/department_list.html', departments=result)
 

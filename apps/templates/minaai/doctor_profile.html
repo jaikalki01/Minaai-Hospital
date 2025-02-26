@@ -6,7 +6,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
-                <li class="breadcrumb-item"><a href="/profile.html">Profile</a></li>
+                <li class="breadcrumb-item"><a href="/doctors_list">Profile</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ doctor.name }}</li>
             </ol>
         </nav>
@@ -46,7 +46,7 @@
             <div class="col-md-12">
                 <div class="card shadow-sm p-4">
                     <h3 class="text-secondary">About Dr. {{doctor.name}}</h3>
-                    <p class="text-justify">Dr. {{ doctor.name }} specializes in treating joint disorders, autoimmune diseases, and complex musculoskeletal conditions. With extensive experience in cutting-edge treatments and minimally invasive procedures, he is committed to improving patient mobility and overall quality of life. His patient-first approach ensures compassionate care tailored to individual needs.</p>
+                    <p class="text-justify">{{ doctor.description }}</p>
                 </div>
             </div>
         </div>
