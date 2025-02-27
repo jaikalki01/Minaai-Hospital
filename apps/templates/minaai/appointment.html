@@ -1,171 +1,161 @@
-
 {% extends "layouts/minaai_layout.html" %}
 
 {% block content %}
 <!-- BREADCRUMB
 			============================================= -->
-			<div id="breadcrumb" class="division">
-				<div class="container">
-					<div class="row">
-						<div class="col">
-							<div class=" breadcrumb-holder">
+<div id="breadcrumb" class="division">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class=" breadcrumb-holder">
 
-								<!-- Breadcrumb Nav -->
-								<nav aria-label="breadcrumb">
-								  	<ol class="breadcrumb">
-								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
-								    	<li class="breadcrumb-item active" aria-current="page">Appointment</li>
-								  	</ol>
-								</nav>
+                    <!-- Breadcrumb Nav -->
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Appointment</li>
+                        </ol>
+                    </nav>
 
-								<!-- Title -->
-								<h4 class="h4-sm steelblue-color">Appointment</h4>
+                    <!-- Title -->
+                    <h4 class="h4-sm steelblue-color">Appointment</h4>
 
-							</div>
-						</div>
-					</div>  <!-- End row -->
-				</div>	<!-- End container -->
-			</div>	<!-- END BREADCRUMB -->
+                </div>
+            </div>
+        </div>  <!-- End row -->
+    </div>    <!-- End container -->
+</div>    <!-- END BREADCRUMB -->
 
-			<!-- APPOINTMENT PAGE
-			============================================= -->
-			<div id="appointment-page" class="wide-60 appointment-page-section division">
-				<div class="container">
-				 	<div class="row">
+<!-- APPOINTMENT PAGE
+============================================= -->
+<div id="appointment-page" class="wide-60 appointment-page-section division">
+    <div class="container">
+        <div class="row d-flex align-items-center">
+            <!-- SERVICE DETAILS -->
+            <div class="col-lg-6">
+                <div class="txt-block pr-30">
 
+                    <!-- Title -->
+                    <h3 class="h3-md steelblue-color">Book an Appointment</h3>
 
-				 		<!-- SERVICE DETAILS -->
-				 		<div class="col-lg-8">
-				 			<div class="txt-block pr-30">
-
-				 				<!-- Title -->
-								<h3 class="h3-md steelblue-color">Book an Appointment</h3>
-
-								<!-- APPOINTMENT FORM -->
-								 {% set math = ''|math_problem %}
+                    <!-- APPOINTMENT FORM -->
+                    {% set math = ''|math_problem %}
 
 
-								<div  class="text-center">
-									<form name="appointmentform" class="row appointment-form">
+                    <div class="text-center">
+                        <form name="appointmentform" class="row appointment-form">
 
-    <!-- Department Dropdown -->
-
-
-    <!-- Doctor Dropdown -->
-    <div id="input-doctor" class="col-md-12 input-doctor">
-        <select id="inlineFormCustomSelect2" name="doctor" class="custom-select doctor" required>
-            <option value="">Select Doctor</option>
-        </select>
-    </div>
-										<div id="input-department" class="col-md-12 input-department">
-        <select id="inlineFormCustomSelect1" name="department" class="custom-select department" required>
-
-		</select>
-    </div>
-
-    <!-- Patient Type -->
-    <div id="input-patient" class="col-md-12 input-patient">
-        <select id="inlineFormCustomSelect3" name="patient" class="custom-select patient" required>
-            <option value="">Have You Visited Us Before?*</option>
-            <option>New Patient</option>
-            <option>Returning Patient</option>
-            <option>Other</option>
-        </select>
-    </div>
-
-    <!-- Appointment Date -->
-    <div id="input-date" class="col-lg-12">
-        <input id="datetimepicker" type="text" name="date" class="form-control date" placeholder="Appointment Date" required>
-    </div>
-
-    <!-- Name -->
-    <div id="input-name" class="col-lg-12">
-        <input type="text" name="name" class="form-control name" placeholder="Enter Your Name*" required>
-    </div>
-
-    <!-- Email -->
-    <div id="input-email" class="col-lg-12">
-        <input type="text" name="email" class="form-control email" placeholder="Enter Your Email*" required>
-    </div>
-
-    <!-- Phone -->
-    <div id="input-phone" class="col-lg-12">
-        <input type="tel" name="phone" class="form-control phone" placeholder="Enter Your Phone Number*" required>
-    </div>
-
-    <!-- Message -->
-    <div id="input-message" class="col-lg-12 input-message">
-        <textarea class="form-control message" name="message" rows="6" placeholder="Your Message ..."></textarea>
-    </div>
-
-    <!-- Math Problem for Anti-Spam -->
-    <div class="col-12">
-        <label for="mathProblem">Solve this problem to submit the form:</label>
-        <div id="mathProblem">
-            <strong>{{ math.num1 }} + {{ math.num2 }} = ?</strong>
-        </div>
-        <input type="number" name="math_answer" class="form-control" placeholder="Your Answer" required>
-        <input type="hidden" name="correct_answer" value="{{ math.correct_answer }}">
-    </div>
-
-    <!-- Submit Button -->
-    <div class="col-lg-12 form-btn">
-        <button type="submit" class="btn btn-blue blue-hover submit">Request an Appointment</button>
-    </div>
-
-    <!-- Form Message -->
-    <div class="col-lg-12 appointment-form-msg text-center">
-        <div class="sending-msg"><span class="loading"></span></div>
-    </div>
-
-</form>
+                            <!-- Department Dropdown -->
 
 
-								</div>	<!-- END APPOINTMENT FORM -->
-							<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                            <!-- Doctor Dropdown -->
+                            <div id="input-doctor" class="col-md-12 input-doctor">
+                                <select id="inlineFormCustomSelect2" name="doctor" class="custom-select doctor"
+                                        required>
+                                    <option value="">Select Doctor</option>
+                                </select>
+                            </div>
+                            <div id="input-department" class="col-md-12 input-department">
+                                <input id="inlineFormCustomSelect1" type="text" name="department"
+                                       class="custom-select department" required>
 
 
+                            </div>
 
-				 			</div>
-				 		</div>	<!-- END SERVICE DETAILS -->
+                            <!-- Patient Type -->
+                            <div id="input-patient" class="col-md-12 input-patient">
+                                <select id="inlineFormCustomSelect3" name="patient" class="custom-select patient"
+                                        required>
+                                    <option value="">Have You Visited Us Before?*</option>
+                                    <option>New Patient</option>
+                                    <option>Returning Patient</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Appointment Date -->
+                            <div id="input-date" class="col-lg-12">
+                                <input id="datetimepicker" type="text" name="date" class="form-control date"
+                                       placeholder="Appointment Date" required>
+                            </div>
+
+                            <!-- Name -->
+                            <div id="input-name" class="col-lg-12">
+                                <input type="text" name="name" class="form-control name" placeholder="Enter Your Name*"
+                                       required>
+                            </div>
+
+                            <!-- Email -->
+                            <div id="input-email" class="col-lg-12">
+                                <input type="text" name="email" class="form-control email"
+                                       placeholder="Enter Your Email*" required>
+                            </div>
+
+                            <!-- Phone -->
+                            <div id="input-phone" class="col-lg-12">
+                                <input type="tel" name="phone" class="form-control phone"
+                                       placeholder="Enter Your Phone Number*" required>
+                            </div>
+
+                            <!-- Message -->
+                            <div id="input-message" class="col-lg-12 input-message">
+                                <textarea class="form-control message" name="message" rows="6"
+                                          placeholder="Your Message ..."></textarea>
+                            </div>
+
+                            <!-- Math Problem for Anti-Spam -->
+                            <div class="col-12">
+                                <label for="mathProblem">Solve this problem to submit the form:</label>
+                                <div id="mathProblem">
+                                    <strong>{{ math.num1 }} + {{ math.num2 }} = ?</strong>
+                                </div>
+                                <input type="number" name="math_answer" class="form-control" placeholder="Your Answer"
+                                       required>
+                                <input type="hidden" name="correct_answer" value="{{ math.correct_answer }}">
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-lg-12 form-btn">
+                                <button type="submit" class="btn btn-blue blue-hover submit">Request an Appointment
+                                </button>
+                            </div>
+
+                            <!-- Form Message -->
+                            <div class="col-lg-12 appointment-form-msg text-center">
+                                <div class="sending-msg"><span class="loading"></span></div>
+                            </div>
+
+                        </form>
 
 
-				 		<!-- SIDEBAR -->
-						<aside id="sidebar" class="col-lg-4">
+                    </div>    <!-- END APPOINTMENT FORM -->
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-							<!-- TEXT WIDGET -->
-							<div id="txt-widget" class="sidebar-div mb-50">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div id="txt-widget" class="sidebar-div mb-50 mt-4 mt-sm-4">
 
-								<!-- Title -->
-								<h5 class="h5-sm steelblue-color">The Heart Of Hospital</h5>
+                    <h5 class="h5-sm steelblue-color text-center ">The Heart Of Hospital</h5>
 
-								<!-- Head of Clinic -->
-								<div class="txt-widget-unit mb-15 clearfix d-flex align-items-center">
+                    <div class="d-flex justify-content-center py-4 remove-padding-mobile">
 
-									<!-- Avatar -->
-									<div class="txt-widget-avatar">
-										<img class="txt-widget-avatars" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180722.jpg"
-                 alt="txt-widget-avatar" style="
-					height: 680px  ;
-					width: 123%;
-					margin-top: 10px;
-					 box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),
-					-10px -10px 20px rgba(0, 0, 0, 0.2);object-fit: cover;
-					border-radius: 10px;">
-									</div>
+                        <img class="img-fluid w-60 shadow-lg"
+                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
+                             alt="txt-widget-avatar"
+                             style="border-radius: 5px;">
 
-									<!-- Data -->
+                    </div>
 
-							</div>	<!-- END TEXT WIDGET -->
-						</aside>   <!-- END SIDEBAR -->
+                </div>
+            </div>
 
+        </div>    <!-- End row -->
+    </div>     <!-- End container -->
+</div>    <!-- END APPOINTMENT PAGE -->
 
-					</div>	<!-- End row -->
-				</div>	 <!-- End container -->
-			</div>	<!-- END APPOINTMENT PAGE -->
-
- {% endblock content %}
+{% endblock content %}
 {% block javascripts %}
 
 <script>
@@ -229,5 +219,5 @@
         });
     });
 </script>
-		
+
 {% endblock javascripts %}
