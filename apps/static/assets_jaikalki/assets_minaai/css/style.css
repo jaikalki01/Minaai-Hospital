@@ -1,24 +1,4 @@
 
-
-
-
-/*
-  Template Name: MedService - Medical & Medical Health Landing Page Template
-  Theme URL: https://themeforest.net/user/jthemes
-  Description: MedService - Medical & Medical Health Landing Page Template
-  Author: Jthemes
-  Author URL: https://themeforest.net/user/jthemes
-  Version: 1.0.0
-  Tags: Responsive, HTML5 Template, Jthemes, One Page, Landing, Medical, Health, Healthcare, Doctor, Clinic, Care, Hospital
-*/
-
-
-
-
-/* ==========================================================================
-  01. GENERAL & BASIC STYLES
-  =========================================================================== */
-
 html {
   -webkit-font-smoothing: antialiased;
   font-size: 16px;
@@ -48,6 +28,12 @@ p, a {
   color: #444;
 }
 
+
+.container{
+max-width:1200px;
+}
+
+
 /* Buttons */
 button, .btn {
   font-family: 'Inter', sans-serif;
@@ -55,6 +41,7 @@ button, .btn {
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
+
 
 
 /*------------------------------------------------------------------*/
@@ -568,6 +555,25 @@ ul.content-list li:last-child {
   background-color: #0e8eab;
   border-color: #0e8eab;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*------------------------------------------*/
 /*  VIDEO POPUP ICON
@@ -1300,19 +1306,23 @@ p.header-widget-phone {
 
 #hero-1 {
   background-image: url('../minaai-image/home-banner.jpg');
-  background-size: cover;  /* Ensures the entire image is visible */
+  background-size: cover;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: top center;
   padding-top: 30px;
-  height: 100vh;  /* Adjust height as needed */
+  height: 100vh;
   width: 100%;
+  position:relative;
 }
+
+
 #hero-1 .hero-txt {
   position: absolute;
   top: 50%;
   left: 17%;
   transform: translateY(-50%);
   max-width: 100%;
+  width:100%;
 }
 
 
@@ -5798,37 +5808,75 @@ nav a#pull {
 }
 
 
-/*-------------------- mobile responsive ------------- */
+/*----------- Badal CSS -------------- */
 
+.img1 {
+    width: 100%;
+    object-fit: cover;
+    object-position: 22% 100%;
+    border-radius: 12px; /* Slightly more rounded for a smoother look */
+    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.25),
+    -4px -4px 12px rgba(0, 0, 0, 0.15); /* Reduced left shadow */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
 
+.ser-tab img{
+width:35px;
+}
 
-@media screen and (max-width: 776px) {
-    .txt-widget-avatars {
-        width: 115% !important;
-        height: auto !important;
-        max-height: 400px;
+.nav-pills .ser-tab a {
+color:black;
+}
+
+  .view-profile {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 12px;
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
     }
 
+    .view-profile:hover {
+        border:1px solid  #007bff;
+        color:black;
+        background-color:white;
 
-  #hero-1 {
-  background-image: url('../minaai-image/mb-banner.jpg');
-  background-size: cover;  /* Ensures the entire image is visible */
-  background-repeat: no-repeat;
-  background-position: center;
-  padding-top: 30px;
-  height: 100vh;  /* Adjust height as needed */
-  width: 100%;
-}
+    }
 
+    .provider-container {
+        background-color: white;
+        padding: 30px;
+        border: 1px solid #BFBFBF;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        transition: transform 0.3s ease-in-out;
+        margin-bottom: 40px;
+    }
 
+    .provider-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+    }
 
+    .breadcrumb {
+        background: transparent;
+        padding: 10px 0;
+    }
 
-#hero-1 .hero-txt {
-position:relative;
-left:0;
-top:0;
+    .provider-text {
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+    }
 
-
-}
-}
-
+    .provider-img {
+        width: 100%;
+        max-width: 250px;
+        height: 200px;
+        object-fit: contain;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
