@@ -79,15 +79,16 @@
                     <th>Name</th>
                     <th>Links</th>
                     <th>Description</th>
+                    <th>Action</th>
         </tr>
     </thead>
     <tbody>
          {% for cashless in cashless %}
         <tr>
                     <td>{{ loop.index }}</td>
-                    <td>{{ cashless.company_name }}</td>
-                    <td>{{ cashless.links }}</td>
-                    <td>{{ cashless.description }}</td>
+                    <td class="text-truncate" style="max-width: 150px;" data-bs-toggle="tooltip">{{ cashless.company_name }}</td>
+                    <td class="text-truncate" style="max-width: 150px;" data-bs-toggle="tooltip">{{ cashless.links }}</td>
+                    <td class="text-truncate" style="max-width: 100px;" data-bs-toggle="tooltip">{{ cashless.description }}</td>
 
            <td>
                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editDoctorModal{{ cashless.id }}">Edit</button>
@@ -303,4 +304,23 @@ function checkPasswordStrength() {
     feedback.innerText = strengthMessage;
 }
 </script>
+<script>
+    document.getElementById("searchBar").addEventListener("input", function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+            let companyName = row.cells[1].textContent.toLowerCase();
+            let links = row.cells[2].textContent.toLowerCase();
+            let description = row.cells[3].textContent.toLowerCase();
+
+            if (companyName.includes(filter) || links.includes(filter) || description.includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>
+
 {% endblock javascripts %}

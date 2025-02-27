@@ -1,15 +1,38 @@
 {% extends "layouts/minaai_layout.html" %}
 
 {% block content %}
-    <h2>Department Profile</h2>
-    <div class="profile-container">
-        <p><strong>Name:</strong> {{ department.category }}</p>
-        <p><strong>Description:</strong> {{ department.description if department.description else 'N/A' }}</p>
-<img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/' + profile_image) }}"
-     alt="Department Photo"
-     width="150">
 
-    </div>
+<div id="breadcrumb" class="division">
+				<div class="container">
+					<div class="row">
+						<div class="col">
+							<div class=" breadcrumb-holder">
+
+								<!-- Breadcrumb Nav -->
+								<nav aria-label="breadcrumb">
+								  	<ol class="breadcrumb">
+								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
+								    	<li class="breadcrumb-item active" aria-current="page">Department Profile</li>
+								  	</ol>
+								</nav>
+
+								<!-- Title -->
+								<h4 class="h4-sm steelblue-color">Department Profile</h4>
+
+							</div>
+						</div>
+					</div>  <!-- End row -->
+				</div>	<!-- End container -->
+			</div>	<!-- END BREADCRUMB -->
+
+
+    <div class="profile-container">
+    <p><strong>Name:</strong> {{ department.category }}</p>
+    <p><strong>Description:</strong> {{ department.description if department.description else 'N/A' }}</p>
+    <img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/' + profile_image) }}"
+         alt="Department Photo"
+         width="150">
+</div>
 
  {% endblock content %}
 

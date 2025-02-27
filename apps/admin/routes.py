@@ -646,6 +646,22 @@ def change_user_password():
                           )
 
 #Admin page for minaai start from here
+@blueprint.route('/minaai_dashboard', methods=['GET'])
+@login_required
+def minaai_dashboard():
+    total_doctors = Doctors_profiles.query.count()
+    total_departments = Department.query.count()
+    total_testimonials = Testimonial.query.count()
+    total_cashless_providers = Cashless.query.count()
+    total_appointments = Appointment.query.count()
+
+    return render_template('admin/admin/minaai-dashboard.html',
+                           total_doctors=total_doctors,
+                           total_departments=total_departments,
+                           total_testimonials=total_testimonials,
+                           total_cashless_providers=total_cashless_providers,
+                           total_appointments=total_appointments)
+
 @blueprint.route('/doctors', methods=["GET", 'POST'])
 @login_required
 def doctors():
@@ -908,10 +924,11 @@ def delete_cashless(id):
 def appointments():
     """Fetch and display all appointments in the admin panel."""
     appointments = Appointment.query.all()
-    appointment_list = []
+    doctors = Doctors_profiles.query.all()  # Fetch all doctors
+    departments = Department.query.all()   # Fetch all departments
 
+    appointment_list = []
     for appt in appointments:
-        # Get department and doctor names
         department = Department.query.get(appt.department_id)
         doctor = Doctors_profiles.query.get(appt.doctor_id)
 
@@ -924,19 +941,27 @@ def appointments():
             "time": appt.date.strftime("%H:%M"),
             "visited_before": "Yes" if appt.visited_before else "No",
             "department": department.category if department else "N/A",
+            "doctor_id": doctor.id if doctor else None,  # Store ID for dropdown preselection
             "doctor_name": doctor.name if doctor else "N/A",
             "description": appt.message
         })
 
-    return render_template('admin/admin/appointment.html', appointments=appointment_list, form=AppointmentForm())
+    form = AppointmentForm()
+    form.department_id.choices = [(d.id, d.category) for d in departments]  # FIXED: Using `category`
+    form.doctor_id.choices = [(d.id, d.name) for d in doctors]  # Ensure `name` exists in `Doctors_profiles`
+
+    return render_template('admin/admin/appointment.html',
+                           appointments=appointment_list,
+                           form=form,
+                           doctors=doctors)  # Pass doctors to template
 
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
+@login_required
 def add_appointment():
     form = AppointmentForm()
 
-    # Load departments and doctors for dropdowns
-    form.department_id.choices = [(d.id, d.name) for d in Department.query.all()]
-    form.doctor_id.choices = [(d.id, d.name) for d in Doctors_profiles.query.all()]
+    if form.doctor_id.choices == [("", "No doctors available")]:
+        flash("No doctors available. Please add a doctor first.", "warning")
 
     if form.validate_on_submit():
         new_appointment = Appointment(
@@ -948,25 +973,28 @@ def add_appointment():
             patient_email=form.patient_email.data,
             patient_phone=form.patient_phone.data,
             message=form.message.data,
-            user_id=current_user.id  # Assuming user is logged in
+            user_id=current_user.id
         )
         db.session.add(new_appointment)
         db.session.commit()
         flash('Appointment added successfully!', 'success')
         return redirect(url_for('admin_blueprint.appointments'))
 
-    return render_template('admin/appointment.html', form=form)
+    return render_template('admin/admin/appointment.html', form=form)
 
-@blueprint.route('/edit_appointment/<int:id>', methods=['POST'])
+@blueprint.route('/edit_appointment/<int:id>', methods=['GET', 'POST'])
 @login_required
 def edit_appointment(id):
     """Edit an appointment by ID."""
     appointment = Appointment.query.get_or_404(id)
 
-    # Update appointment details from form data
-    appointment.patient_name = request.form['patient_name']
-    appointment.doctor_id = request.form['doctor_name']
-    appointment.date = request.form['date']
+    # Ensure we get correct values
+    appointment.patient_name = request.form.get('patient_name')
+    appointment.doctor_id = int(request.form.get('doctor_id'))  # Correct doctor selection
+
+    # Correctly update the date field
+    appointment.date = request.form.get('date')
+
     appointment.message = request.form.get('description', '')
 
     db.session.commit()

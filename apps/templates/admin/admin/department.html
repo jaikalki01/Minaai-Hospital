@@ -74,18 +74,18 @@
         <table class="table table-striped">
             <thead class="thead-dark">
                 <tr>
-                    <th>ID</th>
-                    <th>Category</th>
-                    <th>Description</th>
-                    <th>Actions</th>
-                </tr>
+                <th style="width: 5%;">ID</th>
+                <th style="width: 20%;">Category</th>
+                <th style="width: 40%;">Description</th>
+                <th style="width: 15%;">Actions</th>
+            </tr>
             </thead>
             <tbody>
                {% for department in departments %}
                 <tr>
                     <td>{{ loop.index }}</td>
                     <td>{{ department.category }}</td>
-                    <td>{{ department.description }}</td>
+                    <td class="text-wrap">{{ department.description }}</td>
            <td>
 <!-- Trigger Edit Modal -->
 <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editDepartmentModal{{ department.id }}">Edit</button>
@@ -206,4 +206,26 @@
         });
     });
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("searchBar");
+        const tableRows = document.querySelectorAll("tbody tr");
+
+        searchInput.addEventListener("keyup", function () {
+            const searchText = searchInput.value.toLowerCase();
+
+            tableRows.forEach(row => {
+                const category = row.cells[1].textContent.toLowerCase();
+                const description = row.cells[2].textContent.toLowerCase();
+
+                if (category.includes(searchText) || description.includes(searchText)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
 {% endblock javascripts %}

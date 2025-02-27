@@ -11,7 +11,7 @@ from apps import db
 from apps.common.util import get_doctors
 from apps.home import blueprint
 from apps.home.forms import *
-from apps.common.models import CallbackRequest, Role, Permission, Doctors_profiles, Department, Appointment,Testimonial,TestimonialImage, DoctorImage,Cashless,CashlessImage
+from apps.common.models import *
 from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
@@ -217,6 +217,16 @@ def submit_appointment():
     message = request.form.get('message')
     math_answer = request.form.get('math_answer')
     correct_answer = request.form.get('correct_answer')
+    query_department = Department.query.filter_by(category=department_id).first()
+
+    # Ensure department_id is properly assigned
+    if query_department:
+        department_id = query_department.id  # Assign department ID directly
+    else:
+        department_id = 3  # Set to None if no department is found
+
+    # Print for debugging
+    #print(f"Selected Department ID: {department_id}")
 
     # Validate Math Problem
     if str(math_answer) != str(correct_answer):
@@ -270,14 +280,7 @@ def doctors_list():
         doctor_dict = doctor._asdict()  # Convert named tuple to dictionary
         doctor_dict["profile_image"] = profile_image  # Set profile image path
         doctors_with_images.append(doctor_dict)
-
-
-
     return render_template('/minaai/doctors_list.html', doctors=doctors_with_images)
-
-from flask import current_app, url_for
-
-from flask import current_app, url_for
 
 @blueprint.context_processor
 def inject_doctors_index():
@@ -310,6 +313,26 @@ def inject_doctors_index():
     ]
 
     return {"top_doctors": formatted_doctors}
+
+
+@blueprint.context_processor
+def inject_departments():
+    departments = db.session.query(
+        Department.id,
+        Department.category,
+        Department.token  # Token for profile links
+    ).all()
+
+    # Prepare department data with image paths
+    department_data = [{
+        'id': dept.id,
+        'category': dept.category,
+        'token': dept.token,
+        'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/department_{dept.id}.jpg"
+    } for dept in departments]
+
+    return dict(departments=department_data)
+
 
 @blueprint.context_processor
 def inject_doctors():
@@ -394,7 +417,6 @@ def inject_cashless_providers():
     ]
 
     return {"cashless_providers": formatted_providers}  # Now available in all templates
-
 
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
