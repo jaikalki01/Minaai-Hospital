@@ -108,7 +108,7 @@
                     <td>{{ loop.index }}</td>
                     <td>{{ doctor.name }}</td>
                     <td>{{ doctor.email }}</td>
-                    <td>{{ doctor.degree }}</td>
+                    <td class="text-truncate" style="max-width: 100px;" data-bs-toggle="tooltip">{{ doctor.degree }}</td>
                     <td>{{ doctor.department_name}}</td>
                     <td>{{ doctor.speciality }}</td>
                     <td>{{ doctor.experience }} years</td>
@@ -199,8 +199,6 @@
                         </div>
                     </div>
                     </div>
-
-
          {% endfor %}
          </tbody>
 </table>
@@ -405,6 +403,25 @@ function checkPasswordStrength() {
 
     feedback.innerText = strengthMessage;
 }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchInput = document.getElementById("searchBar");
+    const tableRows = document.querySelectorAll("tbody tr");
+
+    searchInput.addEventListener("keyup", function() {
+        const searchText = searchInput.value.toLowerCase();
+
+        tableRows.forEach(row => {
+            const rowText = row.innerText.toLowerCase();
+            if (rowText.includes(searchText)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+});
 </script>
 
 

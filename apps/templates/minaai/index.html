@@ -61,6 +61,7 @@
             width: 100%;
         }
 
+
         .fixed-doctor-img1 {
             height: 200px !important; /* Fixed height for images */
             object-fit: cover; /* Ensures the image maintains aspect ratio and fills the area */
@@ -70,13 +71,14 @@
         }
          /* Testimonial Card Styling */
 
-         .testimonial-img img {
+         .testimonial-img1 img {
         width: 100px; /* Fixed width */
         height: 100px; /* Fixed height */
         object-fit: cover; /* Ensures the image fills the area without distortion */
         border-radius: 50%; /* Circular image */
         border: 3px solid #007bff; /* Optional border for styling */
         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow effect */
+    
     }
 
         .testimonial-card {
@@ -899,11 +901,13 @@
             <div class="col-md-4">
                 <div class="card testimonial-card shadow-lg border-0">
                     <div class="card-body text-center">
-                        <div class="testimonial-img mb-3">
+
+                        <div class="testimonial-img1 mb-3">
                             <img src="{{ testimonial.image_url }}"
                                  alt="Patient Image"
                                  class="rounded-circle img-fluid">
                         </div>
+
                         <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
                         <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
                         <p class="rating text-warning">

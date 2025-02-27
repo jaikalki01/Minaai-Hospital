@@ -265,7 +265,6 @@ class TestimonialForm(FlaskForm):
     rating = IntegerField('Rating (1-5)', validators=[DataRequired(), NumberRange(min=1, max=5)])
     submit = SubmitField('Submit')
 
-
 class AppointmentForm(FlaskForm):
     department_id = SelectField('Department', coerce=int, validators=[DataRequired()])
     doctor_id = SelectField('Doctor', coerce=int, validators=[DataRequired()])

@@ -37,7 +37,7 @@
                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div class="modal-body">
-<form method="POST">
+<form method="POST" action="{{ url_for('admin_blueprint.add_appointment') }}">
     {{ form.hidden_tag() }}
 
     <div class="form-group">
@@ -95,7 +95,7 @@
        </div>
        <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
            <button type="submit" class="btn btn-primary">Search</button>
-           <button type="button" class="btn btn-success text-white" data-bs-toggle="modal" data-bs-target="#addAppointmentModal">
+           <button onclick="window.location.href='www.minnaihospital/appoinment.html'" type="button" class="btn btn-success text-white" data-bs-toggle="modal" data-bs-target="">
                Add Appointment
            </button>
        </div>
@@ -143,24 +143,37 @@
                            </div>
                            <div class="modal-body">
 <form method="POST" action="{{ url_for('admin_blueprint.edit_appointment', id=appointment.id) }}">
+    {{ form.hidden_tag() }} <!-- CSRF token -->
+
     <div class="mb-3">
         <label class="form-label">Patient Name</label>
         <input type="text" class="form-control" name="patient_name" value="{{ appointment.patient_name }}" required>
     </div>
+
     <div class="mb-3">
-        <label class="form-label">Doctor Name</label>
-        <input type="text" class="form-control" name="doctor_name" value="{{ appointment.doctor_name }}" required>
+        <label class="form-label">Doctor</label>
+        <select name="doctor_id" class="form-control" required>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}" {% if doctor.id == appointment.doctor_id %}selected{% endif %}>
+                    {{ doctor.name }}
+                </option>
+            {% endfor %}
+        </select>
     </div>
+
     <div class="mb-3">
         <label class="form-label">Date</label>
         <input type="date" class="form-control" name="date" value="{{ appointment.date }}" required>
     </div>
+
     <div class="mb-3">
         <label class="form-label">Description</label>
         <textarea class="form-control" name="description">{{ appointment.description }}</textarea>
     </div>
+
     <button type="submit" class="btn btn-success">Save Changes</button>
 </form>
+
                            </div>
                        </div>
                    </div>
@@ -171,3 +184,35 @@
    </div>
 </div>
 {% endblock content %}
+{% block javascripts %}
+<script>
+    document.getElementById("searchBar").addEventListener("input", function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+            let patientName = row.cells[1].textContent.toLowerCase();
+            let contact = row.cells[2].textContent.toLowerCase();
+            let email = row.cells[3].textContent.toLowerCase();
+            let doctor = row.cells[4].textContent.toLowerCase();
+            let date = row.cells[5].textContent.toLowerCase();
+            let time = row.cells[6].textContent.toLowerCase();
+            let description = row.cells[7].textContent.toLowerCase();
+
+            if (
+                patientName.includes(filter) ||
+                contact.includes(filter) ||
+                email.includes(filter) ||
+                doctor.includes(filter) ||
+                date.includes(filter) ||
+                time.includes(filter) ||
+                description.includes(filter)
+            ) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>
+{% endblock javascripts %}

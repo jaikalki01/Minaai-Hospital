@@ -51,27 +51,24 @@
 <!-- STYLE SWITCHER
 		============================================= -->
 		<div id="stlChanger">
-			<div class="blockChanger bgChanger">
-            	<a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
-                <div class="chBody">
-					<div class="stBlock text-center" style="margin:30px 20px 30px 16px">
-						<p>Choose Layout</p>
-						<a class="s_1" href="demo-1.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/emergency-medical-center-mini.jpg" width="175" height="120" alt=""></a>
-						<a class="s_1" href="demo-2.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/intensive-care-unit-mini.jpg" width="175" height="93" alt="layout-image"></a>
-						<a class="s_1" href="demo-3.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/clinical-cardiology-center-mini.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-4.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/state-0f-art-mini.jpg" width="175" height="100" alt="layout-image"></a>
-						<a class="s_1" href="demo-5.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/advance-endoscopy-center-mini.jpg" width="175" height="112" alt="layout-image"></a>
-						<a class="s_1" href="demo-6.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/advance-urology-center-mini.jpg" width="175" height="100" alt="layout-image"></a>
-						<a class="s_1" href="demo-7.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/advance-laparoscopeic-surgery-mini.jpg" width="175" height="97" alt="layout-image"></a>
-						<a class="s_1" href="demo-8.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/advance-cancer-surgery-mini.jpg" width="175" height="91" alt="layout-image"></a>
-						<a class="s_1" href="demo-9.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/painless-delievry-mini.jpg" width="175" height="97" alt="layout-image"></a>
-						<a class="s_1" href="demo-10.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-11.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/super-specilist-opd-mini.jpg" width="175" height="105" alt="layout-image"></a>
-						<a class="s_1" href="demo-12.html"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/in-house-pharmacy-mini.jpg" width="175" height="125" alt="layout-image"></a>
-					</div>
-				</div>
-			</div>
-		</div>	  <!-- END SWITCHER -->
+    <div class="blockChanger bgChanger">
+        <a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
+        <div class="chBody">
+            <div class="stBlock text-center" style="margin:30px 20px 30px 16px">
+<!--                <p>Departments</p>-->
+                {% for department in departments %}
+                    <a class="s_1">
+                        <img src="{{ url_for('static', filename=department.profile_image) }}" width="175" height="120" alt="{{ department.category }}">
+                        <p>{{ department.category }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 
 <div id="page" class="page">
 
