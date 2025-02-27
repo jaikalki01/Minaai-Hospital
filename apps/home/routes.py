@@ -217,6 +217,16 @@ def submit_appointment():
     message = request.form.get('message')
     math_answer = request.form.get('math_answer')
     correct_answer = request.form.get('correct_answer')
+    query_department = Department.query.filter_by(category=department_id).first()
+
+    # Ensure department_id is properly assigned
+    if query_department:
+        department_id = query_department.id  # Assign department ID directly
+    else:
+        department_id = 3  # Set to None if no department is found
+
+    # Print for debugging
+    #print(f"Selected Department ID: {department_id}")
 
     # Validate Math Problem
     if str(math_answer) != str(correct_answer):
@@ -407,7 +417,6 @@ def inject_cashless_providers():
     ]
 
     return {"cashless_providers": formatted_providers}  # Now available in all templates
-
 
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
