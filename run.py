@@ -12,7 +12,7 @@ from apps.config import config_dict
 from apps import create_app, db
 from apps.common.util import generate_math_problem, get_doctors,get_departments
 # WARNING: Don't run with debug turned on in production!
-DEBUG = (os.getenv('DEBUG', 'False') == 'True')
+DEBUG = (os.getenv('DEBUG', False) == True)
 
 # The configuration
 get_config_mode = 'Debug' if DEBUG else 'Production'
@@ -33,7 +33,7 @@ if not DEBUG:
     
 if DEBUG:
     app.logger.info('DEBUG            = ' + str(DEBUG)             )
-    app.logger.info('Page Compression = ' + 'FALSE' if DEBUG else 'TRUE' )
+    app.logger.info('Page Compression = ' + False if DEBUG else True )
     app.logger.info('DBMS             = ' + app_config.SQLALCHEMY_DATABASE_URI)
     app.logger.info('ASSETS_ROOT      = ' + app_config.ASSETS_ROOT )
 

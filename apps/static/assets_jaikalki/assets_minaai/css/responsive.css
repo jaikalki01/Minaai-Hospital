@@ -2058,10 +2058,17 @@ text-align:center;
 .provider-img {
 margin-bottom:20px;
 }
+
+
+.mb-drop::after{
+display:none;
+}
+
     #hero-1 h2 {
         font-size: 1.5rem;
         margin-bottom: 15px;
     }
+
 
 }
 

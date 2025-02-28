@@ -16,8 +16,8 @@ login_manager = LoginManager()
 
 def register_extensions(app):
     db.init_app(app)
-    with app.app_context():
-        db.create_all()
+    #with app.app_context():
+        #db.create_all()
     login_manager.init_app(app)
 
 
@@ -27,11 +27,18 @@ def register_blueprints(app):
         app.register_blueprint(module.blueprint)
 
 
+from flask import request
+
 def configure_database(app):
     @app.before_request
     def before_request():
-        # Your initialization logic here
-        print("Running before each request")
+        if request.path.startswith('/static/') or request.path.endswith('.ico'):
+            return  # Skip static files and favicon requests
+
+        # Your actual logic here (e.g., database setup, authentication)
+        pass  # Placeholder to indicate no action for now
+
+
 
     @app.teardown_request
     def shutdown_session(exception=None):
