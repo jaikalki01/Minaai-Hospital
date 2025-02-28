@@ -191,7 +191,7 @@ def get_doctors():
     """Fetch all doctors and return their id and name."""
     doctors = Doctors_profiles.query.all()
     doctor_list = [{"id": doctor.id, "name": doctor.name, "department":doctor.department.category} for doctor in doctors]
-    print("Doctor List:", doctor_list)  # Debugging print
+    #print("Doctor List:", doctor_list)  # Debugging print
     return jsonify(doctor_list)
 
 @blueprint.route('/get_departments', methods=['GET'])
@@ -199,7 +199,7 @@ def get_departments():
     """Fetch all departments and return for dropdown selection."""
     departments = Department.query.all()
     department_list = [{"id": dept.id, "category": dept.category} for dept in departments]
-    print("Department List:", department_list)  # Debugging print
+    #print("Department List:", department_list)  # Debugging print
     return jsonify(department_list)
 
 @blueprint.route('/submit_appointment', methods=['POST'])
@@ -251,7 +251,7 @@ def submit_appointment():
         db.session.commit()
         return jsonify({"status": "success", "message": "Appointment successfully scheduled!"})
     except Exception as e:
-        print("Error saving appointment:", e)
+        #print("Error saving appointment:", e)
         db.session.rollback()
         return jsonify({"status": "error", "message": "An error occurred. Please try again."})
 

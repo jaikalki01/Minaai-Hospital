@@ -2043,6 +2043,9 @@ text-align:center;
 margin-bottom:20px;
 }
 
+.mb-drop::after{
+display:none;
+}
 
 }
 
