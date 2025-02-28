@@ -276,7 +276,7 @@ def doctors_list():
     # Convert the query result to a list of dictionaries and add profile_image path
     doctors_with_images = []
     for doctor in doctors:
-        profile_image = f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"
+        profile_image = f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.png"
         doctor_dict = doctor._asdict()  # Convert named tuple to dictionary
         doctor_dict["profile_image"] = profile_image  # Set profile image path
         doctors_with_images.append(doctor_dict)
@@ -303,10 +303,13 @@ def inject_doctors_index():
             "name": doctor.name,
             "speciality": doctor.speciality,
             "image_url": (
-                url_for('static', filename=doctor.image_url.replace("\\", "/").replace("apps/static/", ""))
+                url_for('static',
+                        filename=doctor.image_url.replace("\\", "/").replace("apps/static/", "").replace(".jpg",
+                                                                                                         ".png"))
                 if doctor.image_url
-                else url_for('static', filename='assets_minaai/images/minai-logo.png')  # Default image
+                else url_for('static', filename='assets_minaai/images/minai-logo.png')
             ),
+
             "profile_link": f"/doctor/{doctor.token}"
         }
         for doctor in doctors
@@ -421,7 +424,7 @@ def inject_cashless_providers():
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
     doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
-    profile_image = f"doctor_{doctor.id}.jpg"
+    profile_image = f"doctor_{doctor.id}.png"
     return render_template('/minaai/doctor_profile.html', doctor=doctor , profile_image=profile_image)
 
 @blueprint.route('/department_list', methods=['GET'])
@@ -453,7 +456,7 @@ def department_list():
                 'name': doctor.name,
                 'speciality': doctor.speciality,
                 'token': doctor.token,
-                'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.jpg"  # ✅ Doctor profile image
+                'profile_image': f"assets_jaikalki/assets_minaai/images/uploads/doctor_{doctor.id}.png"  # ✅ Doctor profile image
             } for doctor in doctors]
         })
 
