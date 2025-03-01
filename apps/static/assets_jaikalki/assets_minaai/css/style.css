@@ -5887,3 +5887,38 @@ color:black;
     .wsmenu-list li a {
     padding:10px;
     }
+
+    .wsmenu .header-btn {
+    width:auto;
+    background-color:red;
+    text-align:center;
+    display:flex;
+    align-item:center;
+    padding:10px;
+    }
+
+
+ .appointment-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #0e8eab;  /* Primary blue background */
+    color: #fff;              /* White text */
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.appointment-btn:hover {
+    background-color: #0a6e86;  /* Darker blue on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    color:white;
+}
+
+
+.mb-btn-appointment{
+display:none;
+}

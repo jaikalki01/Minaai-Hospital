@@ -115,12 +115,6 @@ video {
   transition: all 450ms ease-in-out; 
 }
 
-.wsmainwp {
-  margin: 0 auto;
-  max-width: 1140px;
-  padding: 0 15px;
-  position: relative;
-}
 
 .desktoplogo {
   #padding: 16px 0px 0px 0px;
@@ -140,6 +134,21 @@ video {
   width: 100%;
 }
 */
+
+
+.wsmainwp {
+        align-items: center;
+        width: 100%;
+  margin: auto;
+  max-width: 1200px;
+  padding: 0 15px;
+  position: relative;
+  display:flex;
+  justify-content:space-evenly;
+}
+
+
+
 .wsmenu {
   color: #fff;
   font-size: 14.5px;
@@ -147,6 +156,7 @@ video {
   padding: 0;
   float: right;
   display: block;
+  width:auto;
 }
 
 #header-2 .wsmenu {
