@@ -5,11 +5,24 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
     {% block title %}
   {% endblock title %}
+<!--    og meta-->
+    <meta property="og:title" content="Minaai Multispecialty Hospital">
+    <meta property="og:description" content="Expert doctors, advanced treatments, and top-notch medical care. Visit Minaai Multispecialty Hospital today!">
+    <meta property="og:image" content="{{ url_for('static', filename='/assests_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:type" content="website">
+
   <!-- Favicons -->
   {% block stylesheets %}
   {% endblock stylesheets %}
-    <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/favicon.ico" rel="icon">
-  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/minaai-layout/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/minaai-fevicon.ico" rel="icon">
+  <link href="{{ config.JAIKALKI_ROOT}}/assets_minaai/images/minaai-layout/minai-logo.png" rel="apple-touch-icon">
+       <link rel="apple-touch-icon" sizes="180x180" href="//minai-logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="//minai-logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="//minai-logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="//minai-logo.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="//minai-logo.png">
+    <link rel="mask-icon" href="/favicon.svg" color="#5bbad5">
 
   <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
