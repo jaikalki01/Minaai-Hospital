@@ -178,12 +178,23 @@ video {
 }
 
 .wsmenu > .wsmenu-list > li > a {
-  display: block;
-  padding: 10px 32px 10px 18px;
+  display: flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  padding:10px;
   line-height: 50px;
   text-decoration: none;
   position: relative;
 }
+
+
+ .wsmenu-list  .wsarrow{
+ margin-left:14px;
+ }
+
+
+
 
 #header-2 .wsmenu > .wsmenu-list > li > a {
   padding: 10px 40px 10px 10px;
@@ -1292,7 +1303,7 @@ video {
     cursor: pointer;
     height: 3px;
     width: 22px;
-    background: #a9a9a9;
+    background: black;
     position: absolute;
     display: block;
     content: '';
