@@ -182,11 +182,11 @@ margin:auto;
 
             <!-- Social Links -->
             <div class="headertopright">
-                <a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram"><i
+                <a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram" target="_blank"><i
                         class="fab fa-instagram"></i><span>Instagram</span></a>
-                <a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook"><i
+                <a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook" target="_blank"><i
                         class="fab fa-facebook-f"></i><span>Facebook</span></a>
-                <a href="https://www.youtube.com/@MinaaiHospital" class="youtube"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+                <a href="https://www.youtube.com/@MinaaiHospital" class="youtube"  target="_blank"><i class="fab fa-youtube"></i><span>YouTube</span></a>
                 <a href="mailto:minaaimultispecialityhospital@gmail.com" class="google"><i
                         class="fa-brands fa-google"></i><span>Google</span>
                 </a>
@@ -219,12 +219,7 @@ margin:auto;
 
                     </li>    <!-- END DROPDOWN MENU -->
 
-                    <li aria-haspopup="true"><a href="/">Know Us <span class="wsarrow"></span></a>
-                        <ul class="sub-menu">
-                            <li aria-haspopup="true"><a href="/about-us.html">About us</a></li>
-                            <li aria-haspopup="true"><a href="/all-services.html">All Services</a></li>
-                            <li aria-haspopup="true"><a href="/gallery.html">Gallery</a></li>
-                        </ul>
+                    <li aria-haspopup="true"><a href="about-us.html">About us</a>
                     </li>
 
 
@@ -245,7 +240,7 @@ margin:auto;
                     <!-- END HALF MENU -->
 
                     <li aria-haspopup="true">
-                        <a href="/doctors_list">Doctor's Profile <span class="wsarrow"></span></a>
+                        <a href="/doctors_list">Doctors On Panel  <span class="wsarrow"></span></a>
                         <div class="wsmegamenu clearfix">
                             <div class="container">
                                 <div class="row">
@@ -271,25 +266,24 @@ margin:auto;
 
                         <!--									here-->
                     </li>
+   <li aria-haspopup="true"><a href="all-services.html">Services</a>
 
+                    </li>
                     <li aria-haspopup="true">
-                        <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">Cashless </a>
+                        <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">e-Claim </a>
                         <div class="wsmegamenu clearfix">
                             <div class="container">
                                 <div class="row">
                                     <!-- MEGAMENU QUICK LINKS -->
                                     <ul class="col-lg-3 col-md-12 col-xs-12 link-list">
-                                        <li class="title">Cashless Providers:</li>
+                                        <li class="title">e-Claim Providers:</li>
                                         {% for provider in cashless_providers[:6] %}  <!-- Limit to 8 items -->
                                         <li>
                                             <a href="{{ provider.links if 'http' in provider.links else 'https://' + provider.links }}"
                                                target="_blank">{{ provider.company_name }}</a></li>
 
                                         {% endfor %}
-                                        <div>
-                                            <li class="nl-simple header-btn" aria-haspopup="true"><a
-                                                    href="/cashless_list">View all Cashless</a></li>
-                                        </div>
+
 
                                     </ul>
                                     <!-- MEGAMENU FEATURED NEWS -->
@@ -332,7 +326,7 @@ margin:auto;
                         </div> <!-- End wsmegamenu -->
                     </li>
                     <!-- END MEGAMENU -->
-
+     <li aria-haspopup="true"><a href="gallery.html">Gallery</a>
                     <li aria-haspopup="true"><a href="/contact-us.html">Contact us</a></li>
 
                     <!-- NAVIGATION MENU BUTTON -->

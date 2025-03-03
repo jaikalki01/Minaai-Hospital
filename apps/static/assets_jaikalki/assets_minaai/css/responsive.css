@@ -2072,7 +2072,7 @@ display:none;
 
 
     .fa-phone{
-    color:black;
+    color:#00a3c8;
     }
 
 .wocs{
@@ -2081,7 +2081,6 @@ padding-top:0;
 
 .wsmenu-list .header-btn{
 width:90% !important;
-margin:auto !important;
 margin-top:10px !important;
 
 }
@@ -2089,10 +2088,19 @@ margin-top:10px !important;
 
 .mb-btn-appointment{
 display:block;
-width:80%;
-margin:auto;
-margin-top:10px;
+width:100%;
+margin:0px;
+margin-top:0px;
+text-align: left;
 }
+
+
+
+
+ .contact-container {
+                flex-direction: column;
+            }
+
 }
 
 
