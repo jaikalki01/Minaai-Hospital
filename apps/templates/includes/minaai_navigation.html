@@ -240,7 +240,7 @@ margin:auto;
                     <!-- END HALF MENU -->
 
                     <li aria-haspopup="true">
-                        <a href="/doctors_list">Doctors On Panel  <span class="wsarrow"></span></a>
+                        <a href="/doctors_list">Doctors<span class="wsarrow"></span></a>
                         <div class="wsmegamenu clearfix">
                             <div class="container">
                                 <div class="row">
@@ -282,9 +282,12 @@ margin:auto;
                                             <a href="{{ provider.links if 'http' in provider.links else 'https://' + provider.links }}"
                                                target="_blank">{{ provider.company_name }}</a></li>
 
+
                                         {% endfor %}
 
-
+<div>
+<li class="nl-simple header-btn" aria-haspopup="true"><a href="/cashless_list">View all e-Claim</a></li>
+						</div>
                                     </ul>
                                     <!-- MEGAMENU FEATURED NEWS -->
                                     <div class="col-lg-5 col-md-12 col-xs-12">
@@ -337,8 +340,7 @@ margin:auto;
 
 
             </nav>    <!-- END MAIN MENU -->
- <a class="nl-simple appointment-btn" href="/appointment.html">Make an
-                        Appointment</a>
+ <a class="nl-simple appointment-btn" href="/appointment.html">Make an Appointment</a>
         </div>
     </div>    <!-- END NAVIGATION MENU -->
 
