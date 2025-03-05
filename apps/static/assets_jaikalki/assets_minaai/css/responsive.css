@@ -1983,7 +1983,7 @@
 
 .smllogo{
 width:120px;
-margin-top: -10px !important;
+margin-top: -13px !important;
 padding:10px;
 }
 
@@ -2069,6 +2069,37 @@ display:none;
         margin-bottom: 15px;
     }
 
+
+
+    .fa-phone{
+    color:#00a3c8;
+    }
+
+.wocs{
+padding-top:0;
+}
+
+.wsmenu-list .header-btn{
+width:90% !important;
+margin-top:10px !important;
+
+}
+
+
+.mb-btn-appointment{
+display:block;
+width:100%;
+margin:0px;
+margin-top:0px;
+text-align: left;
+}
+
+
+
+
+ .contact-container {
+                flex-direction: column;
+            }
 
 }
 

@@ -1025,6 +1025,35 @@ span.id-color {
 #header-2 .wsmainfull.cloned  .header-button {
   display: none;
 }
+   /* Testimonial Card Styling */
+
+         .testimonial-img1 img {
+        width: 100px; /* Fixed width */
+        height: 100px; /* Fixed height */
+        object-fit: cover; /* Ensures the image fills the area without distortion */
+        border-radius: 50%; /* Circular image */
+        border: 3px solid #007bff; /* Optional border for styling */
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow effect */
+
+    }
+
+        .testimonial-card {
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-icon {
+            font-size: 50px;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
 
 /*------------------------------------------*/
 /*   HEADER STRIP  
@@ -5883,3 +5912,53 @@ color:black;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
         border-radius: 10px;
     }
+
+    .wsmenu-list li a {
+    padding:10px;
+    }
+
+    .wsmenu .header-btn {
+    width:auto;
+    text-align:center;
+    display:flex;
+    align-item:center;
+    }
+
+
+ .appointment-btn {
+
+    background-color: #00a3c8;
+    color: #fff !important;
+    line-height: 30px;
+    padding: 5px 15px 5px 15px;
+    -webkit-border-radius: 4px;
+}
+
+.appointment-btn:hover {
+    background-color: #0a6e86;  /* Darker blue on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    color:white;
+}
+
+
+.mb-btn-appointment{
+display:none;
+}
+
+
+
+/*--- JINCY CSS---- */
+
+
+  .contact-container {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .map-holder {
+            flex: 1;
+            min-width: 300px;
+        }

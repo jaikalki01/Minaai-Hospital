@@ -1,336 +1,346 @@
 <style>
 
-.testimonial-block {
-    display: flex;
-    align-items: center;
-    gap: 15px; /* Space between image and text */
-    max-width: 100%;
-}
-
-.testimonial-img {
-    width: 70px;  /* Adjust image size */
-    height: 70px; /* Keep height same as text block */
-    border-radius: 50%; /* Circular image */
-    object-fit: cover; /* Ensure the image looks good */
-    flex-shrink: 0; /* Prevent shrinking */
-}
-
-.testimonial-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Vertically align text */
-    min-height: 70px; /* Ensure it aligns with the image */
-}
-
-.testimonial-feedback {
-    font-size: 14px;
-    color: #333;
-    line-height: 1.4;
-    max-height: 4em; /* Allow 2-3 lines of text */
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 3; /* Limit to 3 lines */
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-        margin-top: 10px;
-    margin-bottom: 1rem;
-}
-
-.testimonial-name {
-    font-size: 12px;
-    font-weight: bold;
-    color: #555;
-    margin-top: 5px;
-}
-	.link-list li a {
-    display: block;
-    white-space: nowrap;  /* Prevent text from wrapping */
-    overflow: hidden;  /* Hide overflow */
-    text-overflow: ellipsis;  /* Add "..." for overflow text */
-    max-width: 200px;  /* Adjust width as needed */
-}
-
-	@media (min-width: 768px) {
-/* Mega menu container */
-.wsmegamenu {
-    background: #ffffff;
-    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e0e0e0;
-    padding: 20px;
-    border-radius: 8px;
-    min-width: 800px;
-    padding: 10px !important;
-}
-
-/* Container row alignment */
-.wsmegamenu .container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-/* Individual department column */
-.wsmegamenu ul {
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
-    border: 1px solid #ddd;
-    transition: all 0.3s ease-in-out;
-}
-
-/* Hover effect for list items */
-.wsmegamenu ul:hover {
-    transform: translateY(-3px);
-    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.12);
-}
-
-/* Department title */
-.wsmegamenu .title {
-    font-weight: 600;
-    font-size: 18px;
-    color: #222;
-    border-bottom: 3px solid #007bff;
-    padding-bottom: 8px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-/* Doctor name links */
-.wsmegamenu a {
-    display: block;
-    padding: 10px;
-    color: #333;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 16px;
-    transition: all 0.3s ease-in-out;
-}
-
-/* Hover effect on doctor links */
-.wsmegamenu a:hover {
-    background: #007bff;
-    color: #ffffff;
-    box-shadow: 0px 3px 10px rgba(0, 123, 255, 0.3);
-    transform: translateX(5px);
-}
-
-/* No doctors available message */
-.wsmegamenu .no-doctors {
-    text-align: center;
-    font-size: 16px;
-    color: #999;
-    padding: 15px;
-    font-style: italic;
-}
-}
-	.wsmainwp {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-}
-
-/* Desktop styles (1024px and above) */
-@media (min-width: 1024px) {
-    .wsmenu {
-        display: flex !important;
-        justify-content: flex-end !important;  /* Align items to the right */
-        align-items: center !important; /* Align vertically */
-        gap: 20px !important; /* Space between nav items */
-        margin-left: auto !important; /* Pushes it to the right */
+    .testimonial-block {
+        display: flex;
+        align-items: center;
+        gap: 15px; /* Space between image and text */
+        max-width: 100%;
     }
-}
 
-/* Mobile styles (below 1024px) */
-@media (max-width: 1023px) {
-    .wsmenu {
-        display: block !important; /* Change layout for mobile */
-        text-align: center; /* Example: Center items on mobile */
-        gap: 10px !important; /* Reduce space between items */
-        margin-left: 0 !important; /* Reset left margin */
+    .testimonial-img {
+        width: 70px;  /* Adjust image size */
+        height: 70px; /* Keep height same as text block */
+        border-radius: 50%; /* Circular image */
+        object-fit: cover; /* Ensure the image looks good */
+        flex-shrink: 0; /* Prevent shrinking */
     }
-}
 
-li a[href="/department_list"] {
-    padding-right: 0px !important;
-    padding-left: 0x !important;
-}
+    .testimonial-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Vertically align text */
+        min-height: 70px; /* Ensure it aligns with the image */
+    }
+
+    .testimonial-feedback {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.4;
+        max-height: 4em; /* Allow 2-3 lines of text */
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Limit to 3 lines */
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+            margin-top: 10px;
+        margin-bottom: 1rem;
+    }
+
+    .testimonial-name {
+        font-size: 12px;
+        font-weight: bold;
+        color: #555;
+        margin-top: 5px;
+    }
+        .link-list li a {
+        display: block;
+        white-space: nowrap;  /* Prevent text from wrapping */
+        overflow: hidden;  /* Hide overflow */
+        text-overflow: ellipsis;  /* Add "..." for overflow text */
+        max-width: 200px;  /* Adjust width as needed */
+    }
+
+        @media (min-width: 768px) {
+    /* Mega menu container */
+    .wsmegamenu {
+        background: #ffffff;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+        padding: 20px;
+        border-radius: 8px;
+        min-width: 800px;
+        padding: 10px !important;
+    }
+
+    /* Container row alignment */
+    .wsmegamenu .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    /* Individual department column */
+    .wsmegamenu ul {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+        border: 1px solid #ddd;
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Hover effect for list items */
+    .wsmegamenu ul:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Department title */
+    .wsmegamenu .title {
+        font-weight: 600;
+        font-size: 18px;
+        color: #222;
+        border-bottom: 3px solid #007bff;
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    /* Doctor name links */
+    .wsmegamenu a {
+        display: block;
+        padding: 10px;
+        color: #333;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Hover effect on doctor links */
+    .wsmegamenu a:hover {
+        background: #007bff;
+        color: #ffffff;
+        box-shadow: 0px 3px 10px rgba(0, 123, 255, 0.3);
+        transform: translateX(5px);
+    }
+
+    /* No doctors available message */
+    .wsmegamenu .no-doctors {
+        text-align: center;
+        font-size: 16px;
+        color: #999;
+        padding: 15px;
+        font-style: italic;
+    }
+    }
+
+    /* Desktop styles (1024px and above) */
+    @media (min-width: 1024px) {
+        .wsmenu {
+<!--            display: flex !important;-->
+<!--            justify-content: flex-end !important;  /* Align items to the right */-->
+<!--            align-items: center !important; /* Align vertically */-->
+<!--            gap: 20px !important; /* Space between nav items */-->
+<!--            margin-left: auto !important; /* Pushes it to the right */-->
+
+width:80%;
+margin:auto;
+        }
+    }
+
+    /* Mobile styles (below 1024px) */
+    @media (max-width: 1023px) {
+        .wsmenu {
+            display: block !important; /* Change layout for mobile */
+            text-align: center; /* Example: Center items on mobile */
+            gap: 10px !important; /* Reduce space between items */
+            margin-left: 0 !important; /* Reset left margin */
+        }
+    }
+
+    li a[href="/department_list"] {
+    <!--    padding-right: 0px !important;-->
+        padding-left: 0x !important;
+    }
 
 
-li a[href="/cashless_list"] {
-    padding-right: 0px !important;
-}
+    li a[href="/cashless_list"] {
+    <!--    padding-right: 0px !important;-->
+    }
 </style>
 
 <header id="header" class="header">
 
-					<!-- MOBILE HEADER -->
-		<div class="wsmobileheader clearfix">
-						<a id="wsnavtoggle" class="wsanimated-arrow"><span></span></a>
-						<span class="smllogo"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="180" height="40" alt="mobile-logo"/></span>
-						<a href="tel:8652010203" class="callusbtn"><i class="fas fa-phone"></i></a>
-					</div>
+    <!-- MOBILE HEADER -->
+    <div class="wsmobileheader clearfix">
+        <a id="wsnavtoggle" class="wsanimated-arrow"><span></span></a>
+        <span class="smllogo"><img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="180"
+                                   alt="mobile-logo"/></span>
+        <a href="tel:8652010203" class="callusbtn"><i class="fas fa-phone"></i></a>
+    </div>
 
-			 	<!-- HEADER STRIP -->
-			 	<div class="headtoppart bg-blue clearfix">
-			    	<div class="headerwp clearfix">
+    <!-- HEADER STRIP -->
+    <div class="headtoppart bg-blue clearfix">
+        <div class="headerwp clearfix">
 
-			    		<!-- Address -->
-			     		<div class="headertopleft">
-			        		<div class="address clearfix"><span><i class="fas fa-map-marker-alt"></i>1st Floor, Ganesh Tower, Kharigaon, B.P Road Bhy(E)-401105
+            <!-- Address -->
+            <div class="headertopleft">
+                <div class="address clearfix"><span><i class="fas fa-map-marker-alt"></i>1st Floor, Ganesh Tower, Kharigaon, B.P Road Bhy(E)-401105
  </span> <a href="tel:8652010203" class="callusbtn"><i class="fas fa-phone"></i>8652010203
-			            	</div>
-			     		</div>
+                </div>
+            </div>
 
-			     		<!-- Social Links -->
-					    <div class="headertopright">
-					    		<a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
-					       <a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
-<a href="https://www.youtube.com/@MinaaiHospital" class="youtube"><i class="fab fa-youtube"></i><span>YouTube</span></a>
-					       <a href="mailto:minaaimultispecialityhospital@gmail.com" class="google"><i class="fa-brands fa-google"></i><span>Google</span>
-						   </a>
-				      	</div>
+            <!-- Social Links -->
+            <div class="headertopright">
+                <a href="https://www.instagram.com/minaai.hospital/?hl=en" class="instagram" target="_blank"><i
+                        class="fab fa-instagram"></i><span>Instagram</span></a>
+                <a href="https://www.facebook.com/profile.php?id=61573418001408" class="facebook" target="_blank"><i
+                        class="fab fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="https://www.youtube.com/@MinaaiHospital" class="youtube"  target="_blank"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+                <a href="mailto:minaaimultispecialityhospital@gmail.com" class="google"><i
+                        class="fa-brands fa-google"></i><span>Google</span>
+                </a>
+            </div>
 
-				    </div>
-			  	</div>	<!-- END HEADER STRIP -->
-
-
-			  	<!-- NAVIGATION MENU -->
-			  	<div class="wsmainfull menu clearfix">
-    				<div class="wsmainwp clearfix">
-
-    					<!-- LOGO IMAGE -->
-    					<!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 360 x 80 pixels) -->
-<div class="desktoplogo">
-    <a href="/">
-        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="120" height="60" alt="header-logo">
-    </a>
-</div>
-
-    					<!-- MAIN MENU -->
-      					<nav class="wsmenu clearfix">
-        					<ul class="wsmenu-list">
+        </div>
+    </div>    <!-- END HEADER STRIP -->
 
 
-        						<!-- DROPDOWN MENU -->
-									<li aria-haspopup="true"><a href="/">Home <span class="wsarrow"></span></a>
-					           		<ul class="sub-menu">
-					              		<li aria-haspopup="true"><a href="/about-us.html">About us</a></li>
-					              		<li aria-haspopup="true"><a href="/all-services.html">All Services</a></li>
-										<li aria-haspopup="true"><a href="/contact-us.html">Contact us</a></li>
-									<li aria-haspopup="true"><a href="/gallery.html">Gallery</a></li>
-									</ul>
-					          	</li>	<!-- END DROPDOWN MENU -->
+    <!-- NAVIGATION MENU -->
+    <div class="wsmainfull menu clearfix">
+        <div class="wsmainwp clearfix">
 
-					          	<!-- PAGES -->
-					          	<li><a href="/department_list">Departments</a>
+            <!-- LOGO IMAGE -->
+            <!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 360 x 80 pixels) -->
+            <div class="desktoplogo">
+                <a href="/">
+                    <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minai-logo.png" width="120" height="60"
+                         alt="header-logo">
+                </a>
+            </div>
 
-<!--									<ul class="sub-menu link-list">-->
-<!--&lt;!&ndash;										<li aria-haspopup="true"><a href="Rheumatology.html">Rheumatology</a></li>&ndash;&gt;-->
-<!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="department_page.html">Pulmonology</a></li>&ndash;&gt;-->
-<!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="surgery.html">Surgery</a></li>&ndash;&gt;-->
-<!--&lt;!&ndash;										<li aria-haspopup="true"><a href="department.html">View All</a></li>&ndash;&gt;-->
+            <!-- MAIN MENU -->
+            <nav class="wsmenu clearfix">
+                <ul class="wsmenu-list">
 
-<!--					           		</ul>-->
-					          	</li>	<!-- END DROPDOWN MENU -->
 
-					          	<!-- HALF MENU -->
+                    <!-- DROPDOWN MENU -->
+                    <li aria-haspopup="true"><a href="/">Home </a>
 
-					          <!-- END HALF MENU -->
+                    </li>    <!-- END DROPDOWN MENU -->
 
-								<li aria-haspopup="true">
-    <a href="/doctors_list">Doctor's Profile <span class="wsarrow"></span></a>
-    <div class="wsmegamenu clearfix">
-        <div class="container">
-            <div class="row">
-                {% if doctors_by_department %}
-                    {% for department, doctors in doctors_by_department.items() %}
-                    <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
-                        <li class="title">{{ department }}</li>
-                        {% for doctor in doctors %}
-                            <li aria-haspopup="true">
-                                <a href="{{ doctor.profile_link }}">{{ doctor.name }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                    {% endfor %}
-                {% else %}
-                    <ul class="col-lg-12 col-md-12 col-xs-12 link-list">
-                        <li class="title">No doctors available</li>
-                    </ul>
-                {% endif %}
-            </div>  <!-- End row -->
-        </div>  <!-- End container -->
-    </div>  <!-- End wsmegamenu -->
+                    <li aria-haspopup="true"><a href="about-us.html">About us</a>
+                    </li>
 
-<!--									here-->
-</li>
 
-<li aria-haspopup="true">
-    <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">Cashless </a>
-    <div class="wsmegamenu clearfix">
-        <div class="container">
-            <div class="row">
-                <!-- MEGAMENU QUICK LINKS -->
-                <ul class="col-lg-3 col-md-12 col-xs-12 link-list">
-                    <li class="title">Cashless Providers:</li>
-{% for provider in cashless_providers[:6] %}  <!-- Limit to 8 items -->
-<li><a href="{{ provider.links if 'http' in provider.links else 'https://' + provider.links }}" target="_blank">{{ provider.company_name }}</a></li>
+                    <!-- PAGES -->
+                    <li><a href="/department_list">Departments</a>
 
-{% endfor %}
-					<div>
-<li class="nl-simple header-btn" aria-haspopup="true"><a href="/cashless_list">View all Cashless</a></li>
-						</div>
+                        <!--									<ul class="sub-menu link-list">-->
+                        <!--&lt;!&ndash;										<li aria-haspopup="true"><a href="Rheumatology.html">Rheumatology</a></li>&ndash;&gt;-->
+                        <!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="department_page.html">Pulmonology</a></li>&ndash;&gt;-->
+                        <!--&lt;!&ndash;					              		<li aria-haspopup="true"><a href="surgery.html">Surgery</a></li>&ndash;&gt;-->
+                        <!--&lt;!&ndash;										<li aria-haspopup="true"><a href="department.html">View All</a></li>&ndash;&gt;-->
+
+                        <!--					           		</ul>-->
+                    </li>    <!-- END DROPDOWN MENU -->
+
+                    <!-- HALF MENU -->
+
+                    <!-- END HALF MENU -->
+
+                    <li aria-haspopup="true">
+                        <a href="/doctors_list">Doctors On Panel  <span class="wsarrow"></span></a>
+                        <div class="wsmegamenu clearfix">
+                            <div class="container">
+                                <div class="row">
+                                    {% if doctors_by_department %}
+                                    {% for department, doctors in doctors_by_department.items() %}
+                                    <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                                        <li class="title">{{ department }}</li>
+                                        {% for doctor in doctors %}
+                                        <li aria-haspopup="true">
+                                            <a href="{{ doctor.profile_link }}">{{ doctor.name }}</a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                    {% endfor %}
+                                    {% else %}
+                                    <ul class="col-lg-12 col-md-12 col-xs-12 link-list">
+                                        <li class="title">No doctors available</li>
+                                    </ul>
+                                    {% endif %}
+                                </div>  <!-- End row -->
+                            </div>  <!-- End container -->
+                        </div>  <!-- End wsmegamenu -->
+
+                        <!--									here-->
+                    </li>
+   <li aria-haspopup="true"><a href="all-services.html">Services</a>
+
+                    </li>
+                    <li aria-haspopup="true">
+                        <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">e-Claim </a>
+                        <div class="wsmegamenu clearfix">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- MEGAMENU QUICK LINKS -->
+                                    <ul class="col-lg-3 col-md-12 col-xs-12 link-list">
+                                        <li class="title">e-Claim Providers:</li>
+                                        {% for provider in cashless_providers[:6] %}  <!-- Limit to 8 items -->
+                                        <li>
+                                            <a href="{{ provider.links if 'http' in provider.links else 'https://' + provider.links }}"
+                                               target="_blank">{{ provider.company_name }}</a></li>
+
+                                        {% endfor %}
+
+
+                                    </ul>
+                                    <!-- MEGAMENU FEATURED NEWS -->
+                                    <div class="col-lg-5 col-md-12 col-xs-12">
+                                        <!-- Title -->
+                                        <h3 class="title">Minaai Multispeciality Hospital:</h3>
+
+                                        <!-- Image -->
+                                        <div class="fluid-width-video-wrapper">
+                                            <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250213121316.jpg"
+                                                 alt="featured-news"/>
+                                        </div>
+
+                                        <!-- Text -->
+
+                                    </div> <!-- END MEGAMENU FEATURED NEWS -->
+
+                                    <!-- MEGAMENU TESTIMONIAL -->
+                                    <div class="col-lg-4 col-md-12 col-xs-12">
+                                        <h3 class="title">Patient Testimonials:</h3>
+                                        {% if latest_testimonials %}
+                                        {% for testimonial in latest_testimonials[:3] %}
+                                        <!-- Show up to 3 testimonials -->
+                                        <div class="testimonial-block">
+                                            <img class="testimonial-img" src="{{ testimonial.image_url }}"
+                                                 alt="Patient Testimonial"/>
+                                            <div class="testimonial-content">
+                                                <p class="testimonial-feedback">"{{ testimonial.feedback }}"</p>
+                                                <h5 class="testimonial-name">- {{ testimonial.patient_name }}</h5>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                        {% else %}
+                                        <p>No testimonials available.</p>
+                                        {% endif %}
+                                    </div>
+
+                                </div> <!-- End row -->
+                            </div> <!-- End container -->
+                        </div> <!-- End wsmegamenu -->
+                    </li>
+                    <!-- END MEGAMENU -->
+     <li aria-haspopup="true"><a href="gallery.html">Gallery</a>
+                    <li aria-haspopup="true"><a href="/contact-us.html">Contact us</a></li>
+
+                    <!-- NAVIGATION MENU BUTTON -->
+<a class="nl-simple appointment-btn mb-btn-appointment" href="/appointment.html">Make an
+                        Appointment</a>
 
                 </ul>
-                <!-- MEGAMENU FEATURED NEWS -->
-                <div class="col-lg-5 col-md-12 col-xs-12">
-                    <!-- Title -->
-                    <h3 class="title">Minaai Multispeciality Hospital:</h3>
 
-                    <!-- Image -->
-                    <div class="fluid-width-video-wrapper">
-                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250213121316.jpg" alt="featured-news" />
-                    </div>
 
-                    <!-- Text -->
-
-                </div> <!-- END MEGAMENU FEATURED NEWS -->
-
-                <!-- MEGAMENU TESTIMONIAL -->
-                <div class="col-lg-4 col-md-12 col-xs-12">
-    <h3 class="title">Patient Testimonials:</h3>
-    {% if latest_testimonials %}
-    {% for testimonial in latest_testimonials[:3] %}  <!-- Show up to 3 testimonials -->
-    <div class="testimonial-block">
-        <img class="testimonial-img" src="{{ testimonial.image_url }}" alt="Patient Testimonial" />
-        <div class="testimonial-content">
-            <p class="testimonial-feedback">"{{ testimonial.feedback }}"</p>
-            <h5 class="testimonial-name">- {{ testimonial.patient_name }}</h5>
+            </nav>    <!-- END MAIN MENU -->
+ <a class="nl-simple appointment-btn" href="/appointment.html">Make an
+                        Appointment</a>
         </div>
-    </div>
-    {% endfor %}
-    {% else %}
-    <p>No testimonials available.</p>
-    {% endif %}
-</div>
-
-            </div> <!-- End row -->
-        </div> <!-- End container -->
-    </div> <!-- End wsmegamenu -->
-</li>
-	<!-- END MEGAMENU -->
+    </div>    <!-- END NAVIGATION MENU -->
 
 
-
-							    <!-- NAVIGATION MENU BUTTON -->
-							    <li class="nl-simple header-btn" aria-haspopup="true"><a href="/appointment.html">Make an Appointment</a></li>
-
-        					</ul>
-        				</nav>	<!-- END MAIN MENU -->
-
-    				</div>
-    			</div>	<!-- END NAVIGATION MENU -->
-
-
-</header>	<!-- END HEADER -->
+</header>    <!-- END HEADER -->
