@@ -864,9 +864,8 @@ def delete_testimonial(id):
 @login_required
 def cashless():
     page = request.args.get('page', 1, type=int)
-    # limit = request.args.get('limit', 10, type=int)
-    per_page = request.args.get('per_page', 10, type=int)
-    cashless = Cashless.query.paginate(page=page, per_page=per_page)
+    per_page = request.args.get('per_page', 10, type=int)  # Dynamic pagination size
+    cashless = Cashless.query.paginate(page=page, per_page=per_page, error_out=False)
     form = CashlessForm()
     return render_template('/admin/admin/cashless.html', cashless=cashless, form=form)
 
@@ -919,16 +918,24 @@ def delete_cashless(id):
         flash(f'Error: {str(e)}', 'danger')
     return redirect(url_for('admin_blueprint.cashless'))
 
+from flask import request
+from flask_paginate import Pagination, get_page_args
+
+from flask_paginate import Pagination, get_page_parameter
+
 @blueprint.route('/appointments', methods=['GET'])
 @login_required
 def appointments():
-    """Fetch and display all appointments in the admin panel."""
-    appointments = Appointment.query.all()
-    doctors = Doctors_profiles.query.all()  # Fetch all doctors
-    departments = Department.query.all()   # Fetch all departments
+    page = request.args.get(get_page_parameter(), type=int, default=1)
+    per_page = 10  # Number of items per page
+
+    appointments_query = Appointment.query.paginate(page=page, per_page=per_page, error_out=False)
+
+    doctors = Doctors_profiles.query.all()
+    departments = Department.query.all()
 
     appointment_list = []
-    for appt in appointments:
+    for appt in appointments_query.items:  # Use `.items` for paginated data
         department = Department.query.get(appt.department_id)
         doctor = Doctors_profiles.query.get(appt.doctor_id)
 
@@ -941,19 +948,24 @@ def appointments():
             "time": appt.date.strftime("%H:%M"),
             "visited_before": "Yes" if appt.visited_before else "No",
             "department": department.category if department else "N/A",
-            "doctor_id": doctor.id if doctor else None,  # Store ID for dropdown preselection
+            "doctor_id": doctor.id if doctor else None,
             "doctor_name": doctor.name if doctor else "N/A",
             "description": appt.message
         })
 
+    pagination = Pagination(page=page, total=appointments_query.total, per_page=per_page, css_framework='bootstrap4')
+
     form = AppointmentForm()
-    form.department_id.choices = [(d.id, d.category) for d in departments]  # FIXED: Using `category`
-    form.doctor_id.choices = [(d.id, d.name) for d in doctors]  # Ensure `name` exists in `Doctors_profiles`
+    form.department_id.choices = [(d.id, d.category) for d in departments]
+    form.doctor_id.choices = [(d.id, d.name) for d in doctors]
 
     return render_template('admin/admin/appointment.html',
                            appointments=appointment_list,
                            form=form,
-                           doctors=doctors)  # Pass doctors to template
+                           doctors=doctors,
+                           pagination=pagination)
+
+
 
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
 @login_required
