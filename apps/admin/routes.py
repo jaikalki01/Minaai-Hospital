@@ -189,8 +189,19 @@ def query():
 @blueprint.route('/admin/dashboard')
 @login_required
 def dashboard():
+    total_doctors = Doctors_profiles.query.count()
+    total_departments = Department.query.count()
+    total_testimonials = Testimonial.query.count()
+    total_cashless_providers = Cashless.query.count()
+    total_appointments = Appointment.query.count()
 
-    return render_template('admin/dashboard/dashboard.html', segment='index',)
+    return render_template('admin/admin/minaai-dashboard.html',
+                           total_doctors=total_doctors,
+                           total_departments=total_departments,
+                           total_testimonials=total_testimonials,
+                           total_cashless_providers=total_cashless_providers,
+                           total_appointments=total_appointments)
+    return render_template('admin/admin/minaai-dashboard.html', segment='index',)
 
 
 
@@ -964,8 +975,6 @@ def appointments():
                            form=form,
                            doctors=doctors,
                            pagination=pagination)
-
-
 
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
 @login_required

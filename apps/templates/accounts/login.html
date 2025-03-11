@@ -15,18 +15,17 @@
                     <div class="col-12 d-flex align-items-center justify-content-center">
                         <div class="bg-white shadow border-0 rounded border-dark p-4 p-lg-5 w-100 fmxw-500" >
                             <div class="text-center text-md-center mb-4 mt-md-0">
-                                 <img src="{{ url_for('static', filename='assets/img/jaikalki_logo.png') }}" alt="Logo" style="max-width: 120px;" class="mb-3">
+                                 <img src="{{ url_for('static', filename='assets/img/minai-logo.png') }}" alt="Logo" style="max-width: 120px;" class="mb-3">
 
                                 <h1 class="mb-0 h3">
-                                    Admin Panel - Dashboard
+                                    Minaai Multispeciality Hospital
                                 </h1>
                                 <br/>
                                 <p>
                                     {% if msg %}
                                         <span class="text-danger">{{ msg | safe }}</span>
                                     {% else %}
-                                        Add your credentials
-                                    {% endif %}                                     
+                                    {% endif %}
                                 </p> 
                             </div>
                             <form method="POST" action="" class="mt-4">
@@ -65,7 +64,7 @@
                                             </label>
                                         </div>
                                         <div>
-                                            <a href="#" class="fw-bold text-right">Register</a>
+<!--                                            <a href="#" class="fw-bold text-right">Register</a>-->
                                         </div>
                                     </div>
                                 </div>
@@ -88,7 +87,19 @@
                                     </a>
                                 </div>
                             {% endif %}    
+<div class="bottom-footer">
+						<div class="row">
+							<div class="col-md-12">
+<p class="footer-copyright">
 
+         <a style="display: flex;
+         justify-content: center;
+         font-weight: 500;"
+         href="https://jaikalki.com/" target="_blank">Powered by Jaikalki Technology Pvt. Ltd.</a>
+    </p>							</div>
+						</div>
+					</div>
+				</div>	   <!-- End container -->
                         </div>
                     </div>
                 </div>

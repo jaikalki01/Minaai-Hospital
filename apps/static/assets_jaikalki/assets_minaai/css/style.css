@@ -1612,6 +1612,7 @@ p.header-widget-phone {
   letter-spacing: 0;
   margin-bottom: 25px;
   font-family: revert-layer;
+  width:70%
 }
 
 #hero-1 h5,
@@ -5937,7 +5938,6 @@ color:black;
 .appointment-btn:hover {
     background-color: #0a6e86;  /* Darker blue on hover */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
     color:white;
 }
 
