@@ -1,1113 +1,1366 @@
 {% extends "layouts/minaai_layout.html" %}
 
+{% block title %}
+Services - Minaai Hospital | Best Multispecialty Hospital in Bhayandar
+{% endblock %}
+
+
+{% block meta %}
+<meta name="author" content="Minaai Multispecialty Hospital">
+<meta name="description" content="Get expert medical care at Minaai Hospital. Advanced treatments in cardiology, orthopedics, maternity, and emergency services in Bhayandar. Book an appointment now!">
+<meta name="keywords" content="Healthcare services, medical treatments, best hospital in Bhayandar, cardiology, orthopedics, maternity care, emergency services, specialist doctors">
+
+<!-- Open Graph (OG) Meta Tags for Social Sharing -->
+<meta property="og:title" content="Medical Services at Minaai Hospital | Best Treatments in Bhayandar">
+<meta property="og:description" content="Get top-quality healthcare services at Minaai Hospital. Specialized treatments in cardiology, orthopedics, maternity, and more.">
+<meta property="og:url" content="https://minaaihospital.com/all-services">
+<meta property="og:site_name" content="Minaai Multispecialty Hospital">
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Medical Services at Minaai Hospital | Best Treatments in Bhayandar">
+<meta name="twitter:description" content="Get specialized healthcare services at Minaai Hospital. Book an appointment today!">
+<meta name="twitter:image" content="{{ url_for('static', filename='assets_minaai/images/minai-logo.png', _external=True) }}">
+<meta name="twitter:site" content="@minaaihospital">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://minaaihospital.com/all-services">
+{% endblock %}
+
+
+
+
+
+
+
+
 {% block content %}
 
-	<!-- BREADCRUMB
+<!-- BREADCRUMB
 			============================================= -->
-			<div id="breadcrumb" class="division">
-				<div class="container">
-					<div class="row">
-						<div class="col">
-							<div class=" breadcrumb-holder">
+<div id="breadcrumb" class="division">
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<div class=" breadcrumb-holder">
 
-								<!-- Breadcrumb Nav -->
-								<nav aria-label="breadcrumb">
-								  	<ol class="breadcrumb">
-								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
-								    	<li class="breadcrumb-item active" aria-current="page">Our Services</li>
-								  	</ol>
-								</nav>
+					<!-- Breadcrumb Nav -->
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item"><a href="/">Home</a></li>
+							<li class="breadcrumb-item active" aria-current="page">Our Services</li>
+						</ol>
+					</nav>
 
-								<!-- Title -->
-								<h4 class="h4-sm steelblue-color">Our Services</h4>
+					<!-- Title -->
+					<h4 class="h4-sm steelblue-color">Our Services</h4>
 
-							</div>
+				</div>
+			</div>
+		</div> <!-- End row -->
+	</div> <!-- End container -->
+</div> <!-- END BREADCRUMB -->
+
+<!-- TABS-2
+			============================================= -->
+<section id="tabs-2" class="wide-100 tabs-section division">
+	<div class="container">
+		<div class="row">
+
+
+			<!-- TABS NAVIGATION -->
+			<div class="col-lg-4">
+				<div id="tabs-nav" class="list-group text-center clearfix">
+					<ul class="nav nav-pills" id="pills-tab" role="tablist">
+
+						<!-- TAB-1 LINK -->
+						<li class="nav-item icon-xs">
+							<a class="nav-link active" id="tab11-list" data-toggle="pill" href="#tab-11" role="tab"
+								aria-controls="tab-11" aria-selected="true">
+								Emergency Medicine Centre
+							</a>
+						</li>
+
+						<!-- TAB-2 LINK -->
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab12-list" data-toggle="pill" href="#tab-12" role="tab"
+								aria-controls="tab-12" aria-selected="false">
+								Intensive Care Unit
+							</a>
+						</li>
+
+						<!-- TAB-3 LINK -->
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab13-list" data-toggle="pill" href="#tab-13" role="tab"
+								aria-controls="tab-13" aria-selected="false">
+								Clinical Cardiology Centre
+							</a>
+						</li>
+
+						<!-- TAB-4 LINK -->
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab14-list" data-toggle="pill" href="#tab-14" role="tab"
+								aria-controls="tab-14" aria-selected="false">
+								State of Art
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab15-list" data-toggle="pill" href="#tab-15" role="tab"
+								aria-controls="tab-15" aria-selected="false">
+								Advanced Endoscopy Centre
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab16-list" data-toggle="pill" href="#tab-16" role="tab"
+								aria-controls="tab-16" aria-selected="false">
+								Advanced Urology Centre
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab17-list" data-toggle="pill" href="#tab-17" role="tab"
+								aria-controls="tab-17" aria-selected="false">
+								Advanced Laparoscopic Surgery
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab18-list" data-toggle="pill" href="#tab-18" role="tab"
+								aria-controls="tab-18" aria-selected="false">
+								Advanced Cancer Surgery
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab19-list" data-toggle="pill" href="#tab-19" role="tab"
+								aria-controls="tab-19" aria-selected="false">
+								Painless Delivery
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab20-list" data-toggle="pill" href="#tab-20" role="tab"
+								aria-controls="tab-20" aria-selected="false">
+								Neonatal Intensive Care Unit
+							</a>
+						</li>
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab21-list" data-toggle="pill" href="#tab-21" role="tab"
+								aria-controls="tab-21" aria-selected="false">
+								Super Specialist OPD
+							</a>
+						</li>
+
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab22-list" data-toggle="pill" href="#tab-22" role="tab"
+								aria-controls="tab-22" aria-selected="false">
+								24 Hours Diagnostic Centre
+							</a>
+						</li>
+
+
+						<li class="nav-item icon-xs">
+							<a class="nav-link" id="tab23-list" data-toggle="pill" href="#tab-23" role="tab"
+								aria-controls="tab-23" aria-selected="false">
+								In-house Pharmacy
+							</a>
+						</li>
+					</ul>
+
+				</div>
+			</div> <!-- END TABS NAVIGATION -->
+
+
+			<!-- TABS CONTENT -->
+			<div class="col-lg-8">
+				<div class="tab-content" id="pills-tabContent">
+
+
+					<!-- TAB-1 CONTENT -->
+					<div class="tab-pane fade show active" id="tab-11" role="tabpanel" aria-labelledby="tab11-list">
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Emergency Medicine Centre</h3>
+
+						<!-- Text -->
+						<p>Our Emergency Medicine Centre is dedicated to providing rapid, life-saving care 24/7.
+							Equipped with advanced technology and a highly skilled medical team, we ensure immediate
+							response to critical conditions.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/emergency.jpg"
+								alt="emergency-image" />
 						</div>
-					</div>  <!-- End row -->
-				</div>	<!-- End container -->
-			</div>	<!-- END BREADCRUMB -->
 
-			<!-- TABS-2
-			============================================= -->
-			<section id="tabs-2" class="wide-100 tabs-section division">
-				<div class="container">
-				 	<div class="row">
+						<!-- Text -->
 
+						<!-- Options List -->
+						<div class="row">
 
-				 		<!-- TABS NAVIGATION -->
-				 		<div class="col-lg-4">
-							<div id="tabs-nav" class="list-group text-center clearfix">
-							    <ul class="nav nav-pills" id="pills-tab" role="tablist">
+							<div class="col-xl-6">
 
-							    	<!-- TAB-1 LINK -->
-								  	<li class="nav-item icon-xs">
-								    	<a class="nav-link active" id="tab11-list" data-toggle="pill" href="#tab-11" role="tab" aria-controls="tab-11" aria-selected="true">
-								    		Emergency Medicine Centre
-								    	</a>
-								  	</li>
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Advanced Life Support (ALS) – State-of-the-art ICU, Ventilators and
+										Resuscitation equipment.</p>
+								</div>
 
-								  	<!-- TAB-2 LINK -->
-									<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab12-list" data-toggle="pill" href="#tab-12" role="tab" aria-controls="tab-12" aria-selected="false">
-									     Intensive Care Unit
-									    </a>
-									</li>
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Specialized Emergency Team – Experienced emergency medical team of
+										tSpecialists.</p>
+								</div>
 
-									<!-- TAB-3 LINK -->
-									<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab13-list" data-toggle="pill" href="#tab-13" role="tab" aria-controls="tab-13" aria-selected="false">
-									      Clinical Cardiology Centre
-									    </a>
-									</li>
-
-									<!-- TAB-4 LINK -->
-									<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab14-list" data-toggle="pill" href="#tab-14" role="tab" aria-controls="tab-14" aria-selected="false">
-									     State of Art
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab15-list" data-toggle="pill" href="#tab-15" role="tab" aria-controls="tab-15" aria-selected="false">
-									      Advanced Endoscopy Centre
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab16-list" data-toggle="pill" href="#tab-16" role="tab" aria-controls="tab-16" aria-selected="false">
-									       Advanced Urology Centre
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab17-list" data-toggle="pill" href="#tab-17" role="tab" aria-controls="tab-17" aria-selected="false">
-									      Advanced Laparoscopic Surgery
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab18-list" data-toggle="pill" href="#tab-18" role="tab" aria-controls="tab-18" aria-selected="false">
-									       Advanced Cancer Surgery
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab19-list" data-toggle="pill" href="#tab-19" role="tab" aria-controls="tab-19" aria-selected="false">
-									     Painless Delivery
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab20-list" data-toggle="pill" href="#tab-20" role="tab" aria-controls="tab-20" aria-selected="false">
-									       Neonatal Intensive Care Unit
-									    </a>
-									</li>
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab21-list" data-toggle="pill" href="#tab-21" role="tab" aria-controls="tab-21" aria-selected="false">
-									      Super Specialist OPD
-									    </a>
-									</li>
-
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab22-list" data-toggle="pill" href="#tab-22" role="tab" aria-controls="tab-22" aria-selected="false">
-									     24 Hours Diagnostic Centre
-									    </a>
-									</li>
-
-
-										<li class="nav-item icon-xs">
-									    <a class="nav-link" id="tab23-list" data-toggle="pill" href="#tab-23" role="tab" aria-controls="tab-23" aria-selected="false">
-									    In-house Pharmacy
-									    </a>
-									</li>
-								</ul>
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Fast-Track Triage System – Quick assessment and prioritization for urgent
+										cases.</p>
+								</div>
 
 							</div>
-						</div>	<!-- END TABS NAVIGATION -->
 
+							<div class="col-xl-6">
 
-						<!-- TABS CONTENT -->
-				 		<div class="col-lg-8">
-							<div class="tab-content" id="pills-tabContent">
-
-
-								<!-- TAB-1 CONTENT -->
-								<div class="tab-pane fade show active" id="tab-11" role="tabpanel" aria-labelledby="tab11-list">
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Emergency Medicine Centre</h3>
-
-									<!-- Text -->
-									<p>Our Emergency Medicine Centre is dedicated to providing rapid, life-saving care 24/7. Equipped with advanced technology and a highly skilled medical team, we ensure immediate response to critical conditions.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/emergency.jpg" alt="emergency-image" />
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
-
-									<!-- Text -->
-
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Advanced Life Support (ALS) – State-of-the-art ICU, Ventilators and Resuscitation equipment.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Specialized Emergency Team – Experienced emergency medical team of tSpecialists.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Fast-Track Triage System – Quick assessment and prioritization for urgent cases.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ On-Site Diagnostics – Rapid CT Scans, X-Rays, Lab Tests and Cardiac Monitoring.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Emergency Surgery – Immediate Surgical Interventions when necessary.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Ambulance & Transport Services – Fully equipped Ambulances with trained Paramedics.</p>
-											</div>
-
-										</div>
-💙 Your health is our priority—every second counts in an emergency.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-<!--									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>-->
-
-								</div>	<!-- END TAB-1 CONTENT -->
-
-
-								<!-- TAB-2 CONTENT -->
-								<div class="tab-pane fade" id="tab-12" role="tabpanel" aria-labelledby="tab12-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Intensive Care Unit (ICU)</h3>
-
-									<!-- Text -->
-									<p>Our Intensive Care Unit (ICU) provides specialized, round-the-clock care for critical ailments. With state-of-the-art medical technology and a team of highly experienced Intensivists, Nurses and Specialists, we ensure the highest level of care and monitoring.
+									<p>✔ On-Site Diagnostics – Rapid CT Scans, X-Rays, Lab Tests and Cardiac Monitoring.
 									</p>
+								</div>
 
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/intensivecarunit.jpg" alt="intensivecarunit-image" />
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Emergency Surgery – Immediate Surgical Interventions when necessary.</p>
+								</div>
 
-									<!-- Text -->
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Ambulance & Transport Services – Fully equipped Ambulances with trained
+										Paramedics.</p>
+								</div>
 
+							</div>
+							💙 Your health is our priority—every second counts in an emergency.
+						</div> <!-- End Options List -->
 
-									<!-- Options List -->
-									<div class="row">
+						<!-- Button -->
+						<!--									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>-->
 
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Advanced Ventilator Support – For patients with Respiratory distress.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cardiac Monitoring – Continuous tracking of ECG, Blood Pressure and Oxygen Saturation for precise Heart health management.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Specialized Intensive Care Team – Experienced Intensivists, Nurses and support staff.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Infection Control Measures – Strict hygiene and sterilization protocols.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Multi-Disciplinary Approach – Collaboration between specialists in pulmonology, neurology, cardiology, and more.</p>
-											</div>
-<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ 24/7 Emergency Response – Immediate medical attention for critical cases, ensuring life-saving interventions without delay..</p>
-											</div>
-										</div>
-💙 Providing compassionate and expert care for critically ill patients—because every life matters.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-
-								</div>	<!-- END TAB-2 CONTENT -->
+					</div> <!-- END TAB-1 CONTENT -->
 
 
-								<!-- TAB-3 CONTENT -->
-								<div class="tab-pane fade" id="tab-13" role="tabpanel" aria-labelledby="tab13-list">
+					<!-- TAB-2 CONTENT -->
+					<div class="tab-pane fade" id="tab-12" role="tabpanel" aria-labelledby="tab12-list">
 
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Clinical Cardiology Centre</h3>
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Intensive Care Unit (ICU)</h3>
 
-									<!-- Text -->
-									<p>Our Clinical Cardiology Centre is dedicated to the prevention, diagnosis, and treatment of heart diseases. With a team of expert cardiologists and cutting-edge technology, we provide comprehensive cardiac care for patients of all ages.
+						<!-- Text -->
+						<p>Our Intensive Care Unit (ICU) provides specialized, round-the-clock care for critical
+							ailments. With state-of-the-art medical technology and a team of highly experienced
+							Intensivists, Nurses and Specialists, we ensure the highest level of care and monitoring.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/intensivecarunit.jpg"
+								alt="intensivecarunit-image" />
+						</div>
+
+						<!-- Text -->
+
+
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Advanced Ventilator Support – For patients with Respiratory distress.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Cardiac Monitoring – Continuous tracking of ECG, Blood Pressure and Oxygen
+										Saturation for precise Heart health management.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Specialized Intensive Care Team – Experienced Intensivists, Nurses and support
+										staff.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Infection Control Measures – Strict hygiene and sterilization protocols.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Multi-Disciplinary Approach – Collaboration between specialists in pulmonology,
+										neurology, cardiology, and more.</p>
+								</div>
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ 24/7 Emergency Response – Immediate medical attention for critical cases,
+										ensuring life-saving interventions without delay..</p>
+								</div>
+							</div>
+							💙 Providing compassionate and expert care for critically ill patients—because every life
+							matters.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+
+					</div> <!-- END TAB-2 CONTENT -->
+
+
+					<!-- TAB-3 CONTENT -->
+					<div class="tab-pane fade" id="tab-13" role="tabpanel" aria-labelledby="tab13-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Clinical Cardiology Centre</h3>
+
+						<!-- Text -->
+						<p>Our Clinical Cardiology Centre is dedicated to the prevention, diagnosis, and treatment of
+							heart diseases. With a team of expert cardiologists and cutting-edge technology, we provide
+							comprehensive cardiac care for patients of all ages.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/Clinic_Cardiology.jpg"
+								alt="Cardiology-image" />
+						</div>
+
+						<!-- Text -->
+
+
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Preventive Cardiology – Early detection and management of heart disease risk
+										factors.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Interventional Cardiology – Minimally invasive procedures like angioplasty and
+										stent placement.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Heart Failure Management – Comprehensive treatment and monitoring for patients
+										with weakened heart function, ensuring improved quality of life and optimal
+										cardiac health.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Arrhythmia Treatment – Diagnosis and treatment of irregular heart rhythms.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Hypertension & Cholesterol Control – Personalized treatment plans for long-term
+										heart health.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Cardiac Rehabilitation – Personalized recovery programs designed to restore
+										heart health after surgery or cardiac conditions, promoting strength, endurance,
+										and overall well-being.</p>
+
+								</div>
+							</div>
+							<p>
+								💙 Your heart’s health is our priority—advanced care for a stronger future.</p>
+
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+
+					</div> <!-- END TAB-3 CONTENT -->
+
+
+					<!-- TAB-4 CONTENT -->
+					<div class="tab-pane fade" id="tab-14" role="tabpanel" aria-labelledby="tab14-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">State-of-the-Art Surgical & Orthopedic Centre</h3>
+
+						<!-- Text -->
+						<p>Our Advanced Orthopedic & Trauma Centre is equipped with modular operation theatres,
+							cutting-edge technology, and a team of highly experienced specialists to provide world-class
+							orthopedic and trauma care.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/operationtheatre.jpg"
+								alt="operationtheatre-image" />
+						</div>
+
+						<!-- Text -->
+
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Advanced Orthopedic Centre – Specializing in joint replacements, sports
+										injuries, and complex fractures.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Complex Trauma Centre – Expert care for severe injuries, fractures, and
+										polytrauma cases.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Total Knee Replacement (TKR) – Minimally invasive and robotic-assisted knee
+										replacement for faster recovery.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Total Hip Replacement (THR) – Advanced hip replacement techniques for improved
+										mobility and pain relief.r</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Spine Surgery & Deformity Correction – Treatment for spinal disorders,
+										herniated discs, and scoliosis.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Sports Medicine & Arthroscopy – Specialized care for ligament injuries, tendon
+										repairs, and joint preservation.</p>
+								</div>
+
+							</div>
+							💙 Combining innovation, expertise, and compassionate care for faster healing and better
+							mobility.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+
+					</div> <!-- END TAB-4 CONTENT -->
+
+
+					<!-- TAB-5 CONTENT -->
+					<div class="tab-pane fade" id="tab-15" role="tabpanel" aria-labelledby="tab15-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Advanced Endoscopy Centre</h3>
+
+						<!-- Text -->
+						<p> Our Advanced Endoscopy Centre is equipped with the latest technology for minimally invasive
+							diagnostic and therapeutic procedures. We specialize in the early detection and treatment of
+							gastrointestinal (GI) disorders, ensuring precision, safety, and patient comfort.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/painlessdelivery.webp"
+								alt="painlessdelivery-image" />
+						</div>
+
+						<!-- Text -->
+
+
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Colonoscopy – Detailed evaluation of the colon and rectum for polyps, cancer
+										screening, and inflammatory bowel disease (IBD)..</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Endoscopic Polypectomy – Safe removal of polyps to prevent colorectal cancer..
 									</p>
+								</div>
 
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/Clinic_Cardiology.jpg" alt="Cardiology-image" />
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Endoscopic Biopsy – Tissue sampling for accurate diagnosis of gastrointestinal
+										diseases..</p>
+								</div>
 
-									<!-- Text -->
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Endoscopic Hemostasis – Stopping GI bleeding with advanced techniques.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ ERCP (Endoscopic Retrograde Cholangiopancreatography) – Diagnosis and treatment
+										of bile duct and pancreatic disorders.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Capsule Endoscopy – Non-invasive, pill-sized camera technology for small
+										intestine imaging..</p>
+								</div>
+
+							</div>
+							💙 Early detection, precise treatment, and expert care for better digestive health.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+
+					</div> <!-- END TAB-5 CONTENT -->
+
+					<!-- TAB-6 CONTENT -->
+					<div class="tab-pane fade" id="tab-16" role="tabpanel" aria-labelledby="tab16-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Advanced Urology Centre</h3>
+
+						<!-- Text -->
+						<p>Our Advanced Urology Centre offers cutting-edge diagnostics and minimally invasive treatments
+							for a wide range of urological disorders. With state-of-the-art technology and experienced
+							urologists, we provide comprehensive kidney and urinary tract care.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img style="width:100%;" class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advanceurology.jpg"
+								alt="advanceurology-image" />
+						</div>
+
+						<!-- Text -->
+
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Ureteroscopy (URS) – Minimally invasive procedure to remove stones from the
+										ureter.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic & Robotic Urology – Precision surgery with faster recovery for
+										kidney, bladder, and prostate conditions.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Prostate Treatment – Advanced management of BPH (Benign Prostatic Hyperplasia)
+										and prostate cancer.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Urinary Incontinence Treatment – Specialized care for bladder control issues in
+										men and women..</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Andrology & Male Infertility – Diagnosis and treatment for erectile
+										dysfunction, varicocele, and low sperm count..</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Reconstructive Urology – Surgical repair of urethral strictures, birth defects,
+										and bladder issues.</p>
+								</div>
+
+							</div>
+							💙 Advanced technology and expert care for kidney, bladder, and urinary health.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+
+					</div> <!-- END TAB-5 CONTENT -->
 
 
-									<!-- Options List -->
-									<div class="row">
+					<!-- TAB-7 CONTENT -->
+					<div class="tab-pane fade" id="tab-17" role="tabpanel" aria-labelledby="tab17-list">
 
-										<div class="col-xl-6">
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Advanced Laparoscopic Surgery Centre</h3>
 
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Preventive Cardiology – Early detection and management of heart disease risk factors.</p>
-											</div>
+						<!-- Text -->
+						<p> Our Advanced Laparoscopic Surgery Centre specializes in minimally invasive procedures,
+							ensuring faster recovery, reduced pain, and minimal scarring. With state-of-the-art
+							technology and expert surgeons, we provide precise and effective treatment for various
+							conditions.
+						</p>
 
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Interventional Cardiology – Minimally invasive procedures like angioplasty and stent placement.</p>
-											</div>
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advancedlaparoscopicsurgery.jpg"
+								alt="advancedlaparoscopicsurgery-image" />
+						</div>
 
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Heart Failure Management – Comprehensive treatment and monitoring for patients with weakened heart function, ensuring improved quality of life and optimal cardiac health.</p>
-											</div>
+						<!-- Text -->
 
-										</div>
+						<!-- Options List -->
+						<div class="row">
 
-										<div class="col-xl-6">
+							<div class="col-xl-6">
 
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Arrhythmia Treatment – Diagnosis and treatment of irregular heart rhythms.</p>
-											</div>
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Appendix Surgery (Laparoscopic Appendectomy) – Quick and precise removal of an
+										inflamed appendix.</p>
+								</div>
 
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Hypertension & Cholesterol Control – Personalized treatment plans for long-term heart health.</p>
-											</div>
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic Bariatric Surgery – Weight loss surgeries, including sleeve
+										gastrectomy and gastric bypass.</p>
+								</div>
 
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cardiac Rehabilitation – Personalized recovery programs designed to restore heart health after surgery or cardiac conditions, promoting strength, endurance, and overall well-being.</p>
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Hernia Repair (Laparoscopic Hernioplasty) – Minimally invasive treatment for
+										inguinal, umbilical, and incisional hernias.</p>
+								</div>
 
-											</div>
-										</div>
-<p >
-	💙 Your heart’s health is our priority—advanced care for a stronger future.</p>
+							</div>
 
-									</div>	<!-- End Options List -->
+							<div class="col-xl-6">
 
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic Hysterectomy – Advanced uterine surgery with minimal discomfort
+										and quicker recovery..</p>
+								</div>
 
-								</div>	<!-- END TAB-3 CONTENT -->
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic Fundoplication – Surgical treatment for GERD (acid reflux
+										disease)..</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic Colorectal Surgery – Minimally invasive treatment for colorectal
+										cancer and other bowel disorders.</p>
+								</div>
+
+							</div>
+							💙 Precision, expertise, and faster recovery with minimally invasive surgery.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 7 TABS CONTENT -->
+
+					<!-- TAB-8 CONTENT -->
+					<div class="tab-pane fade" id="tab-18" role="tabpanel" aria-labelledby="tab18-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Advanced Cancer Surgery & Chemotherapy Centre</h3>
+
+						<!-- Text -->
+						<p> Our Advanced Cancer Surgery & Chemotherapy Centre is dedicated to providing comprehensive
+							cancer treatment with cutting-edge surgical techniques and personalized chemotherapy plans.
+							We focus on early detection, precise treatment, and holistic patient care to improve
+							outcomes and enhance quality of life.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advancedcancersurgery.jpg"
+								alt="advancedcancersurgery-image" />
+						</div>
+
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Chemotherapy Centre – Personalized cancer treatment plans with the latest
+										chemotherapy drugs and protocols..</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Breast Cancer Surgery – Breast-conserving surgery, mastectomy, and
+										reconstructive options for breast cancer patients.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Laparoscopic & Robotic Cancer Surgery – Minimally invasive procedures for
+										faster recovery and reduced complications.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Head & Neck Cancer Surgery – Expert treatment for oral, throat, and thyroid
+										cancers.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Gastrointestinal Cancer Surgery – Colon, stomach, liver, and pancreatic cancer
+										treatments with precision care.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Urological Cancer Surgery – Kidney, bladder, and prostate cancer surgeries with
+										organ-preserving techniques.</p>
+								</div>
+
+							</div>
+							💙 Comprehensive cancer care with advanced technology and compassionate treatment.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 8 TABS CONTENT -->
+
+					<!-- TAB-9 CONTENT -->
+					<div class="tab-pane fade" id="tab-19" role="tabpanel" aria-labelledby="tab19-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Painless Delivery & Government-Recognized Family Planning
+							Centre</h3>
+
+						<!-- Text -->
+						<p> Our Painless Delivery & Family Planning Centre is dedicated to providing safe, comfortable,
+							and advanced maternity care. We specialize in painless (epidural) delivery,
+							government-approved abortion services, and family planning solutions, ensuring the
+							well-being of mothers and newborns.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/child-birth-maternity-hospital-mother-newborn-young-mom-hugging-her-baby-delivery-woman-giving-first-moments-life-214037577.webp"
+								alt="newborn-image" />
+						</div>
+
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Cesarean Section (C-Section) – Safe and expert surgical delivery for high-risk
+										pregnancies.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Government-Approved Abortion Centre – Legal, confidential, and safe Medical
+										Termination of Pregnancy (MTP) services..</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Government-Recognized Family Planning Centre – Free and subsidized
+										contraceptive services, counseling, and permanent sterilization procedures.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ IUD Insertion & Contraceptive Counselling – Expert guidance on birth control
+										methods, including Copper-T and hormonal implants.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Tubectomy & Vasectomy – Safe and minimally invasive permanent sterilization
+										procedures.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ High-Risk Pregnancy Care – Specialized treatment for mothers with diabetes,
+										hypertension, or other complications..</p>
+								</div>
+
+							</div>
+							💙 Safe, comfortable, and government-approved maternity and family planning care.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 9TABS CONTENT -->
+					<!-- TAB-10 CONTENT -->
+					<div class="tab-pane fade" id="tab-20" role="tabpanel" aria-labelledby="tab20-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Neonatal Intensive Care Unit (NICU)</h3>
+
+						<!-- Text -->
+						<p> Our Neonatal Intensive Care Unit (NICU) is a specialized facility dedicated to the critical
+							care of premature and high-risk newborns. Equipped with state-of-the-art technology and
+							expert neonatologists, we provide round-the-clock monitoring and advanced medical support to
+							ensure the best possible outcomes for newborns in need.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img style="width:100%" class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/neonatal intensive care unit.webp"
+								alt="NICU-image" />
+						</div>
+
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Premature Baby Care – Specialized care for babies born before 37 weeks,
+										including respiratory and feeding support.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Respiratory Support & Ventilation – High-frequency ventilation, CPAP, and
+										oxygen therapy for infants with breathing difficulties.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Neonatal Surgeries – Expert surgical interventions for congenital anomalies and
+										critical conditions.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Infection Control & Antibiotic Therapy – Strict infection control measures and
+										advanced antibiotic treatment for newborns.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Parenteral & Enteral Nutrition – Specialized feeding solutions for babies who
+										cannot feed naturally.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Neurological & Cardiac Care – Advanced monitoring and treatment for newborns
+										with brain or heart conditions.</p>
+								</div>
+
+							</div>
+							💙 Advanced neonatal care for the tiniest lives, ensuring a healthy start.
+						</div> <!-- End Options List -->
+
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 10 TABS CONTENT -->
+					<!-- TAB-11 CONTENT -->
+					<div class="tab-pane fade" id="tab-21" role="tabpanel" aria-labelledby="tab21-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">Super Specialist OPD (Outpatient Department)</h3>
+
+						<!-- Text -->
+						<p> Our Super Specialist OPD provides expert consultations across multiple medical specialties,
+							ensuring comprehensive diagnosis, treatment, and follow-up care under one roof. With highly
+							experienced super-specialist doctors, we offer personalized care for both routine and
+							complex health conditions.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/superspecialistopd.jpg"
+								alt="superspecialistopd-image" />
+						</div>
+
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Neurology OPD – Stroke, epilepsy, migraine, and neurological disorder
+										treatment.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Gastroenterology OPD – Liver, stomach, and digestive system consultations.</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Pulmonology OPD – Asthma, COPD, sleep apnea, and lung disease care.</p>
+								</div>
+
+							</div>
+
+							<div class="col-xl-6">
+
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Nephrology OPD – Kidney disease management, dialysis, and transplant
+										evaluation.</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Endocrinology OPD – Diabetes, thyroid disorders, and hormonal imbalances.</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Oncology OPD – Cancer screenings, chemotherapy consultations, and treatment
+										planning.</p>
+								</div>
+
+							</div>
+							💙 Expert care by top specialists, ensuring better health and well-being.
 
 
-								<!-- TAB-4 CONTENT -->
-								<div class="tab-pane fade" id="tab-14" role="tabpanel" aria-labelledby="tab14-list">
+						</div> <!-- End Options List -->
 
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">State-of-the-Art Surgical & Orthopedic Centre</h3>
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 11 TABS CONTENT -->
 
-									<!-- Text -->
-									<p>Our Advanced Orthopedic & Trauma Centre is equipped with modular operation theatres, cutting-edge technology, and a team of highly experienced specialists to provide world-class orthopedic and trauma care.
+					<!-- TAB-12 CONTENT -->
+					<div class="tab-pane fade" id="tab-22" role="tabpanel" aria-labelledby="tab22-list">
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">24-Hour Diagnostic Centre</h3>
+
+						<!-- Text -->
+						<p> Our 24-Hour Diagnostic Centre is equipped with cutting-edge technology and expert
+							radiologists & pathologists to provide accurate and timely medical diagnostics around the
+							clock. We ensure quick reports, precise diagnosis, and 24/7 availability for emergency and
+							routine testing.
+						</p>
+
+						<!-- Image -->
+						<div class="tab-img">
+							<img style="width:100%" class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/24hourdiagnostics.jpg"
+								alt="24hourdiagnostics-image" />
+						</div>
+
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
+
+							<div class="col-xl-6">
+
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Cardiac Diagnostics – ECG, 2D Echo, TMT (Stress Test), and Holter Monitoring
+										for heart health assessment.</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
+									</div>
+									<p>✔ Endoscopy & Colonoscopy – Gastrointestinal screening for digestive disorders.
 									</p>
+								</div>
 
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/operationtheatre.jpg" alt="operationtheatre-image" />
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Pulmonary Function Tests (PFT) – Lung function evaluation for respiratory
+										conditions.</p>
+								</div>
 
-									<!-- Text -->
+							</div>
 
-									<!-- Options List -->
-									<div class="row">
+							<div class="col-xl-6">
 
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Advanced Orthopedic Centre – Specializing in joint replacements, sports injuries, and complex fractures.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Complex Trauma Centre – Expert care for severe injuries, fractures, and polytrauma cases.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Total Knee Replacement (TKR) – Minimally invasive and robotic-assisted knee replacement for faster recovery.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Total Hip Replacement (THR) – Advanced hip replacement techniques for improved mobility and pain relief.r</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Spine Surgery & Deformity Correction – Treatment for spinal disorders, herniated discs, and scoliosis.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Sports Medicine & Arthroscopy – Specialized care for ligament injuries, tendon repairs, and joint preservation.</p>
-											</div>
-
-										</div>
-💙 Combining innovation, expertise, and compassionate care for faster healing and better mobility.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-
-								</div>	<!-- END TAB-4 CONTENT -->
-
-
-								<!-- TAB-5 CONTENT -->
-								<div class="tab-pane fade" id="tab-15" role="tabpanel" aria-labelledby="tab15-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Advanced Endoscopy Centre</h3>
-
-									<!-- Text -->
-									<p> Our Advanced Endoscopy Centre is equipped with the latest technology for minimally invasive diagnostic and therapeutic procedures. We specialize in the early detection and treatment of gastrointestinal (GI) disorders, ensuring precision, safety, and patient comfort.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/painlessdelivery.webp" alt="painlessdelivery-image" />
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Diabetes & Thyroid Screening – Specialized tests for blood sugar levels, HbA1c,
+										and thyroid hormones.</p>
+								</div>
 
-									<!-- Text -->
-
-
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Colonoscopy – Detailed evaluation of the colon and rectum for polyps, cancer screening, and inflammatory bowel disease (IBD)..</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Endoscopic Polypectomy – Safe removal of polyps to prevent colorectal cancer..</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Endoscopic Biopsy – Tissue sampling for accurate diagnosis of gastrointestinal diseases..</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Endoscopic Hemostasis – Stopping GI bleeding with advanced techniques.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ ERCP (Endoscopic Retrograde Cholangiopancreatography) – Diagnosis and treatment of bile duct and pancreatic disorders.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Capsule Endoscopy – Non-invasive, pill-sized camera technology for small intestine imaging..</p>
-											</div>
-
-										</div>
-💙 Early detection, precise treatment, and expert care for better digestive health.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-
-								</div>	<!-- END TAB-5 CONTENT -->
-
-						<!-- TAB-6 CONTENT -->
-								<div class="tab-pane fade" id="tab-16" role="tabpanel" aria-labelledby="tab16-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Advanced Urology Centre</h3>
-
-									<!-- Text -->
-									<p>Our Advanced Urology Centre offers cutting-edge diagnostics and minimally invasive treatments for a wide range of urological disorders. With state-of-the-art technology and experienced urologists, we provide comprehensive kidney and urinary tract care.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img style="width:100%;" class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advanceurology.jpg" alt="advanceurology-image" />
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Cancer Screening – Early detection tests for breast, cervical, prostate, and
+										other cancers.</p>
+								</div>
 
-									<!-- Text -->
-
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Ureteroscopy (URS) – Minimally invasive procedure to remove stones from the ureter.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic & Robotic Urology – Precision surgery with faster recovery for kidney, bladder, and prostate conditions.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Prostate Treatment – Advanced management of BPH (Benign Prostatic Hyperplasia) and prostate cancer.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Urinary Incontinence Treatment – Specialized care for bladder control issues in men and women..</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Andrology & Male Infertility – Diagnosis and treatment for erectile dysfunction, varicocele, and low sperm count..</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Reconstructive Urology – Surgical repair of urethral strictures, birth defects, and bladder issues.</p>
-											</div>
-
-										</div>
-💙 Advanced technology and expert care for kidney, bladder, and urinary health.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-
-								</div>	<!-- END TAB-5 CONTENT -->
-
-
-							<!-- TAB-7 CONTENT -->
-								<div class="tab-pane fade" id="tab-17" role="tabpanel" aria-labelledby="tab17-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Advanced Laparoscopic Surgery Centre</h3>
-
-									<!-- Text -->
-									<p> Our Advanced Laparoscopic Surgery Centre specializes in minimally invasive procedures, ensuring faster recovery, reduced pain, and minimal scarring. With state-of-the-art technology and expert surgeons, we provide precise and effective treatment for various conditions.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advancedlaparoscopicsurgery.jpg" alt="advancedlaparoscopicsurgery-image" />
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Microbiology & Infectious Disease Testing – COVID-19, TB, HIV, and other
+										infectious disease screening</p>
+								</div>
 
-									<!-- Text -->
+							</div>
+							💙 Accurate, reliable, and round-the-clock diagnostic services for your health needs.
 
-									<!-- Options List -->
-									<div class="row">
 
-										<div class="col-xl-6">
+						</div> <!-- End Options List -->
 
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Appendix Surgery (Laparoscopic Appendectomy) – Quick and precise removal of an inflamed appendix.</p>
-											</div>
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 12 TABS CONTENT -->
+					<!-- TAB-13 CONTENT -->
+					<div class="tab-pane fade" id="tab-23" role="tabpanel" aria-labelledby="tab23-list">
 
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic Bariatric Surgery – Weight loss surgeries, including sleeve gastrectomy and gastric bypass.</p>
-											</div>
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">In-House Pharmacy</h3>
 
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Hernia Repair (Laparoscopic Hernioplasty) – Minimally invasive treatment for inguinal, umbilical, and incisional hernias.</p>
-											</div>
+						<!-- Text -->
+						<p> Our In-House Pharmacy ensures 24/7 availability of essential medicines, surgical supplies,
+							and specialized drugs, providing safe, authentic, and quick access to all prescribed
+							medications.
+						</p>
 
-										</div>
+						<!-- Image -->
+						<div class="tab-img">
+							<img style="width:100%	;" class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/pharmacy.jpg"
+								alt="pharmacy-image" />
+						</div>
 
-										<div class="col-xl-6">
+						<!-- Text -->
+						<!-- Options List -->
+						<div class="row">
 
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic Hysterectomy – Advanced uterine surgery with minimal discomfort and quicker recovery..</p>
-											</div>
+							<div class="col-xl-6">
 
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic Fundoplication – Surgical treatment for GERD (acid reflux disease)..</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic Colorectal Surgery – Minimally invasive treatment for colorectal cancer and other bowel disorders.</p>
-											</div>
-
-										</div>
-💙 Precision, expertise, and faster recovery with minimally invasive surgery.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 7 TABS CONTENT -->
-
-								<!-- TAB-8 CONTENT -->
-								<div class="tab-pane fade" id="tab-18" role="tabpanel" aria-labelledby="tab18-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Advanced Cancer Surgery & Chemotherapy Centre</h3>
-
-									<!-- Text -->
-									<p> Our Advanced Cancer Surgery & Chemotherapy Centre is dedicated to providing comprehensive cancer treatment with cutting-edge surgical techniques and personalized chemotherapy plans. We focus on early detection, precise treatment, and holistic patient care to improve outcomes and enhance quality of life.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/advancedcancersurgery.jpg" alt="advancedcancersurgery-image" />
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Authentic & Government-Approved Medicines – Guaranteed quality and safety.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
 
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Chemotherapy Centre – Personalized cancer treatment plans with the latest chemotherapy drugs and protocols..</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Breast Cancer Surgery – Breast-conserving surgery, mastectomy, and reconstructive options for breast cancer patients.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Laparoscopic & Robotic Cancer Surgery – Minimally invasive procedures for faster recovery and reduced complications.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Head & Neck Cancer Surgery – Expert treatment for oral, throat, and thyroid cancers.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Gastrointestinal Cancer Surgery – Colon, stomach, liver, and pancreatic cancer treatments with precision care.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Urological Cancer Surgery – Kidney, bladder, and prostate cancer surgeries with organ-preserving techniques.</p>
-											</div>
-
-										</div>
-💙 Comprehensive cancer care with advanced technology and compassionate treatment.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 8 TABS CONTENT -->
-
-<!-- TAB-9 CONTENT -->
-								<div class="tab-pane fade" id="tab-19" role="tabpanel" aria-labelledby="tab19-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Painless Delivery & Government-Recognized Family Planning Centre</h3>
-
-									<!-- Text -->
-									<p> Our Painless Delivery & Family Planning Centre is dedicated to providing safe, comfortable, and advanced maternity care. We specialize in painless (epidural) delivery, government-approved abortion services, and family planning solutions, ensuring the well-being of mothers and newborns.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/child-birth-maternity-hospital-mother-newborn-young-mom-hugging-her-baby-delivery-woman-giving-first-moments-life-214037577.webp" alt="newborn-image" />
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Specialized Medications – Availability of oncology, nephrology, cardiology, and
+										rare disease medicines.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cesarean Section (C-Section) – Safe and expert surgical delivery for high-risk pregnancies.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Government-Approved Abortion Centre – Legal, confidential, and safe Medical Termination of Pregnancy (MTP) services..</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Government-Recognized Family Planning Centre – Free and subsidized contraceptive services, counseling, and permanent sterilization procedures.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ IUD Insertion & Contraceptive Counselling – Expert guidance on birth control methods, including Copper-T and hormonal implants.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Tubectomy & Vasectomy – Safe and minimally invasive permanent sterilization procedures.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ High-Risk Pregnancy Care – Specialized treatment for mothers with diabetes, hypertension, or other complications..</p>
-											</div>
-
-										</div>
-💙 Safe, comfortable, and government-approved maternity and family planning care.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 9TABS CONTENT -->
-<!-- TAB-10 CONTENT -->
-								<div class="tab-pane fade" id="tab-20" role="tabpanel" aria-labelledby="tab20-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Neonatal Intensive Care Unit (NICU)</h3>
-
-									<!-- Text -->
-									<p> Our Neonatal Intensive Care Unit (NICU) is a specialized facility dedicated to the critical care of premature and high-risk newborns. Equipped with state-of-the-art technology and expert neonatologists, we provide round-the-clock monitoring and advanced medical support to ensure the best possible outcomes for newborns in need.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img style="width:100%" class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/neonatal intensive care unit.webp" alt="NICU-image" />
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Surgical & Medical Supplies – Stock of bandages, syringes, IV fluids, and
+										medical devices.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
+							</div>
 
-										<div class="col-xl-6">
+							<div class="col-xl-6">
 
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Premature Baby Care – Specialized care for babies born before 37 weeks, including respiratory and feeding support.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Respiratory Support & Ventilation – High-frequency ventilation, CPAP, and oxygen therapy for infants with breathing difficulties.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Neonatal Surgeries – Expert surgical interventions for congenital anomalies and critical conditions.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Infection Control & Antibiotic Therapy – Strict infection control measures and advanced antibiotic treatment for newborns.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Parenteral & Enteral Nutrition – Specialized feeding solutions for babies who cannot feed naturally.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Neurological & Cardiac Care – Advanced monitoring and treatment for newborns with brain or heart conditions.</p>
-											</div>
-
-										</div>
-💙 Advanced neonatal care for the tiniest lives, ensuring a healthy start.
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 10 TABS CONTENT -->
-<!-- TAB-11 CONTENT -->
-								<div class="tab-pane fade" id="tab-21" role="tabpanel" aria-labelledby="tab21-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Super Specialist OPD (Outpatient Department)</h3>
-
-									<!-- Text -->
-									<p> Our Super Specialist OPD provides expert consultations across multiple medical specialties, ensuring comprehensive diagnosis, treatment, and follow-up care under one roof. With highly experienced super-specialist doctors, we offer personalized care for both routine and complex health conditions.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/superspecialistopd.jpg" alt="superspecialistopd-image" />
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Cold Chain Storage – Proper storage for vaccines, insulin, and
+										temperature-sensitive drugs.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Neurology OPD – Stroke, epilepsy, migraine, and neurological disorder treatment.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Gastroenterology OPD – Liver, stomach, and digestive system consultations.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Pulmonology OPD – Asthma, COPD, sleep apnea, and lung disease care.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Nephrology OPD – Kidney disease management, dialysis, and transplant evaluation.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Endocrinology OPD – Diabetes, thyroid disorders, and hormonal imbalances.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Oncology OPD – Cancer screenings, chemotherapy consultations, and treatment planning.</p>
-											</div>
-
-											</div>
-										💙 Expert care by top specialists, ensuring better health and well-being.
-
-
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 11 TABS CONTENT -->
-
-							<!-- TAB-12 CONTENT -->
-								<div class="tab-pane fade" id="tab-22" role="tabpanel" aria-labelledby="tab22-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">24-Hour Diagnostic Centre</h3>
-
-									<!-- Text -->
-									<p> Our 24-Hour Diagnostic Centre is equipped with cutting-edge technology and expert radiologists & pathologists to provide accurate and timely medical diagnostics around the clock. We ensure quick reports, precise diagnosis, and 24/7 availability for emergency and routine testing.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img style="width:100%" class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/24hourdiagnostics.jpg" alt="24hourdiagnostics-image" />
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Home Delivery – Convenient medicine delivery service for patients.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cardiac Diagnostics – ECG, 2D Echo, TMT (Stress Test), and Holter Monitoring for heart health assessment.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Endoscopy & Colonoscopy – Gastrointestinal screening for digestive disorders.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Pulmonary Function Tests (PFT) – Lung function evaluation for respiratory conditions.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Diabetes & Thyroid Screening – Specialized tests for blood sugar levels, HbA1c, and thyroid hormones.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cancer Screening – Early detection tests for breast, cervical, prostate, and other cancers.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Microbiology & Infectious Disease Testing – COVID-19, TB, HIV, and other infectious disease screening</p>
-											</div>
-
-											</div>
-										💙 Accurate, reliable, and round-the-clock diagnostic services for your health needs.
-
-
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 12 TABS CONTENT -->
-<!-- TAB-13 CONTENT -->
-								<div class="tab-pane fade" id="tab-23" role="tabpanel" aria-labelledby="tab23-list">
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">In-House Pharmacy</h3>
-
-									<!-- Text -->
-									<p> Our In-House Pharmacy ensures 24/7 availability of essential medicines, surgical supplies, and specialized drugs, providing safe, authentic, and quick access to all prescribed medications.
-									</p>
-
-									<!-- Image -->
-									<div class="tab-img">
-										<img style="width:100%	;" class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/pharmacy.jpg" alt="pharmacy-image" />
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i>
 									</div>
+									<p>✔ Pharmacist Consultation – Expert guidance on medication use, dosages, and side
+										effects.</p>
+								</div>
 
-									<!-- Text -->
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Authentic & Government-Approved Medicines – Guaranteed quality and safety.</p>
-											</div>
+							</div>
+							💙 Reliable, accessible, and safe pharmacy services for all your medical needs.
 
 
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Specialized Medications – Availability of oncology, nephrology, cardiology, and rare disease medicines.</p>
-											</div>
+						</div> <!-- End Options List -->
 
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Surgical & Medical Supplies – Stock of bandages, syringes, IV fluids, and medical devices.</p>
-											</div>
+						<!-- Button -->
+						<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
+					</div> <!-- END 12 TABS CONTENT -->
+				</div> <!-- END TABS CONTENT -->
+			</div>
+		</div> <!-- End row -->
+	</div> <!-- End container -->
+</section> <!-- END TABS-2 -->
 
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Cold Chain Storage – Proper storage for vaccines, insulin, and temperature-sensitive drugs.</p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Home Delivery – Convenient medicine delivery service for patients.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p>✔ Pharmacist Consultation – Expert guidance on medication use, dosages, and side effects.</p>
-											</div>
-
-											</div>
-									💙 Reliable, accessible, and safe pharmacy services for all your medical needs.
-
-
-									</div>	<!-- End Options List -->
-
-									<!-- Button -->
-									<a href="service-1.html" class="btn btn-blue blue-hover mt-30">View More Details</a>
-							</div>	<!-- END 12 TABS CONTENT -->
-							</div>	<!-- END TABS CONTENT -->
-			 			</div>
-				 	</div>     <!-- End row -->
-				</div>     <!-- End container -->
-			</section>	<!-- END TABS-2 -->
-
-			<!-- TESTIMONIALS-2
+<!-- TESTIMONIALS-2
 			============================================= -->
-			<section id="testimonials" class="py-5 bg-light">
-    <div class="container">
-        <div class="col-lg-10 offset-lg-1 section-title">
-            <!-- Title 	-->
-            <h3 class="h3-md steelblue-color">What Our Patients Say</h3>
+<section id="testimonials" class="py-5 bg-light">
+	<div class="container">
+		<div class="col-lg-10 offset-lg-1 section-title">
+			<!-- Title 	-->
+			<h3 class="h3-md steelblue-color">What Our Patients Say</h3>
 
-            <!-- Text -->
-            <p>
-            <p>We take pride in delivering exceptional healthcare. Here's what our patients have to say about their
-                experiences
-            </p>
+			<!-- Text -->
+			<p>
+				<p>We take pride in delivering exceptional healthcare. Here's what our patients have to say about their
+					experiences
+				</p>
 
-        </div>
-        <div class="row">
-            {% for testimonial in latest_testimonials %}
-            <div class="col-md-4">
-                <div class="card testimonial-card shadow-lg border-0">
-                    <div class="card-body text-center">
+		</div>
+		<div class="row">
+			{% for testimonial in latest_testimonials %}
+			<div class="col-md-4">
+				<div class="card testimonial-card shadow-lg border-0">
+					<div class="card-body text-center">
 
-                        <div class="testimonial-img1 mb-3">
-                            <img src="{{ testimonial.image_url }}"
-                                 alt="Patient Image"
-                                 class="rounded-circle img-fluid">
-                        </div>
+						<div class="testimonial-img1 mb-3">
+							<img src="{{ testimonial.image_url }}" alt="Patient Image" class="rounded-circle img-fluid">
+						</div>
 
-                        <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
-                        <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
-                        <p class="rating text-warning">
-                            {% for _ in range(testimonial.rating) %}
-                            <i class="fas fa-star"></i>
-                            {% endfor %}
-                        </p>
-                        <p class="text-muted small">Posted on {{ testimonial.created_at }}</p>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
+						<h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
+						<p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
+						<p class="rating text-warning">
+							{% for _ in range(testimonial.rating) %}
+							<i class="fas fa-star"></i>
+							{% endfor %}
+						</p>
+						<p class="text-muted small">Posted on {{ testimonial.created_at }}</p>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
 </section>
 
 
 
 
 
- {% endblock content %}
+{% endblock content %}
 
 <!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/{{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
 {% block javascripts %}

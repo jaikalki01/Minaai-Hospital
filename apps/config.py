@@ -22,7 +22,6 @@ class Config(object):
         SECRET_KEY = ''.join(random.choice(string.ascii_lowercase) for i in range(32))
 
     # Removed SQLite fallback and environmental variable-driven DB configurations
-
     # Asset Management
     ASSETS_ROOT = os.getenv('ASSETS_ROOT', '/static/assets')
     ASSETS_ROOT_NEW = os.getenv('ASSETS_ROOT_NEW', '/static/assets_new')

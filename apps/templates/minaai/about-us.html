@@ -1,381 +1,498 @@
-
 {% extends "layouts/minaai_layout.html" %}
+
+{% block title %}
+About Minaai Hospital | Best Multispecialty Hospital in Bhayandar
+{% endblock %}
+
+{% block meta %}
+<meta name="description"
+	content="Learn more about Minaai Multispecialty Hospital, our expert medical team, state-of-the-art facilities, and commitment to patient care in Bhayandar, Mumbai." />
+<meta property="og:title"
+	content="About Minaai Hospital, Best Hospital in Bhayandar, Multispecialty Hospital, Experienced Doctors, Patient Care, Medical Services" />
+<meta property="og:description"
+	content="Meet our team of specialists and discover our top healthcare services." />
+<meta property="og:image"
+	content="{{ url_for('static', filename='assets_minaai/images/about-hospital.jpg', _external=True) }}" />
+<meta property="og:url" content="{{ request.url }}" />
+<meta name="author" content="Minaai Multispecialty Hospital" />
+
+<!-- Open Graph (OG) Meta Tags for Social Sharing -->
+<meta property="og:title"
+	content="About Minaai Hospital | Best Multispecialty Hospital in Bhayandar" />
+<meta property="og:description"
+	content="Discover the story of Minaai Multispecialty Hospital, our mission, vision, and dedicated healthcare professionals in Bhayandar, Mumbai." />
+<meta property="og:url" content="{{ request.url }}" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://minaaihospital.com/about-us" />
+
+{% endblock %}
+
+
 
 {% block content %}
 <!-- BREADCRUMB
 			============================================= -->
-			<div id="breadcrumb" class="division">
-				<div class="container">
-					<div class="row">
-						<div class="col">
-							<div class=" breadcrumb-holder">
+<div id="breadcrumb" class="division">
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<div class="breadcrumb-holder">
+					<!-- Breadcrumb Nav -->
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item"><a href="/">Home</a></li>
+							<li class="breadcrumb-item active" aria-current="page">
+								About Us
+							</li>
+						</ol>
+					</nav>
 
-								<!-- Breadcrumb Nav -->
-								<nav aria-label="breadcrumb">
-								  	<ol class="breadcrumb">
-								    	<li class="breadcrumb-item"><a href="/">Home</a></li>
-								    	<li class="breadcrumb-item active" aria-current="page">About Us</li>
-								  	</ol>
-								</nav>
+					<!-- Title -->
+					<h4 class="h4-sm steelblue-color">About Us</h4>
+				</div>
+			</div>
+		</div>
+		<!-- End row -->
+	</div>
+	<!-- End container -->
+</div>
+<!-- END BREADCRUMB -->
 
-								<!-- Title -->
-								<h4 class="h4-sm steelblue-color">About Us</h4>
-
-							</div>
-						</div>
-					</div>  <!-- End row -->
-				</div>	<!-- End container -->
-			</div>	<!-- END BREADCRUMB -->
-
-			<!-- INFO-4
+<!-- INFO-4
 			============================================= -->
-			<section id="info-4" class="wide-100 info-section division">
-				<div class="container">
-
-
-					<!-- TOP ROW -->
-					<div class="top-row mb-80">
-						<div class="row d-flex align-items-center">
-
-
-						<!-- INFO IMAGE -->
-						<div class="col-lg-6">
-							<div class="info-4-img text-center wow fadeInUp" data-wow-delay="0.6s">
-								<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181337.jpg" alt="info-image-doctor"
-								style="box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);
-											border-radius: 10px;">
-							</div>
-						</div>
-
-
-						<!-- INFO TEXT -->
-						<div class="col-lg-6">
-							<div class="txt-block pc-30 wow fadeInUp" data-wow-delay="0.4s">
-
-								<!-- Section ID -->
-					 			<span style="margin-bottom: 15px;" class="section-id blue-color">Welcome to Minaai Hospital</span>
-
-								<!-- Title -->
-								<h3 class="h3-md steelblue-color">Innovative Healthcare with a Patient-First Approach</h3>
-
-								<!-- Text -->
-								<p>At Minaai Hospital, we are committed to delivering excellence in healthcare with advanced medical technologies, highly skilled professionals, and a compassionate approach. Our hospital is designed to provide comprehensive, state-of-the-art medical care in a patient-friendly environment.
-								</p>
-
-								<!-- Text -->
-								<p>From emergency and critical care to specialized surgeries and advanced diagnostics, we ensure the highest standard of treatment for every patient. With our cutting-edge facilities and expert medical team, Minaai Hospital stands as a symbol of hope, healing, and innovation.
-								</p>
-<p>"Committed to Care, Excellence, and Innovation—Because Your Health Comes First!"
-								</p>
-
-								<!-- Singnature -->
-								<div class="singnature">
-									<p class="p-small" style="margin: 0px;"><b>Dr. Dinesh Gangwani<br/><span>M.D., D.A., F.C.P.S. (Mumbai) | PGDHHM, PGDMLS (Pune)</span><br/>Consulant Critical Care Physician<br/> Sp. Interest (Cardiology, Diabetology, 2D Echo)</b></p>
-
-									<!-- Text -->
-									<!-- Singnature Image -->
-									<!-- Recommended sizes for Retina Ready displays is 400x68px; -->
-									<img  class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png" width="250" height="40" alt="signature-image" />
-
-								</div>
-
-							</div>
-						</div>	<!-- END TEXT BLOCK -->
-
-
-						</div>    <!-- End row -->
-					</div>	<!-- END TOP ROW -->
-
-
-					<!-- BOTTOM ROW -->
-					<div class="bottom-row">
-						<div class="row d-flex align-items-center">
-
-
-							<!-- INFO TEXT -->
-							<div class="col-lg-6">
-								<div class="txt-block pc-30 wow fadeInUp" data-wow-delay="0.4s">
-
-									<!-- Section ID -->
-					 				<span class="section-id blue-color">Highest Quality Care at Minaai Hospital</span>
-
-									<!-- Title -->
-									<h3 class="h3-md steelblue-color">Comprehensive Medical Solutions Under One Roof</h3>
-
-									<!-- Text -->
-									<p class="mb-30">At Minaai Hospital, we are dedicated to providing the highest quality healthcare, combining cutting-edge medical technology with compassionate patient care. Our hospital offers a wide range of medical services, ensuring that all your healthcare needs are met in one place.
-
-We believe in a holistic approach to treatment, where expert specialists, advanced diagnostics, and state-of-the-art facilities come together to deliver personalized and effective medical care.
-									</p>
-<span class="section-id blue-color">Why Choose Minaai Hospital?</span>
-									<!-- Options List -->
-									<div class="row">
-
-										<div class="col-xl-6">
-
-											<!-- Option #1 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">✔ Advanced Medical Technology – Equipped with the latest innovations for accurate diagnosis and effective treatment.</p>
-											</div>
-
-											<!-- Option #2 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">✔ Expert Medical Team – Highly skilled doctors, surgeons, and specialists committed to your well-being.</p>
-											</div>
-
-											<!-- Option #3 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">✔ Patient-Centric Care – Compassionate and tailored healthcare solutions designed for every individual.</p>
-											</div>
-
-										</div>
-
-										<div class="col-xl-6">
-
-											<!-- Option #4 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">✔ Emergency & Critical Care Services – 24/7 emergency response and ICU support./p>
-											</div>
-
-											<!-- Option #5 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">✔ Comprehensive Healthcare Solutions – From consultation to treatment and recovery, all under one roof.</p>
-											</div>
-
-											<!-- Option #6 -->
-											<div class="box-list">
-												<div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-												<p class="p-sm">At Minaai Hospital, your health is our top priority. Experience the best in modern medicine and compassionate care with us.</p>
-											</div>
-
-										</div>
-
-									</div>	<!-- End Options List -->
-
-								</div>
-							</div>	<!-- END INFO TEXT -->
-
-
-							<!-- INFO IMAGE -->
-							<div class="col-lg-6">
-								<div class="info-4-img text-center wow fadeInUp" data-wow-delay="0.6s">
-									<img  class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250213122851.jpg " alt="Doctor-photo"
-										  style="box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);
-											border-radius: 10px;">
-
-								</div>
-							</div>
-
-
-						</div>    <!-- End row -->
-					</div>	<!-- END BOTTOM ROW -->
-
-
-				</div>	   <!-- End container -->
-			</section>	<!-- END INFO-4 -->
-
-			<!-- STATISTIC-1
-			============================================= -->
-
-			<!-- VIDEO-2
-			============================================= -->
-			<section id="video-2" class="video-section division">
-			 	<div class="container">
-			 		<div class="row d-flex align-items-center">
-
-
-			 			<!-- VIDEO LINK -->
-			 			<div class="col-lg-6">
- 				<div class="video-previewmb-40 text-center wow fadeInUp" data-wow-delay="0.6s">
-
-	 				<!-- Change the link HERE!!! -->
-					<a class="video-popup1" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
-    <div class="video-btn play-icon-blue">
-        <div class="video-block-wrapper">
-            <i class="fas fa-play"></i>
-        </div>
-    </div>
-    <img style="border-radius:10px; height:350px" class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png" alt="video-photo">
-</a>
-
-		 		</div>
- 			</div>	<!-- END VIDEO LINK -->
-
-
-			 			<!-- VIDEO TEXT -->
-			 			<div class="col-lg-6">
-			 				<div class="txt-block pc-30 mb-40 wow fadeInUp" data-wow-delay="0.4s">
-
-			 					<!-- Section ID -->
-					 			<span class="section-id blue-color">Modern Medicine at Minaai Hospital</span>
-
-			 					<!-- Title -->
-			 					<h3 class="h3-md steelblue-color">Advanced Technologies for Superior Healthcare</h3>
-
-			 					<!-- CONTENT BOX #1 -->
-								<div class="box-list m-top-15">
-									<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-									<p>At Minaai Hospital, we embrace the latest advancements in medical technology to provide precise diagnostics, effective treatments, and faster recovery for our patients. Our commitment to modern medicine ensures that you receive the highest standard of healthcare with minimally invasive procedures, cutting-edge treatments, and expert medical care.
-									</p>
-								</div>
-
-								<!-- CONTENT BOX #2 -->
-								<div class="box-list">
-									<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-									<p>Innovative Healthcare, Exceptional Results
-									</p>
-								</div>
-
-								<!-- CONTENT BOX #3 -->
-								<div class="box-list">
-									<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-									<p>✔ State-of-the-Art Medical Equipment – Ensuring accurate diagnosis and efficient treatment.<br>
-✔ Minimally Invasive Procedures – Faster recovery, less pain, and improved patient outcomes.<br>
-✔ Advanced Imaging & Diagnostics – High-precision tests for early detection and treatment planning.<br>
-✔ Specialized Treatment Approaches – Tailored medical care for various health conditions.<br><br>
-At Minaai Hospital, we combine medical expertise with technological innovation to enhance patient care and improve lives.
-									</p>
-								</div>
-			 				</div>
-			 			</div>
-			 		</div>	    <!-- End row -->
-			 	</div>	    <!-- End container -->
-			</section>	 <!-- END VIDEO-2 -->
-
-			<!-- SERVICES-7
-			============================================= -->
-<section id="services-7" class="bg-lightgrey wide-70 servicess-section division">
-    <div class="container">
-        <div class="row justify-content-center">
-            <!-- SERVICE BOXES -->
-            <div class="col-lg-12">
-                <div class="row">
-                    <!-- SERVICE BOX #1 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="service-1.html">
-                                <span class="flaticon-137-doctor blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">Specialist Care</h5>
-                                    <p class="p-sm">Minaai Hospital’s top-level doctors provide expert care with advanced treatments.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- SERVICE BOX #2 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.6s">
-                            <a href="service-2.html">
-                                <span class="flaticon-076-microscope blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">MedTech Excellence</h5>
-                                    <p class="p-sm">Minaai Hospital offers state-of-the-art technology for precise diagnostics and advanced care.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- SERVICE BOX #3 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.8s">
-                            <a href="service-1.html">
-                                <span class="flaticon-065-hospital-bed blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">Advanced Facilities</h5>
-                                    <p class="p-sm">Minaai Hospital offers advanced facilities with patient-focused care.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- SERVICE BOX #4 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1s">
-                            <a href="service-2.html">
-                                <span class="flaticon-058-blood-transfusion-2 blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">Expert Medical Services</h5>
-                                    <p class="p-sm">Comprehensive Healthcare Services with Expertise, Compassion, and Excellence.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- SERVICE BOX #5 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1.2s">
-                            <a href="service-1.html">
-                                <span class="flaticon-141-clinic-history blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">Health Consultation</h5>
-                                    <p class="p-sm">Expert guidance and compassionate support, personalized care.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- SERVICE BOX #6 -->
-                    <div class="col-md-4 col-sm-6">
-                        <div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1.4s">
-                            <a href="service-2.html">
-                                <span class="flaticon-008-ambulance-6 blue-color"></span>
-                                <div class="sbox-7-txt">
-                                    <h5 class="h5-sm steelblue-color">Emergency Assistance</h5>
-                                    <p class="p-sm">Swift emergency care and critical support, anytime you need it.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-			<!-- BANNER-5
-			============================================= -->
-			<section id="banner-5" class="pt-100 banner-section division">
-				<div class="container">
-
-
-					<!-- SECTION TITLE -->
-					<div class="row">
-						<div class="col-lg-10 offset-lg-1 section-title">
-
-							<!-- Title 	-->
-							<h3 class="h3-md steelblue-color">Certified and Experienced Doctors</h3>
-
-							<!-- Text -->
-							<p>Our team of highly skilled, board-certified doctors brings years of expertise and dedication to patient care, ensuring the highest medical standards and compassionate treatment.
+<section id="info-4" class="wide-100 info-section division">
+	<div class="container">
+		<!-- TOP ROW -->
+		<div class="top-row mb-80">
+			<div class="row d-flex align-items-center">
+				<!-- INFO IMAGE -->
+				<div class="col-lg-6">
+					<div class="info-4-img text-center wow fadeInUp" data-wow-delay="0.6s">
+						<img class="img-fluid"
+							src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181337.jpg"
+							alt="info-image-doctor" style="
+                box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),
+                  -10px -10px 20px rgba(0, 0, 0, 0.2);
+                border-radius: 10px;
+              " />
+					</div>
+				</div>
+
+				<!-- INFO TEXT -->
+				<div class="col-lg-6">
+					<div class="txt-block pc-30 wow fadeInUp" data-wow-delay="0.4s">
+						<!-- Section ID -->
+						<span style="margin-bottom: 15px" class="section-id blue-color">Welcome to
+							Minaai
+							Hospital</span>
+
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">
+							Innovative Healthcare with a Patient-First Approach
+						</h3>
+
+						<!-- Text -->
+						<p>
+							At Minaai Hospital, we are committed to delivering excellence in
+							healthcare with advanced medical technologies, highly skilled
+							professionals, and a compassionate approach. Our hospital is
+							designed to provide comprehensive, state-of-the-art medical care
+							in a patient-friendly environment.
+						</p>
+
+						<!-- Text -->
+						<p>
+							From emergency and critical care to specialized surgeries and
+							advanced diagnostics, we ensure the highest standard of treatment
+							for every patient. With our cutting-edge facilities and expert
+							medical team, Minaai Hospital stands as a symbol of hope, healing,
+							and innovation.
+						</p>
+						<p>
+							"Committed to Care, Excellence, and Innovation—Because Your Health
+							Comes First!"
+						</p>
+
+						<!-- Singnature -->
+						<div class="singnature">
+							<p class="p-small" style="margin: 0px">
+								<b>Dr. Dinesh Gangwani<br /><span>M.D., D.A., F.C.P.S. (Mumbai) |
+										PGDHHM, PGDMLS
+										(Pune)</span><br />Consulant Critical Care Physician<br />
+									Sp. Interest (Cardiology, Diabetology, 2D Echo)</b>
 							</p>
 
+							<!-- Text -->
+							<!-- Singnature Image -->
+							<!-- Recommended sizes for Retina Ready displays is 400x68px; -->
+							<img class="img-fluid"
+								src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png"
+								width="250" height="40" alt="signature-image" />
 						</div>
 					</div>
+				</div>
+				<!-- END TEXT BLOCK -->
+			</div>
+			<!-- End row -->
+		</div>
+		<!-- END TOP ROW -->
 
+		<!-- BOTTOM ROW -->
+		<div class="bottom-row">
+			<div class="row d-flex align-items-center">
+				<!-- INFO TEXT -->
+				<div class="col-lg-6">
+					<div class="txt-block pc-30 wow fadeInUp" data-wow-delay="0.4s">
+						<!-- Section ID -->
+						<span class="section-id blue-color">Highest Quality Care at Minaai
+							Hospital</span>
 
-					<!-- BANNER IMAGE -->
-					<div class="row">
-						<div class="col-lg-10 offset-lg-1">
-							<div class="banner-5-img wow fadeInUp" data-wow-delay="0.4s">
-								<img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/image-07.png" alt="banner-image" />
+						<!-- Title -->
+						<h3 class="h3-md steelblue-color">
+							Comprehensive Medical Solutions Under One Roof
+						</h3>
+
+						<!-- Text -->
+						<p class="mb-30">
+							At Minaai Hospital, we are dedicated to providing the highest
+							quality healthcare, combining cutting-edge medical technology with
+							compassionate patient care. Our hospital offers a wide range of
+							medical services, ensuring that all your healthcare needs are met
+							in one place. We believe in a holistic approach to treatment,
+							where expert specialists, advanced diagnostics, and
+							state-of-the-art facilities come together to deliver personalized
+							and effective medical care.
+						</p>
+						<span class="section-id blue-color">Why Choose Minaai Hospital?</span>
+						<!-- Options List -->
+						<div class="row">
+							<div class="col-xl-6">
+								<!-- Option #1 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										✔ Advanced Medical Technology – Equipped with the latest
+										innovations for accurate diagnosis and effective treatment.
+									</p>
+								</div>
+
+								<!-- Option #2 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										✔ Expert Medical Team – Highly skilled doctors, surgeons,
+										and specialists committed to your well-being.
+									</p>
+								</div>
+
+								<!-- Option #3 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										✔ Patient-Centric Care – Compassionate and tailored
+										healthcare solutions designed for every individual.
+									</p>
+								</div>
+							</div>
+
+							<div class="col-xl-6">
+								<!-- Option #4 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										✔ Emergency & Critical Care Services – 24/7 emergency
+										response and ICU support./p>
+									</p>
+								</div>
+
+								<!-- Option #5 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										✔ Comprehensive Healthcare Solutions – From consultation to
+										treatment and recovery, all under one roof.
+									</p>
+								</div>
+
+								<!-- Option #6 -->
+								<div class="box-list">
+									<div class="box-list-icon blue-color">
+										<i class="fas fa-angle-double-right"></i>
+									</div>
+									<p class="p-sm">
+										At Minaai Hospital, your health is our top priority.
+										Experience the best in modern medicine and compassionate
+										care with us.
+									</p>
+								</div>
 							</div>
 						</div>
+						<!-- End Options List -->
+					</div>
+				</div>
+				<!-- END INFO TEXT -->
+
+				<!-- INFO IMAGE -->
+				<div class="col-lg-6">
+					<div class="info-4-img text-center wow fadeInUp" data-wow-delay="0.6s">
+						<img class="img-fluid"
+							src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250213122851.jpg "
+							alt="Doctor-photo" style="
+                box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),
+                  -10px -10px 20px rgba(0, 0, 0, 0.2);
+                border-radius: 10px;
+              " />
+					</div>
+				</div>
+			</div>
+			<!-- End row -->
+		</div>
+		<!-- END BOTTOM ROW -->
+	</div>
+	<!-- End container -->
+</section>
+<!-- END INFO-4 -->
+
+<!-- STATISTIC-1
+			============================================= -->
+
+<!-- VIDEO-2
+			============================================= -->
+<section id="video-2" class="video-section division">
+	<div class="container">
+		<div class="row d-flex align-items-center">
+			<!-- VIDEO LINK -->
+			<div class="col-lg-6">
+				<div class="video-previewmb-40 text-center wow fadeInUp"
+					data-wow-delay="0.6s">
+					<!-- Change the link HERE!!! -->
+					<a class="video-popup1"
+						href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
+						<div class="video-btn play-icon-blue">
+							<div class="video-block-wrapper">
+								<i class="fas fa-play"></i>
+							</div>
+						</div>
+						<img style="border-radius: 10px; height: 350px" class="img-fluid"
+							src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png"
+							alt="video-photo" />
+					</a>
+				</div>
+			</div>
+			<!-- END VIDEO LINK -->
+
+			<!-- VIDEO TEXT -->
+			<div class="col-lg-6">
+				<div class="txt-block pc-30 mb-40 wow fadeInUp" data-wow-delay="0.4s">
+					<!-- Section ID -->
+					<span class="section-id blue-color">Modern Medicine at Minaai
+						Hospital</span>
+
+					<!-- Title -->
+					<h3 class="h3-md steelblue-color">
+						Advanced Technologies for Superior Healthcare
+					</h3>
+
+					<!-- CONTENT BOX #1 -->
+					<div class="box-list m-top-15">
+						<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
+						<p>
+							At Minaai Hospital, we embrace the latest advancements in medical
+							technology to provide precise diagnostics, effective treatments,
+							and faster recovery for our patients. Our commitment to modern
+							medicine ensures that you receive the highest standard of
+							healthcare with minimally invasive procedures, cutting-edge
+							treatments, and expert medical care.
+						</p>
 					</div>
 
+					<!-- CONTENT BOX #2 -->
+					<div class="box-list">
+						<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
+						<p>Innovative Healthcare, Exceptional Results</p>
+					</div>
 
-				</div>	   <!-- End container -->
-			</section>	<!-- END BANNER-5 -->
+					<!-- CONTENT BOX #3 -->
+					<div class="box-list">
+						<div class="box-list-icon"><i class="fas fa-genderless"></i></div>
+						<p>
+							✔ State-of-the-Art Medical Equipment – Ensuring accurate diagnosis
+							and efficient treatment.<br />
+							✔ Minimally Invasive Procedures – Faster recovery, less pain, and
+							improved patient outcomes.<br />
+							✔ Advanced Imaging & Diagnostics – High-precision tests for early
+							detection and treatment planning.<br />
+							✔ Specialized Treatment Approaches – Tailored medical care for
+							various health conditions.<br /><br />
+							At Minaai Hospital, we combine medical expertise with
+							technological innovation to enhance patient care and improve
+							lives.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End row -->
+	</div>
+	<!-- End container -->
+</section>
+<!-- END VIDEO-2 -->
 
- {% endblock content %}
+<!-- SERVICES-7
+			============================================= -->
+<section id="services-7"
+	class="bg-lightgrey wide-70 servicess-section division">
+	<div class="container">
+		<div class="row justify-content-center">
+			<!-- SERVICE BOXES -->
+			<div class="col-lg-12">
+				<div class="row">
+					<!-- SERVICE BOX #1 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.4s">
+							<a href="service-1.html">
+								<span class="flaticon-137-doctor blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">Specialist Care</h5>
+									<p class="p-sm">
+										Minaai Hospital’s top-level doctors provide expert care with
+										advanced treatments.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- SERVICE BOX #2 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.6s">
+							<a href="service-2.html">
+								<span class="flaticon-076-microscope blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">MedTech Excellence</h5>
+									<p class="p-sm">
+										Minaai Hospital offers state-of-the-art technology for
+										precise diagnostics and advanced care.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- SERVICE BOX #3 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="0.8s">
+							<a href="service-1.html">
+								<span class="flaticon-065-hospital-bed blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">Advanced Facilities</h5>
+									<p class="p-sm">
+										Minaai Hospital offers advanced facilities with
+										patient-focused care.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- SERVICE BOX #4 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1s">
+							<a href="service-2.html">
+								<span class="flaticon-058-blood-transfusion-2 blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">Expert Medical Services</h5>
+									<p class="p-sm">
+										Comprehensive Healthcare Services with Expertise,
+										Compassion, and Excellence.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- SERVICE BOX #5 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1.2s">
+							<a href="service-1.html">
+								<span class="flaticon-141-clinic-history blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">Health Consultation</h5>
+									<p class="p-sm">
+										Expert guidance and compassionate support, personalized
+										care.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- SERVICE BOX #6 -->
+					<div class="col-md-4 col-sm-6">
+						<div class="sbox-7 icon-xs wow fadeInUp" data-wow-delay="1.4s">
+							<a href="service-2.html">
+								<span class="flaticon-008-ambulance-6 blue-color"></span>
+								<div class="sbox-7-txt">
+									<h5 class="h5-sm steelblue-color">Emergency Assistance</h5>
+									<p class="p-sm">
+										Swift emergency care and critical support, anytime you need
+										it.
+									</p>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- BANNER-5
+			============================================= -->
+<section id="banner-5" class="pt-100 banner-section division">
+	<div class="container">
+		<!-- SECTION TITLE -->
+		<div class="row">
+			<div class="col-lg-10 offset-lg-1 section-title">
+				<!-- Title 	-->
+				<h3 class="h3-md steelblue-color">Certified and Experienced Doctors</h3>
+
+				<!-- Text -->
+				<p>
+					Our team of highly skilled, board-certified doctors brings years of
+					expertise and dedication to patient care, ensuring the highest medical
+					standards and compassionate treatment.
+				</p>
+			</div>
+		</div>
+
+		<!-- BANNER IMAGE -->
+		<div class="row">
+			<div class="col-lg-10 offset-lg-1">
+				<div class="banner-5-img wow fadeInUp" data-wow-delay="0.4s">
+					<img class="img-fluid"
+						src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/image-07.png"
+						alt="banner-image" />
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End container -->
+</section>
+<!-- END BANNER-5 -->
+
+{% endblock content %}
 
 <!-- Specific Page {{ config.JAIKALKI_ROOT }}/assets_minaai/js goes HERE  -->
-{% block javascripts %}
-
-{% endblock javascripts %}
+{% block javascripts %} {% endblock javascripts %}
