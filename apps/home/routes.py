@@ -5,7 +5,8 @@ Copyright (c) 2019 - present AppSeed.us
 import random
 from functools import wraps
 
-from flask import Flask, render_template, redirect, request, session, url_for, flash, jsonify,current_app
+from flask import Flask, render_template, redirect, request, session, url_for, flash, jsonify, current_app, \
+    send_from_directory
 from flask_login import login_user, current_user, login_required
 from apps import db
 from apps.common.util import get_doctors
@@ -497,3 +498,6 @@ def get_departments_with_doctors():
 
     return render_template('/minaai/department_list.html', departments=result)
 
+@blueprint.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory('static', 'assets_jaikalki/assets_minaai/sitemap.xml')
