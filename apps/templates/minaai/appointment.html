@@ -1,5 +1,33 @@
 {% extends "layouts/minaai_layout.html" %}
 
+
+{% block title %}
+Book an Appointment - Minaai Hospital | Consult Expert Doctors
+{% endblock %}
+
+{% block meta %}
+<meta name="author" content="Minaai Multispecialty Hospital">
+<meta name="description" content="Schedule an appointment with expert doctors at Minaai Hospital online. Get the best healthcare services in Bhayandar.">
+<meta name="keywords" content="Book doctor appointment, hospital appointment booking, online consultation, Minaai Hospital appointments">
+
+<!-- Open Graph (OG) Meta Tags for Social Sharing -->
+<meta property="og:title" content="Book an Appointment | Minaai Multispecialty Hospital">
+<meta property="og:description" content="Easy online appointment booking with our expert doctors at Minaai Hospital. Get the best medical care in Bhayandar.">
+<meta property="og:url" content="https://minaaihospital.com/appointment">
+<meta property="og:site_name" content="Minaai Multispecialty Hospital">
+
+<!-- Twitter Card Meta Tags (Fixed for Appointment Page) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a Doctor's Appointment | Minaai Hospital">
+<meta name="twitter:description" content="Schedule an appointment with expert doctors at Minaai Hospital. Easy online booking for top medical care.">
+<meta name="twitter:image" content="{{ url_for('static', filename='assets_minaai/images/minai-logo.png', _external=True) }}">
+<meta name="twitter:site" content="@minaaihospital">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://minaaihospital.com/appointment">
+{% endblock %}
+
+ 
 {% block content %}
 <!-- BREADCRUMB
 			============================================= -->

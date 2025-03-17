@@ -1,143 +1,129 @@
 {% extends "layouts/minaai_layout.html" %}
 
+
 {% block title %}
+    Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
+{% endblock %}
 
+{% block meta %}
 <meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-<meta name="author" content="Jthemes"/>
-<meta name="description" content="MedService - Medical & Medical Health Landing Page Template"/>
-<meta name="keywords"
-      content="Responsive, HTML5 Template, Jthemes, One Page, Landing, Medical, Health, Healthcare, Doctor, Clinic, Care, Hospital">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="author" content="Minaai Multispecialty Hospital" />
+<meta name="description" content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!">
+<meta name="keywords" content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!--og-->
-<meta property="og:title" content="Minaai Multispecialty Hospital">
-    <meta property="og:description" content="Expert doctors, advanced treatments, and top-notch medical care. Visit Minaai Multispecialty Hospital today!">
+<!-- Open Graph (OG) Meta Tags for Social Sharing -->
+<meta property="og:title" content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
+<meta property="og:description" content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
 <meta property="og:image" content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
-    <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:type" content="website">
-
-<!-- SITE TITLE -->
-<title>Minaai Multispecialty Hospital</title>
-
-<!-- FAVICON AND TOUCH ICONS  -->
-<link rel="shortcut icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico" type="image/x-icon">
-<link rel="icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" sizes="152x152"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="120x120"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="76x76"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-76x76.png">
-<link rel="apple-touch-icon" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon.png">
+<meta property="og:site_name" content="Minaai Multispecialty Hospital">
+<meta property="og:url" content="{{ request.url }}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://minaaihospital.com" />
 
 
-<!-- GOOGLE FONTS -->
-<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
+<meta name="twitter:description" content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
 
-<!-- BOOTSTRAP CSS -->
-<link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/bootstrap.min.css" rel="stylesheet">
+{% endblock %}
 
-<!-- FONT ICONS -->
-<link href="../../../../../use.fontawesome.com/releases/v5.7.2/css/all.css"
-      integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" rel="stylesheet"
-      crossorigin="anonymous">
-<link href="css/flaticon.css" rel="stylesheet">
 
-<!-- PLUGINS STYLESHEET -->
-<link href="css/menu.css" rel="stylesheet">
-<link id="effect" href="css/dropdown-effects/fade-down.css" media="all" rel="stylesheet">
-<link href="css/magnific-popup.css" rel="stylesheet">
-<link href="css/owl.carousel.min.css" rel="stylesheet">
-<link href="css/owl.theme.default.min.css" rel="stylesheet">
-<link href="css/animate.css" rel="stylesheet">
-<link href="css/jquery.datetimepicker.min.css" rel="stylesheet">
 
-<!-- TEMPLATE CSS -->
-<link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/style.css" rel="stylesheet">
 
-<!-- RESPONSIVE CSS -->
-<link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/responsive.css" rel="stylesheet">
-
-{% endblock title %}
 {% block stylesheets %}
 <style>
     .fixed-doctor-card {
-            height: 400px; /* Adjust as needed */
-            width: 100%;
-        }
-
-
-        .fixed-doctor-img1 {
-            height: 200px !important; /* Fixed height for images */
-            object-fit: cover; /* Ensures the image maintains aspect ratio and fills the area */
-            width: 100%;
-            margin-bottom:5px;
-            border-radius: 10px !important;
-        }
-         /* Testimonial Card Styling */
-
-         .testimonial-img1 img {
-        width: 100px; /* Fixed width */
-        height: 100px; /* Fixed height */
-        object-fit: cover; /* Ensures the image fills the area without distortion */
-        border-radius: 50%; /* Circular image */
-        border: 3px solid #007bff; /* Optional border for styling */
-        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow effect */
-    
+        height: 400px;
+        /* Adjust as needed */
+        width: 100%;
     }
 
+
+    .fixed-doctor-img1 {
+        height: 200px !important;
+        /* Fixed height for images */
+        object-fit: cover;
+        /* Ensures the image maintains aspect ratio and fills the area */
+        width: 100%;
+        margin-bottom: 5px;
+        border-radius: 10px !important;
+    }
+
+    /* Testimonial Card Styling */
+
+    .testimonial-img1 img {
+        width: 100px;
+        /* Fixed width */
+        height: 100px;
+        /* Fixed height */
+        object-fit: cover;
+        /* Ensures the image fills the area without distortion */
+        border-radius: 50%;
+        /* Circular image */
+        border: 3px solid #007bff;
+        /* Optional border for styling */
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        /* Subtle shadow effect */
+
+    }
+
+    .testimonial-card {
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        border-radius: 12px;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .testimonial-icon {
+        font-size: 50px;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .rating i {
+        font-size: 18px;
+    }
+
+    /* Responsive Spacing */
+    @media (max-width: 768px) {
         .testimonial-card {
-            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
-            border-radius: 12px;
-            padding: 20px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
         }
+    }
 
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .testimonial-icon {
-            font-size: 50px;
-            color: #007bff;
-            margin-bottom: 10px;
-        }
-
-        .rating i {
-            font-size: 18px;
-        }
-
-        /* Responsive Spacing */
-        @media (max-width: 768px) {
-            .testimonial-card {
-                margin-bottom: 20px;
-            }
-        }
-
-        #tabs-nav .nav {
+    #tabs-nav .nav {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center; /* Center horizontally */
-        align-items: center; /* Align vertically */
-        gap:20px;
-        }
+        justify-content: center;
+        /* Center horizontally */
+        align-items: center;
+        /* Align vertically */
+        gap: 20px;
+    }
 
-        .tab-border {
-        border: 1px solid rgba(0, 163, 200, 0.5); /* Slightly transparent border */
-        box-shadow: 0px 4px 10px rgba(0, 163, 200, 0.2); /* Soft blue shadow */
+    .tab-border {
+        border: 1px solid rgba(0, 163, 200, 0.5);
+        /* Slightly transparent border */
+        box-shadow: 0px 4px 10px rgba(0, 163, 200, 0.2);
+        /* Soft blue shadow */
         border-radius: 8px;
         transition: all 0.3s ease-in-out;
     }
 
     .tab-border:hover {
-        box-shadow: 0px 6px 14px rgba(0, 163, 200, 0.3); /* Enhanced shadow on hover */
+        box-shadow: 0px 6px 14px rgba(0, 163, 200, 0.3);
+        /* Enhanced shadow on hover */
         transform: translateY(-2px);
-        border-color: rgba(0, 163, 200, 0.6); /* Slightly darker on hover */
-    }
-
+        border-color: rgba(0, 163, 200, 0.6);
+        /* Slightly darker on hover */
     }
 </style>
 {% endblock stylesheets %}
@@ -148,7 +134,6 @@
 
 <section id="hero-1" class="bg-fixed hero-section division">
 
-
     <div class="container">
         <div class="row d-flex align-items-center">
 
@@ -157,28 +142,32 @@
                 <div class="hero-txt mb-40">
 
                     <!-- Title -->
-                    <h5 class="steelblue-color">Welcome to MINAAI MULTISPECIALITY HOSPITAL</h5>
+                    <h5 class="steelblue-color">Welcome to MINAAI
+                        MULTISPECIALITY HOSPITAL</h5>
                     <h2 class="steelblue-color">Your Health, Our Priority</h2>
 
                     <!-- Text -->
                     <p class="p-md">
-                        MINAAI MULTISPECIALITY HOSPITAL is a NABH accredited facility dedicated to providing
-                        comprehensive medical care. We offer specialized services in Emergency Medicine, Intensive Care,
-                        Maternity, Pediatrics, Orthopedics, and Advanced Surgical Care, ensuring the highest standard of
+                        MINAAI MULTISPECIALITY HOSPITAL is a NABH accredited
+                        facility dedicated to providing
+                        comprehensive medical care. We offer specialized
+                        services in Emergency Medicine, Intensive Care,
+                        Maternity, Pediatrics, Orthopedics, and Advanced
+                        Surgical Care, ensuring the highest standard of
                         treatment for our patients.
                     </p>
 
                     <!-- Button -->
-                    <a href="about-us.html" class="btn btn-blue blue-hover">More About MINAAI HOSPITAL</a>
+                    <a href="about-us.html" class="btn btn-blue blue-hover">More
+                        About MINAAI HOSPITAL</a>
 
                 </div>
-            </div>  <!-- END HERO TEXT -->
+            </div> <!-- END HERO TEXT -->
 
             <!-- HERO IMAGE -->
 
-
-        </div>    <!-- End row -->
-    </div>     <!-- End container -->
+        </div> <!-- End row -->
+    </div> <!-- End container -->
 </section>
 <!-- END HERO-1 -->
 
@@ -190,10 +179,13 @@
 
             <!-- IMAGE BLOCK -->
             <div class="col-lg-6">
-                <div class="about-img text-center wow fadeInUp" data-wow-delay="0.6s">
+                <div class="about-img text-center wow fadeInUp"
+                    data-wow-delay="0.6s">
                     <img class="img-fluid img1"
-                         src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180707.jpg"
-                         alt="minaai-Doctor">
+                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180707.jpg"
+                        alt="Minaai Multispecialty Hospital Doctor - Expert Medical Care"
+                        width="600" height="400"
+                        loading="lazy" />
                 </div>
             </div>
 
@@ -202,30 +194,43 @@
                 <div class="txt-block pc-30 wow fadeInUp" data-wow-delay="0.4s">
 
                     <!-- Section ID -->
-                    <span class="section-id blue-color">Welcome to Minaai Multispeciality Hospital</span>
+                    <span class="section-id blue-color">Welcome to Minaai
+                        Multispeciality Hospital</span>
 
                     <!-- Title -->
-                    <h3 class="h4-md steelblue-color">Your Health, Our Priority</h3>
+                    <h3 class="h4-md steelblue-color">Your Health, Our
+                        Priority</h3>
 
                     <!-- Text -->
-                    <p>Minaai Multispeciality Hospital is dedicated to providing world-class healthcare services with
-                        cutting-edge technology and expert medical professionals. Our hospital specializes in a wide
-                        range of treatments, including cardiology, neurology, orthopedics, nephrology, and advanced
-                        critical care. With a patient-centric approach, we ensure quality healthcare for all.</p>
+                    <p>Minaai Multispeciality Hospital is dedicated to providing
+                        world-class healthcare services with
+                        cutting-edge technology and expert medical
+                        professionals. Our hospital specializes in a wide
+                        range of treatments, including cardiology, neurology,
+                        orthopedics, nephrology, and advanced
+                        critical care. With a patient-centric approach, we
+                        ensure quality healthcare for all.</p>
 
-                    <p>We are equipped with modern ICUs, advanced diagnostic labs, and 24/7 emergency care to provide
-                        seamless medical support. Whether it's routine check-ups or complex surgeries, our experienced
-                        specialists are committed to excellence in medical care.</p>
+                    <p>We are equipped with modern ICUs, advanced diagnostic
+                        labs, and 24/7 emergency care to provide
+                        seamless medical support. Whether it's routine check-ups
+                        or complex surgeries, our experienced
+                        specialists are committed to excellence in medical
+                        care.</p>
 
                     <!-- Signature -->
                     <div class="signature mt-35">
 
                         <!-- Text -->
-                        <p class="p-small mb-15">Dr. Dinesh Gangwani, Medical Director</p>
+                        <p class="p-small mb-15">Dr. Dinesh Gangwani, Medical
+                            Director</p>
 
                         <!-- Signature Image -->
-                        <img class="img-fluid" src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png"
-                             width="200" height="34" alt="signature-image"/>
+                        <img class="img-fluid"
+                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png"
+                            width="200" height="34"
+                            alt="Dr. Dinesh Gangwani's signature - Minaai Multispecialty Hospital"
+                            loading="lazy" />
 
                     </div>
 
@@ -238,17 +243,21 @@
 
 <!-- SERVICES-3
 ============================================= -->
-<section id="services-3" class="bg-lightgrey wide-100 services-section division">
+<section id="services-3"
+    class="bg-lightgrey wide-100 services-section division">
     <div class="container">
 
         <!-- SECTION TITLE -->
         <div class="row">
             <div class="col-lg-10 offset-lg-1 section-title">
                 <!-- Title -->
-                <h3 class="h3-md steelblue-color">Comprehensive Healthcare Services</h3>
+                <h3 class="h3-md steelblue-color">Comprehensive Healthcare
+                    Services</h3>
                 <!-- Text -->
-                <p>At Minaai Multispeciality Hospital, we provide expert medical care across various specialties,
-                    ensuring quality treatment with state-of-the-art technology.</p>
+                <p>At Minaai Multispeciality Hospital, we provide expert medical
+                    care across various specialties,
+                    ensuring quality treatment with state-of-the-art
+                    technology.</p>
             </div>
         </div>
 
@@ -259,87 +268,120 @@
 
                         <!-- TABS NAVIGATION -->
                         <div id="tabs-nav" class="list-group text-center">
-                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <ul class="nav nav-pills" id="pills-tab"
+                                role="tablist">
 
                                 <!-- TAB-1 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link active" id="tab1-list" data-toggle="pill" href="#tab-1"
-                                       role="tab" aria-controls="tab-1" aria-selected="true">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/general-medicine.png"
-                                             alt="General Medicine Icon"/>
+                                    <a class="nav-link active" id="tab1-list"
+                                        data-toggle="pill" href="#tab-1"
+                                        role="tab" aria-controls="tab-1"
+                                        aria-selected="true">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/general-medicine.png"
+                                            alt="General Medicine Icon - Minaai Multispecialty Hospital"
+                                          
+                                            loading="lazy" />
                                         General Medicine
                                     </a>
                                 </li>
 
-
                                 <!-- TAB-2 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab2-list" data-toggle="pill" href="#tab-2" role="tab"
-                                       aria-controls="tab-2" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/pediatric.png"
-                                             alt="General Medicine Icon"/> Pediatrics
+                                    <a class="nav-link" id="tab2-list"
+                                        data-toggle="pill" href="#tab-2"
+                                        role="tab"
+                                        aria-controls="tab-2"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/pediatric.png"
+                                            alt="General Medicine Icon" />
+                                        Pediatrics
                                     </a>
                                 </li>
 
                                 <!-- TAB-3 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab3-list" data-toggle="pill" href="#tab-3" role="tab"
-                                       aria-controls="tab-3" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/hematology.png"
-                                             alt="General Medicine Icon"/> Hematology
+                                    <a class="nav-link" id="tab3-list"
+                                        data-toggle="pill" href="#tab-3"
+                                        role="tab"
+                                        aria-controls="tab-3"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/hematology.png"
+                                            alt="General Medicine Icon" />
+                                        Hematology
                                     </a>
                                 </li>
 
                                 <!-- TAB-4 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab4-list" data-toggle="pill" href="#tab-4" role="tab"
-                                       aria-controls="tab-4" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/orthopedics.png"
-                                             alt="General Medicine Icon"/> Orthopedics
+                                    <a class="nav-link" id="tab4-list"
+                                        data-toggle="pill" href="#tab-4"
+                                        role="tab"
+                                        aria-controls="tab-4"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/orthopedics.png"
+                                            alt="General Medicine Icon" />
+                                        Orthopedics
                                     </a>
                                 </li>
 
                                 <!-- TAB-5 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab5-list" data-toggle="pill" href="#tab-5" role="tab"
-                                       aria-controls="tab-5" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/gynecology.png"
-                                             alt="General Medicine Icon"/> Gynecology
+                                    <a class="nav-link" id="tab5-list"
+                                        data-toggle="pill" href="#tab-5"
+                                        role="tab"
+                                        aria-controls="tab-5"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/gynecology.png"
+                                            alt="General Medicine Icon" />
+                                        Gynecology
                                     </a>
                                 </li>
 
                                 <!-- TAB-6 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab6-list" data-toggle="pill" href="#tab-6" role="tab"
-                                       aria-controls="tab-6" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/emergency-care.png"
-                                             alt="General Medicine Icon"/> Emergency Care
+                                    <a class="nav-link" id="tab6-list"
+                                        data-toggle="pill" href="#tab-6"
+                                        role="tab"
+                                        aria-controls="tab-6"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/emergency-care.png"
+                                            alt="General Medicine Icon" />
+                                        Emergency Care
                                     </a>
                                 </li>
 
                                 <!-- TAB-7 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
-                                    <a class="nav-link" id="tab7-list" data-toggle="pill" href="#tab-7" role="tab"
-                                       aria-controls="tab-7" aria-selected="false">
-                                        <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/cardiology.png"
-                                             alt="General Medicine Icon"/> Cardiology
+                                    <a class="nav-link" id="tab7-list"
+                                        data-toggle="pill" href="#tab-7"
+                                        role="tab"
+                                        aria-controls="tab-7"
+                                        aria-selected="false">
+                                        <img
+                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/cardiology.png"
+                                            alt="General Medicine Icon" />
+                                        Cardiology
                                     </a>
                                 </li>
 
                             </ul>
 
-                        </div>    <!-- END TABS NAVIGATION -->
-
+                        </div> <!-- END TABS NAVIGATION -->
 
                         <!-- TABS CONTENT -->
                         <div class="tab-content" id="pills-tabContent">
 
-
                             <!-- TAB-1 CONTENT -->
-                            <div class="tab-pane fade show active" id="tab-1" role="tabpanel"
-                                 aria-labelledby="tab1-list">
+                            <div class="tab-pane fade show active" id="tab-1"
+                                role="tabpanel"
+                                aria-labelledby="tab1-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-1 IMAGE -->
                                     <div class="col-lg-6">
@@ -351,41 +393,50 @@
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181859.jpg"
-                                                 alt="Minaai Hospital-General Medicine">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181859.jpg"
+                                                alt="Minaai Hospital-General Medicine">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-1 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">General Medicine</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">General
+                                                Medicine</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">General Medicine department provides comprehensive
-                                                healthcare services for a wide range of medical conditions. Our team of
-                                                highly experienced physicians specializes in diagnosing, treating, and
-                                                managing acute and chronic illnesses, ensuring personalized care for
+                                            <p class="mb-30">General Medicine
+                                                department provides
+                                                comprehensive
+                                                healthcare services for a wide
+                                                range of medical conditions. Our
+                                                team of
+                                                highly experienced physicians
+                                                specializes in diagnosing,
+                                                treating, and
+                                                managing acute and chronic
+                                                illnesses, ensuring personalized
+                                                care for
                                                 every patient.</p>
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-1 TEXT -->
-
+                                    </div> <!-- END TAB-1 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-1 CONTENT -->
-
+                            </div> <!-- END TAB-1 CONTENT -->
 
                             <!-- TAB-2 CONTENT -->
-                            <div class="tab-pane fade" id="tab-2" role="tabpanel" aria-labelledby="tab2-list">
+                            <div class="tab-pane fade" id="tab-2"
+                                role="tabpanel" aria-labelledby="tab2-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-2 IMAGE -->
                                     <div class="col-lg-6">
@@ -397,41 +448,50 @@
 												object-position: 22% 100%;
 												color: #f5f0ea;border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg"
-                                                 alt="Minaai Hospital-Pediatrics">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg"
+                                                alt="Minaai Hospital-Pediatrics">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-2 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Pediatrics</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Pediatrics</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">Pediatrics Department is dedicated to providing specialized
-                                                healthcare services for infants, children, and adolescents. Our team of
-                                                experienced pediatricians and child healthcare specialists ensures the
-                                                highest level of care, focusing on prevention, diagnosis, and treatment
-                                                of various pediatric conditions.</p>
+                                            <p class="mb-30">Pediatrics
+                                                Department is dedicated to
+                                                providing specialized
+                                                healthcare services for infants,
+                                                children, and adolescents. Our
+                                                team of
+                                                experienced pediatricians and
+                                                child healthcare specialists
+                                                ensures the
+                                                highest level of care, focusing
+                                                on prevention, diagnosis, and
+                                                treatment
+                                                of various pediatric
+                                                conditions.</p>
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-2 TEXT -->
-
+                                    </div> <!-- END TAB-2 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-2 CONTENT -->
-
+                            </div> <!-- END TAB-2 CONTENT -->
 
                             <!-- TAB-3 CONTENT -->
-                            <div class="tab-pane fade" id="tab-3" role="tabpanel" aria-labelledby="tab3-list">
+                            <div class="tab-pane fade" id="tab-3"
+                                role="tabpanel" aria-labelledby="tab3-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-3 IMAGE -->
                                     <div class="col-lg-6">
@@ -441,42 +501,51 @@
 												object-fit: fill !important;
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/dignostic-center-mini.jpg"
-                                                 alt="Minaai Hospital-Hematology">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/dignostic-center-mini.jpg"
+                                                alt="Minaai Hospital-Hematology">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-3 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Hematology</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Hematology</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">The Hematology Department at Minaai Hospital specializes in
-                                                the diagnosis, treatment, and management of various blood disorders and
-                                                diseases. Our expert hematologists, state-of-the-art laboratory
-                                                facilities, and advanced treatment protocols ensure precise care for
-                                                patients with blood-related conditions.</p>
+                                            <p class="mb-30">The Hematology
+                                                Department at Minaai Hospital
+                                                specializes in
+                                                the diagnosis, treatment, and
+                                                management of various blood
+                                                disorders and
+                                                diseases. Our expert
+                                                hematologists, state-of-the-art
+                                                laboratory
+                                                facilities, and advanced
+                                                treatment protocols ensure
+                                                precise care for
+                                                patients with blood-related
+                                                conditions.</p>
 
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-3 TEXT -->
-
+                                    </div> <!-- END TAB-3 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-3 CONTENT -->
-
+                            </div> <!-- END TAB-3 CONTENT -->
 
                             <!-- TAB-4 CONTENT -->
-                            <div class="tab-pane fade" id="tab-4" role="tabpanel" aria-labelledby="tab4-list">
+                            <div class="tab-pane fade" id="tab-4"
+                                role="tabpanel" aria-labelledby="tab4-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-4 IMAGE -->
                                     <div class="col-lg-6">
@@ -487,41 +556,51 @@
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/Orthopedics.jpeg"
-                                                 alt="Minaai Hospital-Orthopedics">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/Orthopedics.jpeg"
+                                                alt="Minaai Hospital-Orthopedics">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-4 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Orthopedics</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Orthopedics</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">The Orthopedics Department at Minaai Hospital provides
-                                                comprehensive care for bone, joint, and musculoskeletal conditions. Our
-                                                highly skilled orthopedic specialists use advanced diagnostic tools and
-                                                state-of-the-art treatment techniques to ensure the best possible
-                                                outcomes for patients of all ages.</p>
+                                            <p class="mb-30">The Orthopedics
+                                                Department at Minaai Hospital
+                                                provides
+                                                comprehensive care for bone,
+                                                joint, and musculoskeletal
+                                                conditions. Our
+                                                highly skilled orthopedic
+                                                specialists use advanced
+                                                diagnostic tools and
+                                                state-of-the-art treatment
+                                                techniques to ensure the best
+                                                possible
+                                                outcomes for patients of all
+                                                ages.</p>
 
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-4 TEXT -->
-
+                                    </div> <!-- END TAB-4 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-4 CONTENT -->
+                            </div> <!-- END TAB-4 CONTENT -->
 
                             <!-- TAB-5 CONTENT -->
-                            <div class="tab-pane fade" id="tab-5" role="tabpanel" aria-labelledby="tab5-list">
+                            <div class="tab-pane fade" id="tab-5"
+                                role="tabpanel" aria-labelledby="tab5-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-4 IMAGE -->
                                     <div class="col-lg-6">
@@ -533,42 +612,54 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/painless-delievry-mini.jpg"
-                                                 alt="Minaai Hospital-Gynecology">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/painless-delievry-mini.jpg"
+                                                alt="Minaai Hospital-Gynecology">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-4 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Gynecology</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Gynecology</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">The Gynecology Department at Minaai Hospital is dedicated
-                                                to providing comprehensive healthcare services for women at every stage
-                                                of life. From routine check-ups to advanced treatments, our team of
-                                                expert gynecologists offers compassionate and specialized care for all
-                                                aspects of women’s health, including pregnancy care, reproductive
-                                                health, and gynecological conditions.</p>
+                                            <p class="mb-30">The Gynecology
+                                                Department at Minaai Hospital is
+                                                dedicated
+                                                to providing comprehensive
+                                                healthcare services for women at
+                                                every stage
+                                                of life. From routine check-ups
+                                                to advanced treatments, our team
+                                                of
+                                                expert gynecologists offers
+                                                compassionate and specialized
+                                                care for all
+                                                aspects of women’s health,
+                                                including pregnancy care,
+                                                reproductive
+                                                health, and gynecological
+                                                conditions.</p>
 
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-4 TEXT -->
-
+                                    </div> <!-- END TAB-4 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-5 CONTENT -->
+                            </div> <!-- END TAB-5 CONTENT -->
 
                             <!-- TAB-6 CONTENT -->
-                            <div class="tab-pane fade" id="tab-6" role="tabpanel" aria-labelledby="tab6-list">
+                            <div class="tab-pane fade" id="tab-6"
+                                role="tabpanel" aria-labelledby="tab6-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-6 IMAGE -->
                                     <div class="col-lg-6">
@@ -579,41 +670,52 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/emergency-medical-center-mini.jpg"
-                                                 alt="Minaai Hospital-Emergency Care">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/emergency-medical-center-mini.jpg"
+                                                alt="Minaai Hospital-Emergency Care">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-6 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Emergency Care</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Emergency
+                                                Care</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30">Emergency Care Department operates 24/7, providing
-                                                immediate and life-saving medical attention for patients facing critical
-                                                health situations. Our highly skilled emergency physicians, nurses, and
-                                                paramedics are equipped to handle a wide range of medical emergencies
-                                                with speed, efficiency, and expertise.</p>
+                                            <p class="mb-30">Emergency Care
+                                                Department operates 24/7,
+                                                providing
+                                                immediate and life-saving
+                                                medical attention for patients
+                                                facing critical
+                                                health situations. Our highly
+                                                skilled emergency physicians,
+                                                nurses, and
+                                                paramedics are equipped to
+                                                handle a wide range of medical
+                                                emergencies
+                                                with speed, efficiency, and
+                                                expertise.</p>
 
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-6 TEXT -->
-
+                                    </div> <!-- END TAB-6 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-5 CONTENT -->
+                            </div> <!-- END TAB-5 CONTENT -->
 
                             <!-- TAB-7 CONTENT -->
-                            <div class="tab-pane fade" id="tab-7" role="tabpanel" aria-labelledby="tab6-list">
+                            <div class="tab-pane fade" id="tab-7"
+                                role="tabpanel" aria-labelledby="tab6-list">
                                 <div class="row d-flex align-items-center">
-
 
                                     <!-- TAB-7 IMAGE -->
                                     <div class="col-lg-6">
@@ -625,49 +727,57 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neuro.jpg"
-                                                 alt="Minaai Hospital-Cardiology">
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neuro.jpg"
+                                                alt="Minaai Hospital-Cardiology">
                                         </div>
                                     </div>
-
 
                                     <!-- TAB-7 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
-                                            <h3 class="h3-md steelblue-color">Cardiology</h3>
+                                            <h3
+                                                class="h3-md steelblue-color">Cardiology</h3>
 
                                             <!-- Text -->
-                                            <p class="mb-30"> Cardiology Department provides advanced heart care,
-                                                cutting-edge diagnostics, and specialized treatments for a wide range of
-                                                cardiovascular diseases. Our team of expert cardiologists,
-                                                interventional specialists, and cardiac surgeons work together to
-                                                deliver comprehensive, patient-centered cardiac care using the latest
+                                            <p class="mb-30"> Cardiology
+                                                Department provides advanced
+                                                heart care,
+                                                cutting-edge diagnostics, and
+                                                specialized treatments for a
+                                                wide range of
+                                                cardiovascular diseases. Our
+                                                team of expert cardiologists,
+                                                interventional specialists, and
+                                                cardiac surgeons work together
+                                                to
+                                                deliver comprehensive,
+                                                patient-centered cardiac care
+                                                using the latest
                                                 medical technologies.</p>
 
                                             <!-- Button -->
-                                            <a href="all-services.html" class="btn btn-blue blue-hover">View More
+                                            <a href="all-services.html"
+                                                class="btn btn-blue blue-hover">View
+                                                More
                                                 Details</a>
 
                                         </div>
-                                    </div>    <!-- END TAB-7 TEXT -->
-
+                                    </div> <!-- END TAB-7 TEXT -->
 
                                 </div>
-                            </div>    <!-- END TAB-5 CONTENT -->
+                            </div> <!-- END TAB-5 CONTENT -->
 
-                        </div>    <!-- END TABS CONTENT -->
-
+                        </div> <!-- END TABS CONTENT -->
 
                     </div>
-                </div>     <!-- End row -->
-            </div>     <!-- End container -->
-        </section>    <!-- END TABS-1 -->
+                </div> <!-- End row -->
+            </div> <!-- End container -->
+        </section> <!-- END TABS-1 -->
 
     </div> <!-- End container -->
 </section> <!-- END SERVICES-3 -->
-
 
 <!-- INFO-2
 ============================================= -->
@@ -677,18 +787,24 @@
 
             <!-- TEXT BLOCK -->
             <div class="col-lg-6">
-                <div class="txt-block pc-30 mb-40 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="txt-block pc-30 mb-40 wow fadeInUp"
+                    data-wow-delay="0.4s">
 
                     <!-- Section ID -->
-                    <span class="section-id blue-color">Advanced Healthcare</span>
+                    <span class="section-id blue-color">Advanced
+                        Healthcare</span>
 
                     <!-- Title -->
-                    <h3 class="h3-md steelblue-color">Innovative & Patient-Centered Treatment</h3>
+                    <h3 class="h3-md steelblue-color">Innovative &
+                        Patient-Centered Treatment</h3>
 
                     <!-- Text -->
-                    <p class="mb-30">At Minaai Multispeciality Hospital, we combine state-of-the-art technology with
-                        compassionate care to offer the best possible medical treatments. Our expert doctors
-                        and dedicated staff ensure personalized and advanced healthcare solutions tailored to
+                    <p class="mb-30">At Minaai Multispeciality Hospital, we
+                        combine state-of-the-art technology with
+                        compassionate care to offer the best possible medical
+                        treatments. Our expert doctors
+                        and dedicated staff ensure personalized and advanced
+                        healthcare solutions tailored to
                         every patient’s needs.
                     </p>
 
@@ -699,19 +815,24 @@
 
                             <!-- Option #1 -->
                             <div class="box-list m-top-15">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-                                <p class="p-sm">Cutting-edge diagnostic facilities</p>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
+                                <p class="p-sm">Cutting-edge diagnostic
+                                    facilities</p>
                             </div>
 
                             <!-- Option #2 -->
                             <div class="box-list">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-                                <p class="p-sm">Multidisciplinary medical expertise</p>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
+                                <p class="p-sm">Multidisciplinary medical
+                                    expertise</p>
                             </div>
 
                             <!-- Option #3 -->
                             <div class="box-list">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
                                 <p class="p-sm">Personalized treatment plans</p>
                             </div>
 
@@ -721,28 +842,32 @@
 
                             <!-- Option #4 -->
                             <div class="box-list">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
                                 <p class="p-sm">24/7 emergency care services</p>
                             </div>
 
                             <!-- Option #5 -->
                             <div class="box-list m-top-15">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
                                 <p class="p-sm">Advanced surgical procedures</p>
                             </div>
 
                             <!-- Option #6 -->
                             <div class="box-list">
-                                <div class="box-list-icon blue-color"><i class="fas fa-angle-double-right"></i></div>
-                                <p class="p-sm">Comprehensive post-treatment care</p>
+                                <div class="box-list-icon blue-color"><i
+                                        class="fas fa-angle-double-right"></i></div>
+                                <p class="p-sm">Comprehensive post-treatment
+                                    care</p>
                             </div>
 
                         </div>
 
-                    </div>    <!-- End Options List -->
+                    </div> <!-- End Options List -->
 
                 </div>
-            </div>    <!-- END TEXT BLOCK -->
+            </div> <!-- END TEXT BLOCK -->
 
             <!-- IMAGE BLOCK -->
             <div class="col-lg-6">
@@ -753,16 +878,14 @@
                       object-position: 22% 100%;
                       color: #f5f0ea;border-radius: 10px;
                       box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                         src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/collage pics.jpg"
-                         alt="Minaai Hospital-collage pics">
+                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/collage pics.jpg"
+                        alt="Minaai Hospital-collage pics">
                 </div>
             </div>
 
-
-        </div>    <!-- End row -->
-    </div>       <!-- End container -->
-</section>    <!-- END INFO-2 -->
-
+        </div> <!-- End row -->
+    </div> <!-- End container -->
+</section> <!-- END INFO-2 -->
 
 <!-- INFO-6
 ============================================= -->
@@ -773,45 +896,58 @@
         <div class="row d-flex align-items-center">
 
             <!-- Left Side: Image (50% width) -->
-            <div class="col-lg-6 d-flex justify-content-center align-items-center py-4">
-                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
-                     alt="dr-gangvani" class="img-fluid w-60"/>
+            <div
+                class="col-lg-6 d-flex justify-content-center align-items-center py-4">
+                <img
+                    src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
+                    alt="dr-gangvani"
+                    class="img-fluid w-60" />
             </div>
-
 
             <!-- Right Side: Text Content (50% width) -->
             <div class="col-lg-6 py-sm-2">
-                <div class="txt-block pc-30 white-color wow fadeInUp " data-wow-delay="0.4s">
+                <div class="txt-block pc-30 white-color wow fadeInUp "
+                    data-wow-delay="0.4s">
 
                     <!-- Section ID -->
                     <span class="section-id id-color">Expert Medical Team</span>
 
                     <!-- Title -->
-                    <h3 class="h3-md">Highly Skilled and Experienced Medical Professionals</h3>
+                    <h3 class="h3-md">Highly Skilled and Experienced Medical
+                        Professionals</h3>
 
                     <!-- CONTENT BOX #1 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>Our team consists of certified doctors across multiple specialties, ensuring the highest
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>Our team consists of certified doctors across
+                            multiple specialties, ensuring the highest
                             standards of medical care for every patient.</p>
                     </div>
 
                     <!-- CONTENT BOX #2 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>Equipped with state-of-the-art technology, our doctors provide advanced treatments with a
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>Equipped with state-of-the-art technology, our
+                            doctors provide advanced treatments with a
                             patient-centric approach.</p>
                     </div>
 
                     <!-- CONTENT BOX #3 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>From routine check-ups to complex surgeries, Minaai Multispeciality Hospital offers
-                            comprehensive healthcare services with compassion and expertise.</p>
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>From routine check-ups to complex surgeries, Minaai
+                            Multispeciality Hospital offers
+                            comprehensive healthcare services with compassion
+                            and expertise.</p>
                     </div>
 
                     <!-- Button -->
-                    <a href="doctors_list" class="btn btn-tra-white blue-hover mt-25 mb-4">Meet Our Doctors</a>
+                    <a href="doctors_list"
+                        class="btn btn-tra-white blue-hover mt-25 mb-4">Meet Our
+                        Doctors</a>
 
                 </div>
             </div>
@@ -822,7 +958,7 @@
 
     <!-- INFO-6 IMAGE -->
 
-</section>   <!-- END INFO-6 -->
+</section> <!-- END INFO-6 -->
 <!-- Services Tab
 
 			============================================= -->
@@ -832,62 +968,71 @@
 
             <!-- VIDEO TEXT -->
             <div class="col-lg-6">
-                <div class="txt-block pc-30 mb-40 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="txt-block pc-30 mb-40 wow fadeInUp"
+                    data-wow-delay="0.4s">
 
                     <!-- Section ID -->
-                    <span class="section-id blue-color">Advanced Medical Solutions</span>
+                    <span class="section-id blue-color">Advanced Medical
+                        Solutions</span>
 
                     <!-- Title -->
-                    <h3 class="h3-md steelblue-color">Cutting-Edge Treatments for Complex Conditions</h3>
+                    <h3 class="h3-md steelblue-color">Cutting-Edge Treatments
+                        for Complex Conditions</h3>
 
                     <!-- CONTENT BOX #1 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>State-of-the-art technology and innovative treatments to manage critical and rare conditions
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>State-of-the-art technology and innovative treatments
+                            to manage critical and rare conditions
                             with precision.</p>
                     </div>
 
                     <!-- CONTENT BOX #2 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>Expert medical professionals specializing in comprehensive diagnostics and personalized care
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>Expert medical professionals specializing in
+                            comprehensive diagnostics and personalized care
                             plans.</p>
                     </div>
 
                     <!-- CONTENT BOX #3 -->
                     <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>Integrated healthcare approach combining modern medicine with compassionate patient care for
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>Integrated healthcare approach combining modern
+                            medicine with compassionate patient care for
                             optimal recovery.</p>
                     </div>
-
-
-
 
                 </div>
             </div>
 
             <!-- VIDEO LINK -->
             <div class="col-lg-6">
-                <div class="video-previewmb-40 text-center wow fadeInUp" data-wow-delay="0.6s">
+                <div class="video-previewmb-40 text-center wow fadeInUp"
+                    data-wow-delay="0.6s">
 
                     <!-- Change the link HERE!!! -->
-                    <a class="video-popup1" href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
+                    <a class="video-popup1"
+                        href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
                         <div class="video-btn play-icon-blue">
                             <div class="video-block-wrapper">
                                 <i class="fas fa-play"></i>
                             </div>
                         </div>
                         <img style="border-radius:10px" class="img-fluid"
-                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png" alt="video-photo">
+                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png"
+                            alt="video-photo">
                     </a>
 
                 </div>
-            </div>    <!-- END VIDEO LINK -->
+            </div> <!-- END VIDEO LINK -->
 
-        </div>        <!-- End row -->
-    </div>        <!-- End container -->
-</section>     <!-- END VIDEO-1 -->
+        </div> <!-- End row -->
+    </div> <!-- End container -->
+</section> <!-- END VIDEO-1 -->
 
 <!-- my testimonial-->
 <section id="testimonials" class="py-5 bg-light">
@@ -898,117 +1043,139 @@
 
             <!-- Text -->
             <p>
-            <p>We take pride in delivering exceptional healthcare. Here's what our patients have to say about their
-                experiences
-            </p>
+                <p>We take pride in delivering exceptional healthcare. Here's
+                    what our patients have to say about their
+                    experiences
+                </p>
 
-        </div>
-        <div class="row">
-            {% for testimonial in latest_testimonials %}
-            <div class="col-md-4">
-                <div class="card testimonial-card shadow-lg border-0">
-                    <div class="card-body text-center">
+            </div>
+            <div class="row">
+                {% for testimonial in latest_testimonials %}
+                <div class="col-md-4">
+                    <div class="card testimonial-card shadow-lg border-0">
+                        <div class="card-body text-center">
 
-                        <div class="testimonial-img1 mb-3">
-                            <img src="{{ testimonial.image_url }}"
-                                 alt="Patient Image"
-                                 class="rounded-circle img-fluid">
+                            <div class="testimonial-img1 mb-3">
+                                <img src="{{ testimonial.image_url }}"
+                                    alt="Patient Image"
+                                    class="rounded-circle img-fluid">
+                            </div>
+
+                            <h5 class="card-title fw-bold text-dark">{{
+                                testimonial.patient_name }}</h5>
+                            <p
+                                class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
+                            <p class="rating text-warning">
+                                {% for _ in range(testimonial.rating) %}
+                                <i class="fas fa-star"></i>
+                                {% endfor %}
+                            </p>
+                            <p class="text-muted small">Posted on {{
+                                testimonial.created_at }}</p>
                         </div>
-
-                        <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
-                        <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
-                        <p class="rating text-warning">
-                            {% for _ in range(testimonial.rating) %}
-                            <i class="fas fa-star"></i>
-                            {% endfor %}
-                        </p>
-                        <p class="text-muted small">Posted on {{ testimonial.created_at }}</p>
                     </div>
                 </div>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
-    </div>
-</section>
-<!-- DOCTORS-1
+    </section>
+    <!-- DOCTORS-1
 ============================================= -->
-<section id="medical-team" class="py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-10 offset-lg-1 section-title text-center">
-                <h3 class="h3-md steelblue-color">Our Expert Medical Team</h3>
-                <p>At Minaai Multispeciality Hospital, our team of highly qualified doctors is dedicated to providing
-                    advanced healthcare solutions with personalized patient care.</p>
-            </div>
-        </div>
-
-        <div class="row text-center g-0">
-            {% for doctor in top_doctors %}
-            <div class="col-lg-3 col-md-6 col-sm-12 d-flex justify-content-center">
-                <div class="card fixed-doctor-card shadow-sm border-0">
-                    <div class="card-body text-center">
-                        <img src="{{ doctor.image_url }}" alt="{{ doctor.name }}" class="img-fluid fixed-doctor-img1">
-                        <h5 class="card-title text-dark">{{ doctor.name }}</h5>
-                        <p class="text-muted">{{ doctor.speciality }}</p>
-                        <a href="{{ doctor.profile_link }}" class="btn btn-blue blue-hover">View Profile</a>
-                    </div>
+    <section id="medical-team" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1 section-title text-center">
+                    <h3 class="h3-md steelblue-color">Our Expert Medical
+                        Team</h3>
+                    <p>At Minaai Multispeciality Hospital, our team of highly
+                        qualified doctors is dedicated to providing
+                        advanced healthcare solutions with personalized patient
+                        care.</p>
                 </div>
             </div>
-            {% endfor %}
-        </div>
-    </div>
-    <div style="margin:auto; margin-top:10px" class="col-md-12 text-center">
-        <div class=" ">
-            <a href="doctors_list" class="btn btn-blue blue-hover">Meet All Doctors</a>
-        </div>
-    </div>
-</section>
 
-<section class="bg-blue info-section division">
-
-    <!-- TEXT BLOCK -->
-    <div style="padding:0px" class="container">
-        <div class="row d-flex align-items-center">
-            <!-- Left Side: Image (50% width) -->
-            <div class="col-lg-6">
-                <div class="txt-block pc-30 white-color wow fadeInUp" data-wow-delay="0.4s">
-
-                    <!-- Section ID -->
-                    <span class="section-id id-color py-sm-4">Modern Medicine</span>
-
-                    <!-- Title -->
-                    <h3 class="h3-md">Better Technologies for Better Healthcare</h3>
-
-                    <!-- CONTENT BOX #1 -->
-                    <div class="box-list">
-                        <div class="box-list-icon"><i class="fas fa-genderless"></i></div>
-                        <p>Great advancements bring better healthcare solutions. Quality care starts with innovation,
-                            ensuring efficiency and improved patient outcomes. Cutting-edge technology enhances medical
-                            services, making healthcare more accessible and effective for everyone.
-                        </p>
-
-                        <!-- Button -->
-                        <a href="doctors_list" class="btn btn-tra-white blue-hover mt-25">View Our Doctors</a>
-
+            <div class="row text-center g-0">
+                {% for doctor in top_doctors %}
+                <div
+                    class="col-lg-3 col-md-6 col-sm-12 d-flex justify-content-center">
+                    <div class="card fixed-doctor-card shadow-sm border-0">
+                        <div class="card-body text-center">
+                            <img src="{{ doctor.image_url }}"
+                                alt="{{ doctor.name }}"
+                                class="img-fluid fixed-doctor-img1">
+                            <h5 class="card-title text-dark">{{ doctor.name
+                                }}</h5>
+                            <p class="text-muted">{{ doctor.speciality }}</p>
+                            <a href="{{ doctor.profile_link }}"
+                                class="btn btn-blue blue-hover">View Profile</a>
+                        </div>
                     </div>
                 </div>
-            </div> <!-- End row -->
-
-
-            <div class="col-lg-6 d-flex justify-content-center align-items-center py-4">
-                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG202502131228511.jpg"
-                     alt="dr-gangvani" class="img-fluid w-60"/>
+                {% endfor %}
             </div>
+        </div>
+        <div style="margin:auto; margin-top:10px" class="col-md-12 text-center">
+            <div class=" ">
+                <a href="doctors_list" class="btn btn-blue blue-hover">Meet All
+                    Doctors</a>
+            </div>
+        </div>
+    </section>
 
-        </div> <!-- END TEXT BLOCK -->
+    <section class="bg-blue info-section division">
 
-</section>
+        <!-- TEXT BLOCK -->
+        <div style="padding:0px" class="container">
+            <div class="row d-flex align-items-center">
+                <!-- Left Side: Image (50% width) -->
+                <div class="col-lg-6">
+                    <div class="txt-block pc-30 white-color wow fadeInUp"
+                        data-wow-delay="0.4s">
 
+                        <!-- Section ID -->
+                        <span class="section-id id-color py-sm-4">Modern
+                            Medicine</span>
 
-{% endblock content %}
+                        <!-- Title -->
+                        <h3 class="h3-md">Better Technologies for Better
+                            Healthcare</h3>
 
-<!-- Specific Page JS goes HERE  -->
-{% block javascripts %}
+                        <!-- CONTENT BOX #1 -->
+                        <div class="box-list">
+                            <div class="box-list-icon"><i
+                                    class="fas fa-genderless"></i></div>
+                            <p>Great advancements bring better healthcare
+                                solutions. Quality care starts with innovation,
+                                ensuring efficiency and improved patient
+                                outcomes. Cutting-edge technology enhances
+                                medical
+                                services, making healthcare more accessible and
+                                effective for everyone.
+                            </p>
 
-{% endblock javascripts %}
+                            <!-- Button -->
+                            <a href="doctors_list"
+                                class="btn btn-tra-white blue-hover mt-25">View
+                                Our Doctors</a>
 
+                        </div>
+                    </div>
+                </div> <!-- End row -->
+
+                <div
+                    class="col-lg-6 d-flex justify-content-center align-items-center py-4">
+                    <img
+                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG202502131228511.jpg"
+                        alt="dr-gangvani" class="img-fluid w-60" />
+                </div>
+
+            </div> <!-- END TEXT BLOCK -->
+
+        </section>
+
+        {% endblock content %}
+
+        <!-- Specific Page JS goes HERE  -->
+        {% block javascripts %}
+
+        {% endblock javascripts %}

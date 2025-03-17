@@ -1,5 +1,34 @@
 {% extends "layouts/minaai_layout.html" %}
 
+{% block title %}
+Cashless Treatment - Minaai Hospital | Hassle-Free Insurance Coverage
+{% endblock %}
+
+{% block meta %}
+<meta name="author" content="Minaai Multispecialty Hospital">
+<meta name="description" content="Avail cashless hospitalization at Minaai Hospital. We accept major health insurance providers for hassle-free medical treatment.">
+<meta name="keywords" content="Cashless hospital, health insurance hospital, cashless treatment in Bhayandar, insurance-covered hospitals">
+
+<!-- Open Graph (OG) Meta Tags for Social Sharing -->
+<meta property="og:title" content="Cashless Treatment at Minaai Hospital | Health Insurance Accepted">
+<meta property="og:description" content="Get hassle-free cashless treatment at Minaai Hospital with top health insurance companies.">
+<meta property="og:url" content="https://minaaihospital.com/cashless_list">
+<meta property="og:site_name" content="Minaai Multispecialty Hospital">
+
+<!-- Twitter Card Meta Tags (Fixed for Cashless Page) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cashless Hospitalization | Minaai Hospital - Insurance Accepted">
+<meta name="twitter:description" content="Avail cashless hospitalization at Minaai Hospital with top insurance providers for stress-free medical care.">
+<meta name="twitter:image" content="{{ url_for('static', filename='assets_minaai/images/minai-logo.png', _external=True) }}">
+<meta name="twitter:site" content="@minaaihospital">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://minaaihospital.com/cashless_list">
+{% endblock %}
+
+
+
+
 {% block content %}
 
 <div id="breadcrumb" class="division">
