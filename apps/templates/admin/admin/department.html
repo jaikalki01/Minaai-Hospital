@@ -6,226 +6,263 @@
 
 {% block content %}
 
-  <div class="" style="padding-bottom: 0px !important;">
-      <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
-          <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
-              <li class="breadcrumb-item">
-                  <a href="#">
-                      <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                  </a>
-              </li>
-              <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Departments</li>
-          </ol>
-      </nav>
-      <div class="d-flex justify-content-between w-100 flex-wrap">
-          <div class="mb-3 mb-lg-0">
-              <h1 class="h4">Departments</h1>
-          </div>
-      </div>
-  </div>
-
-<div class=" py-4" style="padding-top: 0px !important;">
-    <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="formModalLabel">Add Department</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Your form inside the modal -->
-                <form method="POST">
-                    {{ form.hidden_tag() }}
-
-                    <div class="mb-3">
-                        {{ form.category.label }}<br>
-                        {{ form.category(size=30, class="form-control") }}
-                    </div>
-
-                    <div class="mb-3">
-                        {{ form.description.label }}<br>
-                        {{ form.description(rows=4, cols=30, class="form-control") }}
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-{{ form.submit(class="btn btn-success text-white") }}
-                    </div>
-                </form>
-            </div>
+<div class="" style="padding-bottom: 0px !important;">
+    <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
+        <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
+            <li class="breadcrumb-item">
+                <a href="#">
+                    <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </a>
+            </li>
+            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Departments</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between w-100 flex-wrap">
+        <div class="mb-3 mb-lg-0">
+            <h1 class="h4">Departments</h1>
         </div>
     </div>
 </div>
 
-    <hr>
-      <div class="row mb-3">
-      <div class="col-md-8">
-        <input type="text" class="form-control" id="searchBar" placeholder="Search Users..." aria-label="Search Users">
-    </div>
-    <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
-        <button type="submit" class="btn btn-primary">Search</button>
-     <button type="button" class="btn btn-success text-white" data-bs-toggle="modal" data-bs-target="#formModal">
-   Add Department
-</button>
-    </div>
-</div>
+<div class=" py-4" style="padding-top: 0px !important;">
+    <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Add Department</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Your form inside the modal -->
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
 
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead class="thead-dark">
+                        <div class="mb-3">
+                            {{ form.category.label }}<br>
+                            {{ form.category(size=30, class="form-control") }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.description.label }}<br>
+                            {{ form.description(rows=4, cols=30, class="form-control") }}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            {{ form.submit(class="btn btn-success text-white") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <form method="GET" action="{{ url_for('admin_blueprint.manage_department') }}">
+                <div class="d-flex gap-3">
+                    <input type="text" name="search" class="form-control"
+                           placeholder="Search departments..." value="{{ search_query }}">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                    <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
+                        <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#formModal">
+                            Add Department
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="thead-dark">
                 <tr>
-                <th style="width: 5%;">ID</th>
-                <th style="width: 20%;">Category</th>
-                <th style="width: 40%;">Description</th>
-                <th style="width: 15%;">Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-               {% for department in departments %}
+                    <th style="width: 5%;">ID</th>
+                    <th style="width: 20%;">Category</th>
+                    <th style="width: 40%;">Description</th>
+                    <th style="width: 15%;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for department in departments %}
                 <tr>
                     <td>{{ loop.index }}</td>
                     <td>{{ department.category }}</td>
                     <td class="text-wrap">{{ department.description }}</td>
-           <td>
-<!-- Trigger Edit Modal -->
-<button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editDepartmentModal{{ department.id }}">Edit</button>
-    <a href="{{ url_for('admin_blueprint.delete_department', id=department.id) }}" class="btn btn-danger btn-sm">Delete</a>
-    <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#upload_image{{ department.id }}">Upload Img</button>
+                    <td>
+                        <!-- Trigger Edit Modal -->
+                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#editDepartmentModal{{ department.id }}">Edit
+                        </button>
+                        <a href="{{ url_for('admin_blueprint.delete_department', id=department.id) }}"
+                           class="btn btn-danger btn-sm">Delete</a>
+                        <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                data-bs-target="#upload_image{{ department.id }}">Upload Img
+                        </button>
 
-</td>
+                    </td>
                 </tr>
 
-               <!-- Edit Department Modal -->
-<div class="modal fade" id="editDepartmentModal{{ department.id }}" tabindex="-1" aria-labelledby="editDepartmentModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Edit Department</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form method="POST" action="{{ url_for('admin_blueprint.edit_department', id=department.id) }}">
-                    {{ form.hidden_tag() }}
+                <!-- Edit Department Modal -->
+                <div class="modal fade" id="editDepartmentModal{{ department.id }}" tabindex="-1"
+                     aria-labelledby="editDepartmentModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Edit Department</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form method="POST"
+                                      action="{{ url_for('admin_blueprint.edit_department', id=department.id) }}">
+                                    {{ form.hidden_tag() }}
 
-                    <div class="mb-3">
-                        {{ form.category.label }}<br>
-                        {{ form.category(size=30, class="form-control", value=department.category) }}
+                                    <div class="mb-3">
+                                        {{ form.category.label }}<br>
+                                        {{ form.category(size=30, class="form-control", value=department.category) }}
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <textarea class="form-control" id="description" name="description">{{ department.description or '' }}</textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success text-white">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="mb-3">
-    <label for="description" class="form-label">Description</label>
-    <textarea class="form-control" id="description" name="description">{{ department.description or '' }}</textarea>
-</div>
-
-                    <button type="submit" class="btn btn-success text-white">Save Changes</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="upload_image{{ department.id }}" tabindex="-1" aria-labelledby="upload_image" aria-hidden="true">
+                </div>
+                <div class="modal fade" id="upload_image{{ department.id }}" tabindex="-1"
+                     aria-labelledby="upload_image"
+                     aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title">Upload Image</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                           <form method="POST" action="{{ url_for('admin_blueprint.upload_department_image') }}" class="upload-form" enctype="multipart/form-data">
-    {{ form.hidden_tag() }}
-    <input type="hidden" class="form-control" name="department_id" value="{{ department.id }}" required>
+                                <form method="POST" action="{{ url_for('admin_blueprint.upload_department_image') }}"
+                                      class="upload-form" enctype="multipart/form-data">
+                                    {{ form.hidden_tag() }}
+                                    <input type="hidden" class="form-control" name="department_id"
+                                           value="{{ department.id }}" required>
 
-    <div class="mb-3">
-        <label for="fileInput" class="form-label">Upload Image</label>
-        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file" required>
-    </div>
+                                    <div class="mb-3">
+                                        <label for="fileInput" class="form-label">Upload Image</label>
+                                        <input type="file" id="fileInput" accept="image/*" class="form-control"
+                                               name="file"
+                                               required>
+                                    </div>
 
-    <button type="submit" class="btn btn-success">Save Changes</button>
-</form>
-  </div>
+                                    <button type="submit" class="btn btn-success">Save Changes</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                    </div>
+                </div>
 
-<!-- Edit Department Button -->
+                <!-- Edit Department Button -->
 
-                 {% endfor %}
-            </tbody>
-        </table>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     </div>
-
-</div>
-   <nav aria-label="User Pagination">
+    <nav>
         <ul class="pagination">
             {% if departments.has_prev %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.manage_department', page=departments.prev_num, per_page=departments.per_page) }}">Previous</a>
-                </li>
+            <li class="page-item">
+                <a class="page-link"
+                   href="{{ url_for('admin_blueprint.manage_department', page=departments.prev_num, search=search_query) }}">
+                    Previous
+                </a>
+            </li>
             {% endif %}
 
             {% for page_num in departments.iter_pages() %}
-                {% if page_num %}
-                    <li class="page-item {% if departments.page == page_num %}active{% endif %}">
-                        <a class="page-link" href="{{ url_for('admin_blueprint.manage_department', page=page_num, per_page=departments.per_page) }}">{{ page_num }}</a>
-                    </li>
-                {% endif %}
+            {% if page_num %}
+            <li class="page-item {% if page_num == departments.page %}active{% endif %}">
+                <a class="page-link"
+                   href="{{ url_for('admin_blueprint.manage_department', page=page_num, search=search_query) }}">
+                    {{ page_num }}
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
             {% endfor %}
 
             {% if departments.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ url_for('admin_blueprint.manage_department', page=departments.next_num, per_page=departments.per_page) }}">Next</a>
-                </li>
+            <li class="page-item">
+                <a class="page-link"
+                   href="{{ url_for('admin_blueprint.manage_department', page=departments.next_num, search=search_query) }}">
+                    Next
+                </a>
+            </li>
             {% endif %}
         </ul>
     </nav>
-{% endblock content %}
 
-{% block javascripts %}
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {% endblock content %}
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const flashMessages = {{ get_flashed_messages(with_categories=True) | tojson | safe }};
-        flashMessages.forEach(function(message) {
-            if (message[0] === 'success') {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Success!',
-                    text: message[1],
-                    confirmButtonText: 'Okay'
-                });
-            } else if (message[0] === 'danger') {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    text: message[1],
-                    confirmButtonText: 'Try Again'
-                });
-            }
-        });
-    });
-</script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const searchInput = document.getElementById("searchBar");
-        const tableRows = document.querySelectorAll("tbody tr");
+    {% block javascripts %}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-        searchInput.addEventListener("keyup", function () {
-            const searchText = searchInput.value.toLowerCase();
-
-            tableRows.forEach(row => {
-                const category = row.cells[1].textContent.toLowerCase();
-                const description = row.cells[2].textContent.toLowerCase();
-
-                if (category.includes(searchText) || description.includes(searchText)) {
-                    row.style.display = "";
-                } else {
-                    row.style.display = "none";
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flashMessages = {{ get_flashed_messages(with_categories=True) | tojson | safe }};
+            flashMessages.forEach(function(message) {
+                if (message[0] === 'success') {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: message[1],
+                        confirmButtonText: 'Okay'
+                    });
+                } else if (message[0] === 'danger') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: message[1],
+                        confirmButtonText: 'Try Again'
+                    });
                 }
             });
         });
-    });
-</script>
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("searchBar");
+            const tableRows = document.querySelectorAll("tbody tr");
 
-{% endblock javascripts %}
+            searchInput.addEventListener("keyup", function () {
+                const searchText = searchInput.value.toLowerCase();
+
+                tableRows.forEach(row => {
+                    const category = row.cells[1].textContent.toLowerCase();
+                    const description = row.cells[2].textContent.toLowerCase();
+
+                    if (category.includes(searchText) || description.includes(searchText)) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+
+    {% endblock javascripts %}
