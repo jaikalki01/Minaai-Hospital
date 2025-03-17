@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGNP5PS5Z0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-JGNP5PS5Z0');
+    </script>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     {% block meta %}
-    <meta name="author" content="Minaai Multispecialty Hospital" />
+    <meta name="author" content="Minaai Multispecialty Hospital"/>
     <meta name="description"
-      content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!" />
+          content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!"/>
     <meta name="keywords"
-      content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care" />
-    <meta name="robots" content="index, follow" />
+          content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care"/>
+    <meta name="robots" content="index, follow"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
@@ -18,11 +27,11 @@
 
     <!-- Open Graph (OG) Meta Tags -->
     <meta property="og:title"
-      content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
+          content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
     <meta property="og:description"
-      content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
+          content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
     <meta property="og:image"
-      content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
+          content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
     <meta property="og:site_name" content="Minaai Multispecialty Hospital">
     <meta property="og:url" content="{{ request.url }}">
     <meta property="og:type" content="website">
@@ -31,129 +40,129 @@
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-      content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
+          content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
     <meta name="twitter:description"
-      content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
+          content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
 
     {% endblock %}
 
     <title>{% block title %}Minaai Multispecialty Hospital - Best Healthcare in
-      Bhayandar{% endblock %}</title>
+        Bhayandar{% endblock %}</title>
 
     <!-- Favicons -->
     <link rel="shortcut icon"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico"
-      type="image/x-icon">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico"
+          type="image/x-icon">
     <link rel="apple-touch-icon" sizes="152x152"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-152x152.png">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="120x120"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-120x120.png">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-120x120.png">
     <link rel="apple-touch-icon" sizes="76x76"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-76x76.png">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-76x76.png">
     <link rel="icon" type="image/png" sizes="32x32"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16"
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
+          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&display=swap"
-      rel="stylesheet">
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
 
     <!-- Bootstrap CSS -->
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/bootstrap.min.css"
-      rel="stylesheet">
+          rel="stylesheet">
 
     <!-- FontAwesome -->
     <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <!-- Plugin & Custom CSS -->
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/flaticon.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/style.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/responsive.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/jquery.datetimepicker.min.css"
-      rel="stylesheet">
+            href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/jquery.datetimepicker.min.css"
+            rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/magnific-popup.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/owl.carousel.min.css"
-      rel="stylesheet">
+            href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/owl.carousel.min.css"
+            rel="stylesheet">
     <link
-      href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/owl.theme.default.min.css"
-      rel="stylesheet">
+            href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/owl.theme.default.min.css"
+            rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/animate.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/timetable.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/fade-down.css"
-      rel="stylesheet">
+          rel="stylesheet">
     <link href="{{ config.JAIKALKI_ROOT }}/assets_minaai/css/menu.css"
-      rel="stylesheet">
+          rel="stylesheet">
 
     {% block stylesheets %}{% endblock stylesheets %}
 
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification"
-      content="votjLVbeVkhqp7uoFCMybBNdpXLTjLLlnkGFZQrZ4i4" />
+          content="votjLVbeVkhqp7uoFCMybBNdpXLTjLLlnkGFZQrZ4i4"/>
 
     <!-- Google Analytics / GTAG (Placeholder for Script) -->
     <!--    Google Search Console Verification code-->
-    <meta name="google-site-verification" content="Qj3WNqPOXc9Af12auZyY55HcyAQt7KjhkQwxOc-2jYY" />
-  </head>
+    <meta name="google-site-verification" content="Qj3WNqPOXc9Af12auZyY55HcyAQt7KjhkQwxOc-2jYY"/>
+</head>
 
-  <body class="index-page">
-    <!-- STYLE SWITCHER
-		============================================= -->
-    <div id="stlChanger">
-      <div class="blockChanger bgChanger">
+<body class="index-page">
+<!-- STYLE SWITCHER
+    ============================================= -->
+<div id="stlChanger">
+    <div class="blockChanger bgChanger">
         <a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
         <div class="chBody">
-          <div class="stBlock text-center" style="margin:30px 20px 30px 16px">
-            <!--                <p>Departments</p>-->
-            {% for department in departments %}
-            <a class="s_1">
-              <img
-                src="{{ url_for('static', filename=department.profile_image) }}"
-                width="175" height="120" alt="{{ department.category }}">
-              <p>{{ department.category }}</p>
-            </a>
-            {% endfor %}
-          </div>
+            <div class="stBlock text-center" style="margin:30px 20px 30px 16px">
+                <!--                <p>Departments</p>-->
+                {% for department in departments %}
+                <a class="s_1">
+                    <img
+                            src="{{ url_for('static', filename=department.profile_image) }}"
+                            width="175" height="120" alt="{{ department.category }}">
+                    <p>{{ department.category }}</p>
+                </a>
+                {% endfor %}
+            </div>
         </div>
-      </div>
     </div>
+</div>
 
-    <div id="page" class="page">
+<div id="page" class="page">
 
-      {% include 'includes/minaai_navigation.html' %}
+    {% include 'includes/minaai_navigation.html' %}
 
-      {% block content %}
+    {% block content %}
 
-      {% endblock content %}
+    {% endblock content %}
 
-      {% if request.path != "/appointment.html" %}
-      {% include 'includes/appointment.html' %}
-      {% endif %}
-      {% include 'includes/minaai_footer.html' %}
-    </div>
+    {% if request.path != "/appointment.html" %}
+    {% include 'includes/appointment.html' %}
+    {% endif %}
+    {% include 'includes/minaai_footer.html' %}
+</div>
 
-    <a href="#" id="scroll-top"
-      class="scroll-top d-flex align-items-center justify-content-center"><i
+<a href="#" id="scroll-top"
+   class="scroll-top d-flex align-items-center justify-content-center"><i
         class="bi bi-arrow-up-short"></i></a>
 
-    {% include 'includes/scripts_minaai.html' %}
+{% include 'includes/scripts_minaai.html' %}
 
-    <!-- Specific Page JS goes HERE  -->
-    {% block javascripts %}
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
 
-    {% endblock javascripts %}
+{% endblock javascripts %}
 
-  </body>
+</body>
 </html>
