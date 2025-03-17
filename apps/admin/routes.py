@@ -678,26 +678,28 @@ def minaai_dashboard():
 def doctors():
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 10, type=int)
+    search_query = request.args.get('search', '')
 
-    # ✅ Fetch doctors with department names
-    doctors = (
-        db.session.query(
-            Doctors_profiles.id,
-            Doctors_profiles.name,
-            Doctors_profiles.email,
-            Doctors_profiles.degree,
-            Doctors_profiles.speciality,
-            Doctors_profiles.experience,
-            Doctors_profiles.description,
-            Doctors_profiles.department_id,  # ✅ Fetch department ID
-            Department.category.label("department_name"),
-        )
-        .outerjoin(Department, Doctors_profiles.department_id == Department.id)
-        .paginate(page=page, per_page=per_page)
-    )
+    query = db.session.query(
+        Doctors_profiles.id,
+        Doctors_profiles.name,
+        Doctors_profiles.email,
+        Doctors_profiles.degree,
+        Doctors_profiles.speciality,
+        Doctors_profiles.experience,
+        Doctors_profiles.description,
+        Doctors_profiles.department_id,
+        Department.category.label("department_name"),
+    ).outerjoin(Department, Doctors_profiles.department_id == Department.id)
+
+    # ✅ Apply search filter
+    if search_query:
+        query = query.filter(Doctors_profiles.name.ilike(f'%{search_query}%'))
+
+    doctors = query.paginate(page=page, per_page=per_page)
 
     form = DoctorForm()
-    form.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]  # ✅ Populate choices
+    form.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]
 
     if form.validate_on_submit():
         try:
@@ -718,7 +720,8 @@ def doctors():
         except Exception as e:
             flash(f'Error: {str(e)}', 'danger')
 
-    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, departments=Department.query.all())
+    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, search_query=search_query)
+
 
 @blueprint.route('/edit/<int:id>', methods=['POST'])
 @login_required
@@ -763,9 +766,16 @@ def delete_doctor(id):
 def manage_department():
     form = DepartmentForm()
     page = request.args.get('page', 1, type=int)
-    # limit = request.args.get('limit', 10, type=int)
     per_page = request.args.get('per_page', 10, type=int)
-    departments = Department.query.paginate(page=page, per_page=per_page)  # Fetch all departments for display
+    search_query = request.args.get('search', '').strip()  # Capture search query
+
+    # Filter departments based on search query
+    departments = Department.query
+    if search_query:
+        departments = departments.filter(Department.category.ilike(f'%{search_query}%'))
+
+    # Paginate results
+    departments = departments.paginate(page=page, per_page=per_page)
 
     if form.validate_on_submit():
         if form.submit.data:  # Create new department
@@ -778,7 +788,11 @@ def manage_department():
             flash('Department added successfully!', 'success')
             return redirect(url_for('admin_blueprint.manage_department'))
 
-    return render_template('/admin/admin/department.html', form=form, departments=departments)
+    return render_template('/admin/admin/department.html',
+                           form=form,
+                           departments=departments,
+                           search_query=search_query)
+
 
 @blueprint.route('/edit_department/<int:id>', methods=['GET', 'POST'])
 @login_required
@@ -939,14 +953,29 @@ from flask_paginate import Pagination, get_page_parameter
 def appointments():
     page = request.args.get(get_page_parameter(), type=int, default=1)
     per_page = 10  # Number of items per page
+    search_query = request.args.get('search', '').strip()  # Capture search query
 
-    appointments_query = Appointment.query.paginate(page=page, per_page=per_page, error_out=False)
+    # Base query
+    appointments_query = db.session.query(Appointment).join(Doctors_profiles).join(Department)
+
+    # Filter by search query
+    if search_query:
+        appointments_query = appointments_query.filter(
+            db.or_(
+                Appointment.patient_name.ilike(f'%{search_query}%'),
+                Doctors_profiles.name.ilike(f'%{search_query}%'),
+                Department.category.ilike(f'%{search_query}%')
+            )
+        )
+
+    # Paginate filtered results
+    appointments_query = appointments_query.paginate(page=page, per_page=per_page, error_out=False)
 
     doctors = Doctors_profiles.query.all()
     departments = Department.query.all()
 
     appointment_list = []
-    for appt in appointments_query.items:  # Use `.items` for paginated data
+    for appt in appointments_query.items:
         department = Department.query.get(appt.department_id)
         doctor = Doctors_profiles.query.get(appt.doctor_id)
 
@@ -970,11 +999,15 @@ def appointments():
     form.department_id.choices = [(d.id, d.category) for d in departments]
     form.doctor_id.choices = [(d.id, d.name) for d in doctors]
 
-    return render_template('admin/admin/appointment.html',
-                           appointments=appointment_list,
-                           form=form,
-                           doctors=doctors,
-                           pagination=pagination)
+    return render_template(
+        'admin/admin/appointment.html',
+        appointments=appointment_list,
+        form=form,
+        doctors=doctors,
+        pagination=pagination,
+        search_query=search_query
+    )
+
 
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
 @login_required
