@@ -203,6 +203,9 @@ def get_departments():
     #print("Department List:", department_list)  # Debugging print
     return jsonify(department_list)
 
+
+from flask_mail import Message
+from apps import mail  # Import mail instance
 @blueprint.route('/submit_appointment', methods=['POST'])
 def submit_appointment():
     """Handle appointment form submission."""
@@ -219,15 +222,13 @@ def submit_appointment():
     math_answer = request.form.get('math_answer')
     correct_answer = request.form.get('correct_answer')
     query_department = Department.query.filter_by(category=department_id).first()
+    doctor_name = Doctors_profiles.query.get(doctor_id).name if doctor_id else "Unknown Doctor"
 
     # Ensure department_id is properly assigned
     if query_department:
-        department_id = query_department.id  # Assign department ID directly
+        department_id = query_department.id
     else:
-        department_id = 3  # Set to None if no department is found
-
-    # Print for debugging
-    #print(f"Selected Department ID: {department_id}")
+        department_id = 3
 
     # Validate Math Problem
     if str(math_answer) != str(correct_answer):
@@ -250,11 +251,42 @@ def submit_appointment():
         # Save to database
         db.session.add(new_appointment)
         db.session.commit()
+
+        # Send Email Notification
+        msg = Message(
+            subject=f'New Appointment Scheduled for {name}',
+            #recipients=['office.jaikalki@gmail.com'],
+            recipients=['drgangwanidinesh@gmail.com'],
+            body=f"""
+            New Appointment Details:
+
+            Name: {name}
+            Email: {email}
+            Phone: {phone}
+            Date: {date}
+            Doctor: {doctor_name}
+            Message: {message}
+            """
+        )
+        mail.send(msg)
+
         return jsonify({"status": "success", "message": "Appointment successfully scheduled!"})
+
     except Exception as e:
-        #print("Error saving appointment:", e)
         db.session.rollback()
         return jsonify({"status": "error", "message": "An error occurred. Please try again."})
+
+# @blueprint.route('/test_email')
+# def test_email():
+#     try:
+#         msg = Message('Test Email',
+#                       recipients=['office.jaikalki@gmail.com'],
+#                       body='This is a test email.')
+#         mail.send(msg)
+#         return "Email sent successfully!"
+#     except Exception as e:
+#         print(e)
+#         return f"Error: {e}"
 
 @blueprint.route('/doctors_list', methods=['GET'])
 def doctors_list():
