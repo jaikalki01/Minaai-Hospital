@@ -9,9 +9,11 @@ from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
 from importlib import import_module
 from flask_cors import CORS, cross_origin
+from flask_mail import Mail
 #from apps.common.util import generate_math_problem
 db = SQLAlchemy()
 login_manager = LoginManager()
+mail = Mail()
 
 
 def register_extensions(app):
@@ -50,6 +52,7 @@ def create_app(config):
     app = Flask(__name__)
 
     app.config.from_object(config)
+    mail.init_app(app)
     register_extensions(app)
     CORS(app, resources={
         r"/api/*": {

@@ -27,6 +27,14 @@ class Config(object):
     ASSETS_ROOT_NEW = os.getenv('ASSETS_ROOT_NEW', '/static/assets_new')
     JAIKALKI_ROOT = os.getenv('JAIKALKI_ROOT', '/static/assets_jaikalki')
 
+    MAIL_SERVER = 'smtp.gmail.com'
+    MAIL_PORT = 587
+    MAIL_USE_TLS = True
+    MAIL_USE_SSL = False
+    MAIL_USERNAME = 'office.jaikalki@gmail.com'
+    MAIL_PASSWORD = 'lidj jkpn ginw ntyu'
+    MAIL_DEFAULT_SENDER = 'office.jaikalki@gmail.com'
+
 
     # Social Auth (Optional Github Integration)
     SOCIAL_AUTH_GITHUB = False
@@ -54,3 +62,6 @@ config_dict = {
     'Production': ProductionConfig,
     'Debug': DebugConfig
 }
+
+
+
