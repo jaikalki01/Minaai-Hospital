@@ -10,6 +10,158 @@
 
         gtag('config', 'G-JGNP5PS5Z0');
     </script>
+
+    <!-----------  Breadcrumb Schema ---------->
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://minaaihospital.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "About Us",
+                    "item": "https://minaaihospital.com/about-us.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Departments",
+                    "item": "https://minaaihospital.com/department_list"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "name": "Doctors",
+                    "item": "https://minaaihospital.com/doctors_list"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "name": "All Services",
+                    "item": "https://minaaihospital.com/all-services.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 6,
+                    "name": "Cashless Services",
+                    "item": "https://minaaihospital.com/cashless_list"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 7,
+                    "name": "Gallery",
+                    "item": "https://minaaihospital.com/gallery.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 8,
+                    "name": "Contact Us",
+                    "item": "https://minaaihospital.com/contact-us.html"
+                }
+            ]
+        }
+    </script>
+
+
+    <!-----------  FAQ Schema ---------->
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What services does Minaai Multispecialty Hospital offer?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Minaai Multispecialty Hospital offers various medical services, including emergency care, surgery, diagnostics, maternity care, and specialized treatments."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What are the hospital's working hours?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Our hospital is open 24/7 for emergency and general healthcare services."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I book an appointment?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "You can book an appointment by calling +92 9833527266 or visiting our website at https://minaaihospital.com."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does Minaai Hospital accept cashless insurance?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, we accept cashless insurance from various providers. You can check the list of accepted insurance providers on our website at https://minaaihospital.com/cashless_list."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Where is Minaai Multispecialty Hospital located?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Minaai Multispecialty Hospital is located in Mira Bhayandar, Mumbai. You can find the exact location on Google Maps or visit our contact page: https://minaaihospital.com/contact-us.html."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What are the emergency contact numbers for Minaai Hospital?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For emergencies, please call our 24/7 helpline at +92 9833527266."
+                    }
+                }
+            ]
+        }
+    </script>
+
+
+    <!-----------  Business Info Schema (LocalBusiness) ---------->
+
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Hospital",
+            "name": "Minaai Multispecialty Hospital",
+            "url": "https://minaaihospital.com",
+            "image": "https://minaaihospital.com/static/assets_jaikalki/assets_minaai/images/minai-logo.png",
+            "description": "Minaai Multispecialty Hospital in Mira Bhayandar, Mumbai, provides top-quality healthcare services.",
+            "telephone": "+91 9833527266",
+            "email": "drgangwanidinesh@gmail.com",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Your Street Address",
+                "addressLocality": "Mira Bhayandar",
+                "addressRegion": "Mumbai",
+                "postalCode": "401105",
+                "addressCountry": "IN"
+            },
+            "openingHours": "Mo-Su 00:00-23:59",
+            "sameAs": [
+                "https://www.facebook.com/profile.php?id=61573418001408",
+                "https://www.instagram.com/minaai.hospital/?hl=en"
+            ]
+        }
+    </script>
+
+    <!-----------   Schemas end here ---------->
+
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
@@ -32,6 +184,7 @@
           content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
     <meta property="og:image"
           content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
+
     <meta property="og:site_name" content="Minaai Multispecialty Hospital">
     <meta property="og:url" content="{{ request.url }}">
     <meta property="og:type" content="website">
@@ -49,20 +202,29 @@
     <title>{% block title %}Minaai Multispecialty Hospital - Best Healthcare in
         Bhayandar{% endblock %}</title>
 
-    <!-- Favicons -->
+    <!-- Favicon for all browsers -->
     <link rel="shortcut icon"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico"
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/favicon.ico') }}"
           type="image/x-icon">
-    <link rel="apple-touch-icon" sizes="152x152"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="120x120"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="76x76"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/apple-touch-icon-76x76.png">
+
+    <!-- Favicon for modern browsers -->
     <link rel="icon" type="image/png" sizes="32x32"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16"
-          href="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/favicon.ico">
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/favicon-16x16.png') }}">
+
+    <!-- Apple Touch Icons (For iOS Devices) -->
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/apple-touch-icon.png') }}">
+    <link rel="apple-touch-icon" sizes="152x152"
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/apple-touch-icon-152x152.png') }}">
+    <link rel="apple-touch-icon" sizes="120x120"
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/apple-touch-icon-120x120.png') }}">
+    <link rel="apple-touch-icon" sizes="76x76"
+          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/apple-touch-icon-76x76.png') }}">
+
+    <!-- Web App Manifest (Optional, for PWA) -->
+    <link rel="manifest" href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/manifest.json') }}">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
