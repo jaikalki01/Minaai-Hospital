@@ -58,8 +58,9 @@ Cashless Treatment - Minaai Hospital | Hassle-Free Insurance Coverage
                     <div class="col-md-4 text-center">
                         <img src="{{ provider.image if provider.image else url_for('static', filename='default_provider.png') }}"
                              class="provider-img"
-                             alt="{{ provider.company_name }} Logo">
+                             alt="{{ provider.company_name }} cashless hospitalization available at Minaai Hospital in Mira Bhayandar. ">
                     </div>
+
                     <div class="col-md-8">
                         <h2 class="text-primary">{{ provider.company_name }}</h2>
                         <p class="provider-text">{{ provider.links if provider.links else 'N/A' }}</p>
