@@ -243,6 +243,24 @@ class Doctors_profiles(db.Model):
     department = db.relationship('Department', back_populates='doctors')  # ✅ Add this
     appointment = db.relationship("Appointment", back_populates="doctors", lazy=True)
     image = db.relationship('DoctorImage', back_populates='doctor', uselist=False, cascade="all, delete")
+    meta_info = db.relationship('DoctorMetadata', back_populates='doctor', uselist=False, cascade="all, delete")
+
+class DoctorMetadata(db.Model):
+    __tablename__ = 'doctor_metadata'
+
+    id = db.Column(db.Integer, primary_key=True)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=False)
+    meta_description = db.Column(db.Text, nullable=True)
+    meta_keywords = db.Column(db.Text, nullable=True)
+    og_title = db.Column(db.Text, nullable=True)
+    og_description = db.Column(db.Text, nullable=True)
+    og_image = db.Column(db.Text, nullable=True)
+    twitter_title = db.Column(db.Text, nullable=True)
+    twitter_description = db.Column(db.Text, nullable=True)
+    canonical_url = db.Column(db.Text, nullable=True)
+
+    doctor = db.relationship('Doctors_profiles', back_populates='meta_info')
+
 
 class DoctorImage(db.Model):
     __tablename__ = 'doctor_image'

@@ -1,7 +1,7 @@
 from wtforms.fields.datetime import DateTimeField
 from wtforms.fields.numeric import IntegerField
-from wtforms.fields.simple import TextAreaField, BooleanField
-from wtforms.validators import DataRequired, Length, ValidationError, NumberRange, InputRequired, Regexp
+from wtforms.fields.simple import TextAreaField, BooleanField, HiddenField
+from wtforms.validators import DataRequired, Length, ValidationError, NumberRange, InputRequired, Regexp, URL
 
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SelectField, SubmitField, DateField, FloatField
@@ -252,6 +252,18 @@ class DoctorForm(FlaskForm):
     def __init__(self, *args, **kwargs):
         super(DoctorForm, self).__init__(*args, **kwargs)
         self.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]  # ✅ Populate departments correctly
+
+class DoctorMetadataForm(FlaskForm):
+    meta_description = StringField('Meta Description', validators=[DataRequired()])
+    meta_keywords = StringField('Meta Keywords', validators=[DataRequired()])
+    og_title = StringField('OG Title', validators=[DataRequired()])
+    og_description = StringField('OG Description', validators=[DataRequired()])
+    og_image = StringField('OG Image URL')
+    twitter_title = StringField('Twitter Title')
+    twitter_description = StringField('Twitter Description')
+    canonical_url = StringField('Canonical URL')
+    submit = SubmitField('Save Metadata')
+
 
 class DepartmentForm(FlaskForm):
     category = StringField('Department Category', validators=[DataRequired(), Length(min=2, max=64)])
