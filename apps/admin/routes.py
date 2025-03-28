@@ -9,6 +9,11 @@ from flask import Flask, render_template, redirect, request, session, url_for, f
 from flask_login import login_user, current_user, login_required
 from werkzeug.utils import secure_filename
 
+from flask import request
+from flask_paginate import Pagination, get_page_args
+
+from flask_paginate import Pagination, get_page_parameter
+
 from apps import db
 from apps.admin import blueprint
 from flask import render_template, request
@@ -722,7 +727,6 @@ def doctors():
 
     return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, search_query=search_query)
 
-
 @blueprint.route('/edit/<int:id>', methods=['POST'])
 @login_required
 def edit_doctor(id):
@@ -792,7 +796,6 @@ def manage_department():
                            form=form,
                            departments=departments,
                            search_query=search_query)
-
 
 @blueprint.route('/edit_department/<int:id>', methods=['GET', 'POST'])
 @login_required
@@ -943,11 +946,6 @@ def delete_cashless(id):
         flash(f'Error: {str(e)}', 'danger')
     return redirect(url_for('admin_blueprint.cashless'))
 
-from flask import request
-from flask_paginate import Pagination, get_page_args
-
-from flask_paginate import Pagination, get_page_parameter
-
 @blueprint.route('/appointments', methods=['GET'])
 @login_required
 def appointments():
@@ -1007,7 +1005,6 @@ def appointments():
         pagination=pagination,
         search_query=search_query
     )
-
 
 @blueprint.route('/add_appointment', methods=['GET', 'POST'])
 @login_required
@@ -1216,7 +1213,6 @@ def add_or_update_testimonial_image(testimonial_id, file):
             return {"message": f"Error updating image: {str(e)}", "status": "error"}
     else:
         return {"message": "Invalid file format.", "status": "error"}
-
 
 @blueprint.route('/upload_testimonial_image', methods=['POST'])
 @login_required

@@ -2,36 +2,40 @@
 
 
 {% block title %}
-    Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
+Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
 {% endblock %}
 
 {% block meta %}
 <meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="author" content="Minaai Multispecialty Hospital" />
-<meta name="description" content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!">
-<meta name="keywords" content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care">
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="author" content="Minaai Multispecialty Hospital"/>
+<meta name="description"
+      content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!">
+<meta name="keywords"
+      content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <!-- Open Graph (OG) Meta Tags for Social Sharing -->
 <meta property="og:title" content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
-<meta property="og:description" content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
-<meta property="og:image" content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
+<meta property="og:description"
+      content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
+<meta property="og:image"
+      content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
 <meta property="og:site_name" content="Minaai Multispecialty Hospital">
 <meta property="og:url" content="{{ request.url }}">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://minaaihospital.com" />
+<link rel="canonical" href="https://minaaihospital.com"/>
 
 
 <!-- Twitter Card Meta Tags -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
-<meta name="twitter:description" content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
+<meta name="twitter:description"
+      content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
 
 {% endblock %}
-
-
-
 
 {% block stylesheets %}
 <style>
@@ -54,6 +58,17 @@
 
     /* Testimonial Card Styling */
 
+    .testimonial-slider-container {
+    max-width: 100%; /* Ensures responsiveness */
+    border-radius: 16px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.1); /* Softer shadow for elegance */
+    background-color: #fff; /* Clean white background */
+    padding: 30px;
+     overflow: hidden; /* Prevents slider from going outside the container */
+         background: #86e9ff;
+}
+
+
     .testimonial-img1 img {
         width: 100px;
         /* Fixed width */
@@ -72,10 +87,22 @@
 
     .testimonial-card {
         background: linear-gradient(to bottom, #ffffff, #f8f9fa);
-        border-radius: 12px;
-        padding: 20px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    padding: 20px;
+    height: 450px; /* Fixed height for uniformity */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+.swiper-container {
+    padding: 20px 0; /* Ensures the slider has breathing space */
+       width: 100%; /* Ensures the slider is fully contained */
+}
+
+.swiper-slide {
+    box-sizing: border-box; /* Ensures spacing stays aligned */
+}
 
     .testimonial-card:hover {
         transform: translateY(-5px);
@@ -180,12 +207,12 @@
             <!-- IMAGE BLOCK -->
             <div class="col-lg-6">
                 <div class="about-img text-center wow fadeInUp"
-                    data-wow-delay="0.6s">
+                     data-wow-delay="0.6s">
                     <img class="img-fluid img1"
-                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180707.jpg"
-                        alt="Minaai Multispecialty Hospital Doctor - Expert Medical Care"
-                        width="600" height="400"
-                        loading="lazy" />
+                         src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212180707.jpg"
+                         alt="Minaai Multispecialty Hospital Doctor - Expert Medical Care"
+                         width="600" height="400"
+                         loading="lazy"/>
                 </div>
             </div>
 
@@ -227,10 +254,10 @@
 
                         <!-- Signature Image -->
                         <img class="img-fluid"
-                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png"
-                            width="200" height="34"
-                            alt="Dr. Dinesh Gangwani's signature - Minaai Multispecialty Hospital"
-                            loading="lazy" />
+                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/sign.png"
+                             width="200" height="34"
+                             alt="Dr. Dinesh Gangwani's signature - Minaai Multispecialty Hospital"
+                             loading="lazy"/>
 
                     </div>
 
@@ -244,7 +271,7 @@
 <!-- SERVICES-3
 ============================================= -->
 <section id="services-3"
-    class="bg-lightgrey wide-100 services-section division">
+         class="bg-lightgrey wide-100 services-section division">
     <div class="container">
 
         <!-- SECTION TITLE -->
@@ -274,14 +301,15 @@
                                 <!-- TAB-1 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link active" id="tab1-list"
-                                        data-toggle="pill" href="#tab-1"
-                                        role="tab" aria-controls="tab-1"
-                                        aria-selected="true">
+                                       data-toggle="pill" href="#tab-1"
+                                       role="tab" aria-controls="tab-1"
+                                       aria-selected="true">
                                         <img
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/general-medicine.png"
                                             alt="General Medicine"
                                           
                                             loading="lazy" />
+
                                         General Medicine
                                     </a>
                                 </li>
@@ -289,11 +317,12 @@
                                 <!-- TAB-2 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab2-list"
-                                        data-toggle="pill" href="#tab-2"
-                                        role="tab"
-                                        aria-controls="tab-2"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-2"
+                                       role="tab"
+                                       aria-controls="tab-2"
+                                       aria-selected="false">
                                         <img
+
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/pediatric.png"
                                             alt="Pediatrics" />
                                         Pediatrics
@@ -303,13 +332,14 @@
                                 <!-- TAB-3 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab3-list"
-                                        data-toggle="pill" href="#tab-3"
-                                        role="tab"
-                                        aria-controls="tab-3"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-3"
+                                       role="tab"
+                                       aria-controls="tab-3"
+                                       aria-selected="false">
                                         <img
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/hematology.png"
                                             alt="Hematology" />
+
                                         Hematology
                                     </a>
                                 </li>
@@ -317,11 +347,13 @@
                                 <!-- TAB-4 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab4-list"
-                                        data-toggle="pill" href="#tab-4"
-                                        role="tab"
-                                        aria-controls="tab-4"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-4"
+                                       role="tab"
+                                       aria-controls="tab-4"
+                                       aria-selected="false">
                                         <img
+
+
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/orthopedics.png"
                                             alt="Orthopedics" />
                                         Orthopedics
@@ -331,11 +363,12 @@
                                 <!-- TAB-5 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab5-list"
-                                        data-toggle="pill" href="#tab-5"
-                                        role="tab"
-                                        aria-controls="tab-5"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-5"
+                                       role="tab"
+                                       aria-controls="tab-5"
+                                       aria-selected="false">
                                         <img
+
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/gynecology.png"
                                             alt="Gynecology" />
                                         Gynecology
@@ -345,13 +378,15 @@
                                 <!-- TAB-6 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab6-list"
-                                        data-toggle="pill" href="#tab-6"
-                                        role="tab"
-                                        aria-controls="tab-6"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-6"
+                                       role="tab"
+                                       aria-controls="tab-6"
+                                       aria-selected="false">
                                         <img
+
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/emergency-care.png"
                                             alt="Emergency Care" />
+
                                         Emergency Care
                                     </a>
                                 </li>
@@ -359,13 +394,15 @@
                                 <!-- TAB-7 LINK -->
                                 <li class="nav-item icon-xs tab-border ser-tab">
                                     <a class="nav-link" id="tab7-list"
-                                        data-toggle="pill" href="#tab-7"
-                                        role="tab"
-                                        aria-controls="tab-7"
-                                        aria-selected="false">
+                                       data-toggle="pill" href="#tab-7"
+                                       role="tab"
+                                       aria-controls="tab-7"
+                                       aria-selected="false">
                                         <img
+
                                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/cardiology.png"
                                             alt="Cardiology" />
+
                                         Cardiology
                                     </a>
                                 </li>
@@ -379,8 +416,8 @@
 
                             <!-- TAB-1 CONTENT -->
                             <div class="tab-pane fade show active" id="tab-1"
-                                role="tabpanel"
-                                aria-labelledby="tab1-list">
+                                 role="tabpanel"
+                                 aria-labelledby="tab1-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-1 IMAGE -->
@@ -399,6 +436,7 @@
                                     </div>
 
                                     <!-- TAB-1 TEXT -->
+                                     <!-- TAB-1 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
@@ -435,7 +473,7 @@
 
                             <!-- TAB-2 CONTENT -->
                             <div class="tab-pane fade" id="tab-2"
-                                role="tabpanel" aria-labelledby="tab2-list">
+                                 role="tabpanel" aria-labelledby="tab2-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-2 IMAGE -->
@@ -448,8 +486,10 @@
 												object-position: 22% 100%;
 												color: #f5f0ea;border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
+
                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg"
                                                 alt="Fully equipped modular OT with infection control measures at Minaai Hospital, Mira Bhayandar.">
+
                                         </div>
                                     </div>
 
@@ -459,7 +499,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Pediatrics</h3>
+                                                    class="h3-md steelblue-color">Pediatrics</h3>
 
                                             <!-- Text -->
                                             <p class="mb-30">Pediatrics
@@ -478,7 +518,7 @@
                                                 conditions.</p>
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -490,7 +530,7 @@
 
                             <!-- TAB-3 CONTENT -->
                             <div class="tab-pane fade" id="tab-3"
-                                role="tabpanel" aria-labelledby="tab3-list">
+                                 role="tabpanel" aria-labelledby="tab3-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-3 IMAGE -->
@@ -501,8 +541,8 @@
 												object-fit: fill !important;
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/dignostic-center-mini.jpg"
-                                                alt="Minaai Hospital-Hematology">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/dignostic-center-mini.jpg"
+                                                 alt="Minaai Hospital-Hematology">
                                         </div>
                                     </div>
 
@@ -512,7 +552,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Hematology</h3>
+                                                    class="h3-md steelblue-color">Hematology</h3>
 
                                             <!-- Text -->
                                             <p class="mb-30">The Hematology
@@ -532,7 +572,7 @@
 
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -544,7 +584,7 @@
 
                             <!-- TAB-4 CONTENT -->
                             <div class="tab-pane fade" id="tab-4"
-                                role="tabpanel" aria-labelledby="tab4-list">
+                                 role="tabpanel" aria-labelledby="tab4-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-4 IMAGE -->
@@ -556,8 +596,10 @@
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
+
                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/Orthopedics.jpeg"
                                                 alt="Orthopedics">
+
                                         </div>
                                     </div>
 
@@ -567,7 +609,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Orthopedics</h3>
+                                                    class="h3-md steelblue-color">Orthopedics</h3>
 
                                             <!-- Text -->
                                             <p class="mb-30">The Orthopedics
@@ -587,7 +629,7 @@
 
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -599,7 +641,7 @@
 
                             <!-- TAB-5 CONTENT -->
                             <div class="tab-pane fade" id="tab-5"
-                                role="tabpanel" aria-labelledby="tab5-list">
+                                 role="tabpanel" aria-labelledby="tab5-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-4 IMAGE -->
@@ -612,8 +654,8 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/painless-delievry-mini.jpg"
-                                                alt="Minaai Hospital-Gynecology">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/painless-delievry-mini.jpg"
+                                                 alt="Minaai Hospital-Gynecology">
                                         </div>
                                     </div>
 
@@ -623,7 +665,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Gynecology</h3>
+                                                    class="h3-md steelblue-color">Gynecology</h3>
 
                                             <!-- Text -->
                                             <p class="mb-30">The Gynecology
@@ -646,7 +688,7 @@
 
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -658,7 +700,7 @@
 
                             <!-- TAB-6 CONTENT -->
                             <div class="tab-pane fade" id="tab-6"
-                                role="tabpanel" aria-labelledby="tab6-list">
+                                 role="tabpanel" aria-labelledby="tab6-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-6 IMAGE -->
@@ -670,8 +712,8 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/emergency-medical-center-mini.jpg"
-                                                alt="Minaai Hospital-Emergency Care">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/emergency-medical-center-mini.jpg"
+                                                 alt="Minaai Hospital-Emergency Care">
                                         </div>
                                     </div>
 
@@ -681,7 +723,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Emergency
+                                                    class="h3-md steelblue-color">Emergency
                                                 Care</h3>
 
                                             <!-- Text -->
@@ -702,7 +744,7 @@
 
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -714,7 +756,7 @@
 
                             <!-- TAB-7 CONTENT -->
                             <div class="tab-pane fade" id="tab-7"
-                                role="tabpanel" aria-labelledby="tab6-list">
+                                 role="tabpanel" aria-labelledby="tab6-list">
                                 <div class="row d-flex align-items-center">
 
                                     <!-- TAB-7 IMAGE -->
@@ -727,8 +769,8 @@
 												color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neuro.jpg"
-                                                alt="Minaai Hospital-Cardiology">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neuro.jpg"
+                                                 alt="Minaai Hospital-Cardiology">
                                         </div>
                                     </div>
 
@@ -738,7 +780,7 @@
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">Cardiology</h3>
+                                                    class="h3-md steelblue-color">Cardiology</h3>
 
                                             <!-- Text -->
                                             <p class="mb-30"> Cardiology
@@ -759,7 +801,7 @@
 
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -788,7 +830,7 @@
             <!-- TEXT BLOCK -->
             <div class="col-lg-6">
                 <div class="txt-block pc-30 mb-40 wow fadeInUp"
-                    data-wow-delay="0.4s">
+                     data-wow-delay="0.4s">
 
                     <!-- Section ID -->
                     <span class="section-id blue-color">Advanced
@@ -878,8 +920,8 @@
                       object-position: 22% 100%;
                       color: #f5f0ea;border-radius: 10px;
                       box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/collage pics.jpg"
-                        alt="Minaai Hospital-collage pics">
+                         src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/collage pics.jpg"
+                         alt="Minaai Hospital-collage pics">
                 </div>
             </div>
 
@@ -897,17 +939,19 @@
 
             <!-- Left Side: Image (50% width) -->
             <div
-                class="col-lg-6 d-flex justify-content-center align-items-center py-4">
+                    class="col-lg-6 d-flex justify-content-center align-items-center py-4">
                 <img
+
                     src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
                     alt="Dr Dinesh Gangvani"
                     class="img-fluid w-60" />
+
             </div>
 
             <!-- Right Side: Text Content (50% width) -->
             <div class="col-lg-6 py-sm-2">
                 <div class="txt-block pc-30 white-color wow fadeInUp "
-                    data-wow-delay="0.4s">
+                     data-wow-delay="0.4s">
 
                     <!-- Section ID -->
                     <span class="section-id id-color">Expert Medical Team</span>
@@ -946,7 +990,7 @@
 
                     <!-- Button -->
                     <a href="doctors_list"
-                        class="btn btn-tra-white blue-hover mt-25 mb-4">Meet Our
+                       class="btn btn-tra-white blue-hover mt-25 mb-4">Meet Our
                         Doctors</a>
 
                 </div>
@@ -969,7 +1013,7 @@
             <!-- VIDEO TEXT -->
             <div class="col-lg-6">
                 <div class="txt-block pc-30 mb-40 wow fadeInUp"
-                    data-wow-delay="0.4s">
+                     data-wow-delay="0.4s">
 
                     <!-- Section ID -->
                     <span class="section-id blue-color">Advanced Medical
@@ -1012,19 +1056,21 @@
             <!-- VIDEO LINK -->
             <div class="col-lg-6">
                 <div class="video-previewmb-40 text-center wow fadeInUp"
-                    data-wow-delay="0.6s">
+                     data-wow-delay="0.6s">
 
                     <!-- Change the link HERE!!! -->
                     <a class="video-popup1"
-                        href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
+                       href="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/minaai-video.mp4">
                         <div class="video-btn play-icon-blue">
                             <div class="video-block-wrapper">
                                 <i class="fas fa-play"></i>
                             </div>
                         </div>
                         <img style="border-radius:10px" class="img-fluid"
+
                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png"
                             alt="Operation theater with anesthesia and life-support systems at Minaai Multispecialty Hospital.">
+
                     </a>
 
                 </div>
@@ -1037,49 +1083,46 @@
 <!-- my testimonial-->
 <section id="testimonials" class="py-5 bg-light">
     <div class="container">
-        <div class="col-lg-10 offset-lg-1 section-title">
-            <!-- Title 	-->
+        <div class="col-lg-10 offset-lg-1 section-title text-center">
             <h3 class="h3-md steelblue-color">What Our Patients Say</h3>
+            <p>We take pride in delivering exceptional healthcare. Here's what our patients have to say about their
+                experiences.</p>
+        </div>
 
-            <!-- Text -->
-            <p>
-                <p>We take pride in delivering exceptional healthcare. Here's
-                    what our patients have to say about their
-                    experiences
-                </p>
+        <!-- Slider Inside Proper Container -->
+        <div class="testimonial-slider-container">
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    {% for testimonial in latest_testimonials %}
+                    <div class="swiper-slide">
+                        <div class="card testimonial-card shadow-lg border-0">
+                            <div class="card-body text-center">
+                                <div class="testimonial-img1 mb-3">
+                                    <img src="{{ testimonial.image_url }}"
+                                         alt="Patient Image"
+                                         class="rounded-circle img-fluid">
+                                </div>
 
-            </div>
-            <div class="row">
-                {% for testimonial in latest_testimonials %}
-                <div class="col-md-4">
-                    <div class="card testimonial-card shadow-lg border-0">
-                        <div class="card-body text-center">
-
-                            <div class="testimonial-img1 mb-3">
-                                <img src="{{ testimonial.image_url }}"
-                                    alt="Patient Image"
-                                    class="rounded-circle img-fluid">
+                                <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
+                                <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
+                                <p class="rating text-warning">
+                                    {% for _ in range(testimonial.rating) %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                </p>
+                                <p class="text-muted small">Posted on {{ testimonial.created_at }}</p>
                             </div>
-
-                            <h5 class="card-title fw-bold text-dark">{{
-                                testimonial.patient_name }}</h5>
-                            <p
-                                class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
-                            <p class="rating text-warning">
-                                {% for _ in range(testimonial.rating) %}
-                                <i class="fas fa-star"></i>
-                                {% endfor %}
-                            </p>
-                            <p class="text-muted small">Posted on {{
-                                testimonial.created_at }}</p>
                         </div>
                     </div>
+                    {% endfor %}
                 </div>
-                {% endfor %}
             </div>
         </div>
-    </section>
-    <!-- DOCTORS-1
+    </div>
+</section>
+
+
+  <!-- DOCTORS-1
 ============================================= -->
     <section id="medical-team" class="py-5">
         <div class="container">
@@ -1122,60 +1165,82 @@
         </div>
     </section>
 
-    <section class="bg-blue info-section division">
+<section class="bg-blue info-section division">
 
-        <!-- TEXT BLOCK -->
-        <div style="padding:0px" class="container">
-            <div class="row d-flex align-items-center">
-                <!-- Left Side: Image (50% width) -->
-                <div class="col-lg-6">
-                    <div class="txt-block pc-30 white-color wow fadeInUp"
-                        data-wow-delay="0.4s">
+    <!-- TEXT BLOCK -->
+    <div style="padding:0px" class="container">
+        <div class="row d-flex align-items-center">
+            <!-- Left Side: Image (50% width) -->
+            <div class="col-lg-6">
+                <div class="txt-block pc-30 white-color wow fadeInUp"
+                     data-wow-delay="0.4s">
 
-                        <!-- Section ID -->
-                        <span class="section-id id-color py-sm-4">Modern
+                    <!-- Section ID -->
+                    <span class="section-id id-color py-sm-4">Modern
                             Medicine</span>
 
-                        <!-- Title -->
-                        <h3 class="h3-md">Better Technologies for Better
-                            Healthcare</h3>
+                    <!-- Title -->
+                    <h3 class="h3-md">Better Technologies for Better
+                        Healthcare</h3>
 
-                        <!-- CONTENT BOX #1 -->
-                        <div class="box-list">
-                            <div class="box-list-icon"><i
-                                    class="fas fa-genderless"></i></div>
-                            <p>Great advancements bring better healthcare
-                                solutions. Quality care starts with innovation,
-                                ensuring efficiency and improved patient
-                                outcomes. Cutting-edge technology enhances
-                                medical
-                                services, making healthcare more accessible and
-                                effective for everyone.
-                            </p>
+                    <!-- CONTENT BOX #1 -->
+                    <div class="box-list">
+                        <div class="box-list-icon"><i
+                                class="fas fa-genderless"></i></div>
+                        <p>Great advancements bring better healthcare
+                            solutions. Quality care starts with innovation,
+                            ensuring efficiency and improved patient
+                            outcomes. Cutting-edge technology enhances
+                            medical
+                            services, making healthcare more accessible and
+                            effective for everyone.
+                        </p>
 
-                            <!-- Button -->
-                            <a href="doctors_list"
-                                class="btn btn-tra-white blue-hover mt-25">View
-                                Our Doctors</a>
 
-                        </div>
+                        <!-- Button -->
+                        <a href="doctors_list"
+                           class="btn btn-tra-white blue-hover mt-25">View
+                            Our Doctors</a>
+
+
+
                     </div>
-                </div> <!-- End row -->
-
-                <div
-                    class="col-lg-6 d-flex justify-content-center align-items-center py-4">
-                    <img
-                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG202502131228511.jpg"
-                        alt="Dr Dinesh Gangvani" class="img-fluid w-60" />
                 </div>
+            </div> <!-- End row -->
 
-            </div> <!-- END TEXT BLOCK -->
+            <div class="col-lg-6 d-flex justify-content-center align-items-center py-4">
+                <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG202502131228511.jpg"
+                     alt="Dr Dinesh Gangvani" class="img-fluid w-60"/>
+            </div>
 
-        </section>
+        </div> <!-- END TEXT BLOCK -->
 
-        {% endblock content %}
+</section>
 
-        <!-- Specific Page JS goes HERE  -->
-        {% block javascripts %}
+{% endblock content %}
 
-        {% endblock javascripts %}
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<!-- Swiper.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script>
+    var swiper = new Swiper('.swiper-container', {
+        slidesPerView: 3,
+        spaceBetween: 20,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1 },     // On small screens
+            768: { slidesPerView: 2 },   // On tablets
+            992: { slidesPerView: 3 }    // On desktops
+        }
+    });
+</script>
+{% endblock javascripts %}

@@ -17,6 +17,8 @@ from flask import render_template, request
 from flask_login import login_required, current_user
 from jinja2 import TemplateNotFound
 from flask_cors import cross_origin
+from flask_mail import Message
+from apps import mail
 
 domain_directory_map = {
     "jaikalki.in": "minaai",
@@ -34,10 +36,7 @@ domain_directory_map = {
     # Localhost IP
 }
 
-
-
 # Call this function after creating tables
-
 
 @blueprint.route('/')
 def route_default():
@@ -67,10 +66,6 @@ def route_default():
         # print(f"Error occurred: {e}")
         return render_template('minaai/404.html'), 500
 
-
-
-
-
 ALLOWED_ORIGINS = [
     "https://jaikalki.com",
     "https://jaikalki.in",
@@ -94,10 +89,6 @@ def validate_origin(f):
             return jsonify({"error": "Access denied. Invalid domain."}), 403
         return f(*args, **kwargs)
     return wrapped_function
-
-
-
-
 
 @blueprint.route('/api/submit', methods=['POST'])
 @cross_origin(origins=ALLOWED_ORIGINS)
@@ -140,9 +131,6 @@ def submit_form():
         print("Error occurred:", str(e))  # Print full error for debugging
         return jsonify({"error": str(e)}), 500
 
-
-
-
 @blueprint.route('/<path:template>')  # Use <path:template> for subdirectory support
 def route_template(template):
     try:
@@ -176,7 +164,6 @@ def route_template(template):
         # print(f"Error occurred: {e}")
         return render_template('minaai/404.html'), 500
 
-
 # Helper - Extract current page name from request
 def get_segment(request):
     try:
@@ -187,6 +174,8 @@ def get_segment(request):
     except:
         return None
 
+
+#Minaai Project Starts here
 @blueprint.route('/get_doctors', methods=['GET'])
 def get_doctors():
     """Fetch all doctors and return their id and name."""
@@ -203,9 +192,6 @@ def get_departments():
     #print("Department List:", department_list)  # Debugging print
     return jsonify(department_list)
 
-
-from flask_mail import Message
-from apps import mail  # Import mail instance
 @blueprint.route('/submit_appointment', methods=['POST'])
 def submit_appointment():
     """Handle appointment form submission."""
@@ -276,6 +262,7 @@ def submit_appointment():
         db.session.rollback()
         return jsonify({"status": "error", "message": "An error occurred. Please try again."})
 
+#use this to test mail configration
 # @blueprint.route('/test_email')
 # def test_email():
 #     try:
@@ -337,8 +324,7 @@ def inject_doctors_index():
             "speciality": doctor.speciality,
             "image_url": (
                 url_for('static',
-                        filename=doctor.image_url.replace("\\", "/").replace("apps/static/", "").replace(".jpg",
-                                                                                                         ".png"))
+                        filename=doctor.image_url.replace("\\", "/").replace("apps/static/", "").replace(".jpg",".png"))
                 if doctor.image_url
                 else url_for('static', filename='assets_minaai/images/minai-logo.png')
             ),
@@ -349,7 +335,6 @@ def inject_doctors_index():
     ]
 
     return {"top_doctors": formatted_doctors}
-
 
 @blueprint.context_processor
 def inject_departments():
@@ -368,7 +353,6 @@ def inject_departments():
     } for dept in departments]
 
     return dict(departments=department_data)
-
 
 @blueprint.context_processor
 def inject_doctors():
@@ -466,7 +450,7 @@ def department_list():
         Department.id,
         Department.category,
         Department.description,
-        Department.token  # ✅ Include token for profile links
+        Department.token
     ).all()
 
     department_data = []
