@@ -146,14 +146,13 @@
                         data-bs-target="#metadataModal"
                         onclick='loadMetadata({
             "doctor_id": "{{ doctor.id }}",
-            "meta_description": "{{ doctor.meta_description or '
-                ' }}",
-                "meta_keywords": "{{ doctor.meta_keywords or '' }}",
-                "og_title": "{{ doctor.og_title or '' }}",
-                "og_description": "{{ doctor.og_description or '' }}",
-                "twitter_title": "{{ doctor.twitter_title or '' }}",
-                "twitter_description": "{{ doctor.twitter_description or '' }}",
-                "canonical_url": "{{ doctor.canonical_url or '' }}"
+            "meta_description": "{{ doctor.meta_description}}",
+                "meta_keywords": "{{ doctor.meta_keywords }}",
+                "og_title": "{{ doctor.og_title }}",
+                "og_description": "{{ doctor.og_description }}",
+                "twitter_title": "{{ doctor.twitter_title }}",
+                "twitter_description": "{{ doctor.twitter_description }}",
+                "canonical_url": "{{ doctor.canonical_url }}"
                 })'>
                 Meta
                 </button>
@@ -286,7 +285,7 @@
                     <div class="form-group">
                         <label for="og_image">OG Image:</label>
                         <input type="file" class="form-control" id="og_image" name="og_image"
-                               onchange="uploadImage(this, {{ doctor.id }})">
+                               onchange="uploadImage(this)">
                     </div>
 
                     <input type="hidden" name="og_image_path" id="og_image_path">
@@ -551,7 +550,7 @@ function checkPasswordStrength() {
 </script>
 <script>
     function loadMetadata(data) {
-        document.getElementById('metadataDoctorId').value = data.doctor_id;
+        document.getElementById('metadataDoctorId').value = data.doctor_id || '';
         document.getElementById('meta_description').value = data.meta_description || '';
         document.getElementById('meta_keywords').value = data.meta_keywords || '';
         document.getElementById('og_title').value = data.og_title || '';
@@ -559,11 +558,13 @@ function checkPasswordStrength() {
         document.getElementById('twitter_title').value = data.twitter_title || '';
         document.getElementById('twitter_description').value = data.twitter_description || '';
         document.getElementById('canonical_url').value = data.canonical_url || '';
+        console.log("Doctor ID:", data.doctor_id);
+
     }
 </script>
-
 <script>
-    function uploadImage(fileInput, doctorId) {
+    function uploadImage(fileInput) {
+        const doctorId = document.getElementById('metadataDoctorId').value; // Get the correct doctor ID
         const file = fileInput.files[0];
         const formData = new FormData();
         formData.append('og_image', file);
@@ -582,7 +583,7 @@ function checkPasswordStrength() {
         })
         .catch(error => console.error('Error uploading image:', error));
     }
-</script>
 
+</script>
 
 {% endblock javascripts %}
