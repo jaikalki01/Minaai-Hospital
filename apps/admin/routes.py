@@ -714,7 +714,6 @@ def update_metadata(doctor_id):
     return redirect(url_for('admin_blueprint.doctors'))
 
 
-
 @blueprint.route('/doctors', methods=["GET", 'POST'])
 @login_required
 def doctors():

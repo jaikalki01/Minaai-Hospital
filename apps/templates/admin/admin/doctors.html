@@ -141,110 +141,114 @@
                         data-bs-target="#upload_image{{ doctor.id }}">Upload Img
                 </button>
                 <!-- Single Metadata Button per Doctor -->
-    <button type="button" class="btn btn-warning"
-            data-bs-toggle="modal"
-            data-bs-target="#metadataModal"
-            onclick='loadMetadata({
-                "doctor_id": "{{ doctor.id }}",
-                "meta_description": "{{ doctor.meta_description or '' }}",
+                <button type="button" class="btn btn-warning"
+                        data-bs-toggle="modal"
+                        data-bs-target="#metadataModal"
+                        onclick='loadMetadata({
+            "doctor_id": "{{ doctor.id }}",
+            "meta_description": "{{ doctor.meta_description or '
+                ' }}",
                 "meta_keywords": "{{ doctor.meta_keywords or '' }}",
                 "og_title": "{{ doctor.og_title or '' }}",
                 "og_description": "{{ doctor.og_description or '' }}",
+                "twitter_title": "{{ doctor.twitter_title or '' }}",
+                "twitter_description": "{{ doctor.twitter_description or '' }}",
                 "canonical_url": "{{ doctor.canonical_url or '' }}"
-            })'>
-Meta
-    </button>
+                })'>
+                Meta
+                </button>
+
 </div>
 
-            </td>
-        </tr>
+</td>
+</tr>
 
-        <div class="modal fade" id="editDoctorModal{{ doctor.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel"
-             aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Edit Doctor</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="editDoctorModal{{ doctor.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Doctor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('admin_blueprint.edit_doctor', id=doctor.id) }}">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" value="{{ doctor.name }}" required>
                     </div>
-                    <div class="modal-body">
-                        <form method="POST" action="{{ url_for('admin_blueprint.edit_doctor', id=doctor.id) }}">
-                            {{ form.hidden_tag() }}
-                            <div class="mb-3">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" class="form-control" name="name" value="{{ doctor.name }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" name="email" value="{{ doctor.email }}"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="degree" class="form-label">Degree</label>
-                                <input type="text" class="form-control" name="degree" value="{{ doctor.degree }}"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="department" class="form-label">Department</label>
-                                <select class="form-select" name="department_id" required>
-                                    <option value="" disabled>Select Department</option>
-                                    {% for department in departments %}
-                                    <option value="{{ department.id }}"
-                                            {% if doctor and doctor.department_id== department.id %}selected{% endif %}>
-                                        {{ department.category }}
-                                    </option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="speciality" class="form-label">Speciality</label>
-                                <input type="text" class="form-control" name="speciality"
-                                       value="{{ doctor.speciality }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="experience" class="form-label">Experience</label>
-                                <input type="number" class="form-control" name="experience"
-                                       value="{{ doctor.experience }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
-                                <textarea class="form-control" name="description">{{ doctor.description }}</textarea>
-                            </div>
-                            <button type="submit" class="btn btn-success">Save Changes</button>
-                        </form>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" value="{{ doctor.email }}"
+                               required>
                     </div>
-                </div>
+                    <div class="mb-3">
+                        <label for="degree" class="form-label">Degree</label>
+                        <input type="text" class="form-control" name="degree" value="{{ doctor.degree }}"
+                               required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-select" name="department_id" required>
+                            <option value="" disabled>Select Department</option>
+                            {% for department in departments %}
+                            <option value="{{ department.id }}"
+                                    {% if doctor and doctor.department_id== department.id %}selected{% endif %}>
+                                {{ department.category }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="speciality" class="form-label">Speciality</label>
+                        <input type="text" class="form-control" name="speciality"
+                               value="{{ doctor.speciality }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience</label>
+                        <input type="number" class="form-control" name="experience"
+                               value="{{ doctor.experience }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" name="description">{{ doctor.description }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                </form>
             </div>
         </div>
+    </div>
+</div>
 
-        <div class="modal fade" id="upload_image{{ doctor.id }}" tabindex="-1" aria-labelledby="upload_image"
-             aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Upload Image</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="upload_image{{ doctor.id }}" tabindex="-1" aria-labelledby="upload_image"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('admin_blueprint.upload_doctor_image') }}"
+                      class="upload-form" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <input type="hidden" class="form-control" name="doctor_id" value="{{ doctor.id }}" required>
+
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Upload Image</label>
+                        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file"
+                               required>
                     </div>
-                    <div class="modal-body">
-                        <form method="POST" action="{{ url_for('admin_blueprint.upload_doctor_image') }}"
-                              class="upload-form" enctype="multipart/form-data">
-                            {{ form.hidden_tag() }}
-                            <input type="hidden" class="form-control" name="doctor_id" value="{{ doctor.id }}" required>
 
-                            <div class="mb-3">
-                                <label for="fileInput" class="form-label">Upload Image</label>
-                                <input type="file" id="fileInput" accept="image/*" class="form-control" name="file"
-                                       required>
-                            </div>
-
-                            <button type="submit" class="btn btn-success">Save Changes</button>
-                        </form>
-                    </div>
-                </div>
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                </form>
             </div>
         </div>
+    </div>
+</div>
 
-        <!-- Metadata Modal -->
+<!-- Metadata Modal -->
 <!-- Metadata Modal -->
 <div class="modal fade" id="metadataModal" tabindex="-1" aria-labelledby="metadataModalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -279,13 +283,13 @@ Meta
                         <input type="text" class="form-control" id="og_description" name="og_description">
                     </div>
 
-                     <div class="form-group">
-                        <label for="og_description">twitter_title</label>
+                    <div class="form-group">
+                        <label for="twitter_title">Twitter title</label>
                         <input type="text" class="form-control" id="twitter_title" name="twitter_title">
                     </div>
 
-                     <div class="form-group">
-                        <label for="og_description">twitter_description</label>
+                    <div class="form-group">
+                        <label for="twitter_description">Twitter description</label>
                         <input type="text" class="form-control" id="twitter_description" name="twitter_description">
                     </div>
 
@@ -302,9 +306,9 @@ Meta
         </div>
     </div>
 </div>
-        {% endfor %}
-        </tbody>
-    </table>
+{% endfor %}
+</tbody>
+</table>
 </div>
 
 
@@ -543,9 +547,9 @@ function checkPasswordStrength() {
         document.getElementById('meta_keywords').value = data.meta_keywords || '';
         document.getElementById('og_title').value = data.og_title || '';
         document.getElementById('og_description').value = data.og_description || '';
+        document.getElementById('twitter_title').value = data.twitter_title || '';
+        document.getElementById('twitter_description').value = data.twitter_description || '';
         document.getElementById('canonical_url').value = data.canonical_url || '';
     }
 </script>
-
-
 {% endblock javascripts %}
