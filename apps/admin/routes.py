@@ -693,8 +693,22 @@ def update_metadata(doctor_id):
     form = DoctorMetadataForm()
     metadata = DoctorMetadata.query.filter_by(doctor_id=doctor_id).first()
 
+    doctor_id = request.form.get('doctor_id')
+    print(f"Doctor ID from form: {doctor_id}")  # Debugging log
+
+    if not doctor_id or not doctor_id.isdigit():
+        flash('Doctor ID is missing or invalid!', 'danger')
+        return redirect(url_for('admin_blueprint.doctors'))
+
+    doctor_id = int(doctor_id)
+
     # Extract uploaded image path from AJAX response
     og_image_path = request.form.get('og_image_path')
+
+    doctor_id = request.form.get('doctor_id')
+    if not doctor_id:
+        flash('Doctor ID is missing!', 'danger')
+        return redirect(url_for('admin_blueprint.doctors'))
 
     if metadata:
         metadata.meta_description = form.meta_description.data
@@ -746,7 +760,6 @@ def upload_meta_image(doctor_id):
 
         file_path = os.path.join(upload_folder, filename)
         file.save(file_path)
-
         # Return the path for database storage
         return jsonify({"image_path": f"/apps/static/assets_jaikalki/assets_minaai/images/uploads/og_images/{filename}"})
 
