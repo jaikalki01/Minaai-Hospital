@@ -19,6 +19,7 @@ from jinja2 import TemplateNotFound
 from flask_cors import cross_origin
 from flask_mail import Message
 from apps import mail
+import os
 
 domain_directory_map = {
     "jaikalki.in": "minaai",
@@ -438,11 +439,58 @@ def inject_cashless_providers():
 
     return {"cashless_providers": formatted_providers}  # Now available in all templates
 
+def get_image_path(base_path, filename_base, default='default_profile.png'):
+    for ext in ['.png', '.jpg', '.jpeg']:
+        image_path = os.path.join(current_app.root_path, base_path, f"{filename_base}{ext}")
+        if os.path.exists(image_path):
+            return f"{filename_base}{ext}"
+    return default
+
 @blueprint.route('/doctor/<token>')
 def doctor_profile(token):
     doctor = Doctors_profiles.query.filter_by(token=token).first_or_404()
-    profile_image = f"doctor_{doctor.id}.png"
-    return render_template('/minaai/doctor_profile.html', doctor=doctor , profile_image=profile_image)
+
+    profile_image = get_image_path(
+        'static/assets_jaikalki/assets_minaai/images/uploads/',
+        f"doctor_{doctor.id}"
+    )
+
+    og_image = get_image_path(
+        'static/assets_jaikalki/assets_minaai/images/uploads/og_images',
+        f"meta_{doctor.id}"
+    )
+
+    metadata = DoctorMetadata.query.filter_by(doctor_id=doctor.id).first() or {
+        "meta_description": (
+            "Meet the experienced and highly qualified doctors at Minaai Hospital "
+            "who provide exceptional patient care."
+        ),
+        "meta_keywords": (
+            "Experienced doctors, best hospital in Bhayandar, specialist doctors, "
+            "top healthcare professionals"
+        ),
+        "og_title": "Meet Our Doctors | Expert Healthcare Professionals at Minaai Hospital",
+        "og_description": (
+            "Learn about our dedicated team of doctors who specialize in various "
+            "medical fields at Minaai Hospital."
+        ),
+        "og_image": url_for('static', filename='img/default_og_image.png', _external=True),
+        "twitter_title": "Medical Departments at Minaai Hospital | Expert Healthcare Services",
+        "twitter_description": (
+            "Explore specialized medical departments at Minaai Hospital, including "
+            "cardiology, orthopedics, gynecology, and more."
+        ),
+        "canonical_url": "https://minaaihospital.com/doctors_list"
+    }
+
+    return render_template(
+        '/minaai/doctor_profile.html',
+        doctor=doctor,
+        profile_image=profile_image,
+        metadata=metadata,
+        og_image=og_image
+    )
+
 
 @blueprint.route('/department_list', methods=['GET'])
 def department_list():

@@ -678,6 +678,81 @@ def minaai_dashboard():
                            total_cashless_providers=total_cashless_providers,
                            total_appointments=total_appointments)
 
+import os
+from werkzeug.utils import secure_filename
+from flask import current_app, request
+
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@blueprint.route('/update_metadata/<int:doctor_id>', methods=['POST'])
+@login_required
+def update_metadata(doctor_id):
+    form = DoctorMetadataForm()
+    metadata = DoctorMetadata.query.filter_by(doctor_id=doctor_id).first()
+
+    # Extract uploaded image path from AJAX response
+    og_image_path = request.form.get('og_image_path')
+
+    if metadata:
+        metadata.meta_description = form.meta_description.data
+        metadata.meta_keywords = form.meta_keywords.data
+        metadata.og_title = form.og_title.data
+        metadata.og_description = form.og_description.data
+        metadata.og_image = og_image_path
+        metadata.twitter_title = form.twitter_title.data
+        metadata.twitter_description = form.twitter_description.data
+        metadata.canonical_url = form.canonical_url.data
+    else:
+        metadata = DoctorMetadata(
+            doctor_id=doctor_id,
+            meta_description=form.meta_description.data,
+            meta_keywords=form.meta_keywords.data,
+            og_title=form.og_title.data,
+            og_description=form.og_description.data,
+            og_image=og_image_path,
+            twitter_title=form.twitter_title.data,
+            twitter_description=form.twitter_description.data,
+            canonical_url=form.canonical_url.data
+        )
+        db.session.add(metadata)
+
+    db.session.commit()
+    flash('Metadata updated successfully!', 'success')
+    return redirect(url_for('admin_blueprint.doctors'))
+
+
+@blueprint.route('/upload_meta_image/<int:doctor_id>', methods=['POST'])
+@login_required
+def upload_meta_image(doctor_id):
+    if 'og_image' not in request.files:
+        return jsonify({"error": "No image file provided"}), 400
+
+    file = request.files['og_image']
+    if file.filename == '':
+        return jsonify({"error": "No selected file"}), 400
+
+    # Ensure valid file extension
+    if file and allowed_file(file.filename):
+        # Extract file extension
+        file_ext = os.path.splitext(file.filename)[1]  # .jpg, .png, etc.
+        filename = f"meta_{doctor_id}{file_ext}"
+
+        # Define upload path
+        upload_folder = os.path.join(current_app.root_path, 'static/assets_jaikalki/assets_minaai/images/uploads/og_images')
+        os.makedirs(upload_folder, exist_ok=True)
+
+        file_path = os.path.join(upload_folder, filename)
+        file.save(file_path)
+
+        # Return the path for database storage
+        return jsonify({"image_path": f"/apps/static/assets_jaikalki/assets_minaai/images/uploads/og_images/{filename}"})
+
+    return jsonify({"error": "Invalid file type"}), 400
+
+
 @blueprint.route('/doctors', methods=["GET", 'POST'])
 @login_required
 def doctors():
@@ -695,7 +770,16 @@ def doctors():
         Doctors_profiles.description,
         Doctors_profiles.department_id,
         Department.category.label("department_name"),
-    ).outerjoin(Department, Doctors_profiles.department_id == Department.id)
+        DoctorMetadata.meta_description,
+        DoctorMetadata.meta_keywords,
+        DoctorMetadata.og_title,
+        DoctorMetadata.og_description,
+        DoctorMetadata.og_image,
+        DoctorMetadata.twitter_title,
+        DoctorMetadata.twitter_description,
+        DoctorMetadata.canonical_url
+    ).outerjoin(Department, Doctors_profiles.department_id == Department.id
+    ).outerjoin(DoctorMetadata, Doctors_profiles.id == DoctorMetadata.doctor_id)
 
     # ✅ Apply search filter
     if search_query:
@@ -703,9 +787,14 @@ def doctors():
 
     doctors = query.paginate(page=page, per_page=per_page)
 
+    # Doctor Form
     form = DoctorForm()
     form.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]
 
+    # Metadata Form
+    metadata_form = DoctorMetadataForm()
+
+    # Handle Doctor Form Submission
     if form.validate_on_submit():
         try:
             doctor = Doctors_profiles(
@@ -725,7 +814,48 @@ def doctors():
         except Exception as e:
             flash(f'Error: {str(e)}', 'danger')
 
-    return render_template('/admin/admin/doctors.html', doctors=doctors, form=form, search_query=search_query)
+    # Handle Metadata Form Submission
+    if metadata_form.validate_on_submit():
+        doctor_id = request.form.get('doctor_id')
+        metadata = DoctorMetadata.query.filter_by(doctor_id=doctor_id).first()
+
+        if metadata:
+            # Update existing metadata
+            metadata.meta_description = metadata_form.meta_description.data
+            metadata.meta_keywords = metadata_form.meta_keywords.data
+            metadata.og_title = metadata_form.og_title.data
+            metadata.og_description = metadata_form.og_description.data
+            metadata.og_image = metadata_form.og_image.data
+            metadata.twitter_title = metadata_form.twitter_title.data
+            metadata.twitter_description = metadata_form.twitter_description.data
+            metadata.canonical_url = metadata_form.canonical_url.data
+        else:
+            # Create new metadata
+            metadata = DoctorMetadata(
+                doctor_id=doctor_id,
+                meta_description=metadata_form.meta_description.data,
+                meta_keywords=metadata_form.meta_keywords.data,
+                og_title=metadata_form.og_title.data,
+                og_description=metadata_form.og_description.data,
+                og_image=metadata_form.og_image.data,
+                twitter_title=metadata_form.twitter_title.data,
+                twitter_description=metadata_form.twitter_description.data,
+                canonical_url=metadata_form.canonical_url.data
+            )
+            db.session.add(metadata)
+
+        db.session.commit()
+        flash('Metadata updated successfully!', 'success')
+        return redirect(url_for('admin_blueprint.doctors'))
+
+    return render_template(
+        '/admin/admin/doctors.html',
+        doctors=doctors,
+        form=form,
+        metadata_form=metadata_form,
+        search_query=search_query
+    )
+
 
 @blueprint.route('/edit/<int:id>', methods=['POST'])
 @login_required
@@ -1099,6 +1229,8 @@ def add_or_update_doctor_image(doctor_id, file):
             return {"message": f"Error updating image: {str(e)}", "status": "error"}
     else:
         return {"message": "Invalid file format.", "status": "error"}
+
+
 
 
 @blueprint.route('/upload_doctor_image', methods=['POST'])

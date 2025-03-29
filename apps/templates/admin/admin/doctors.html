@@ -81,23 +81,22 @@
     </div>
     <hr>
     <div class="row mb-3">
-    <div class="col-md-12">
-        <form method="GET" action="{{ url_for('admin_blueprint.doctors') }}">
-            <div class="d-flex gap-3">
-                <input type="text" name="search" class="form-control" placeholder="Search doctors..."
-                       value="{{ search_query }}">
-                <button class="btn btn-primary" type="submit">Search</button>
-                <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
-                    <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
-                            data-bs-target="#addDoctorModal">
-                        Add Doctor
-                    </button>
+        <div class="col-md-12">
+            <form method="GET" action="{{ url_for('admin_blueprint.doctors') }}">
+                <div class="d-flex gap-3">
+                    <input type="text" name="search" class="form-control" placeholder="Search doctors..."
+                           value="{{ search_query }}">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                    <div class="col-md-4 d-flex align-items-end" style="gap: 12px">
+                        <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#addDoctorModal">
+                            Add Doctor
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
-</div>
-
 
 
 </div>
@@ -141,97 +140,184 @@
                 <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
                         data-bs-target="#upload_image{{ doctor.id }}">Upload Img
                 </button>
+                <!-- Single Metadata Button per Doctor -->
+                <button type="button" class="btn btn-warning"
+                        data-bs-toggle="modal"
+                        data-bs-target="#metadataModal"
+                        onclick='loadMetadata({
+            "doctor_id": "{{ doctor.id }}",
+            "meta_description": "{{ doctor.meta_description or '
+                ' }}",
+                "meta_keywords": "{{ doctor.meta_keywords or '' }}",
+                "og_title": "{{ doctor.og_title or '' }}",
+                "og_description": "{{ doctor.og_description or '' }}",
+                "twitter_title": "{{ doctor.twitter_title or '' }}",
+                "twitter_description": "{{ doctor.twitter_description or '' }}",
+                "canonical_url": "{{ doctor.canonical_url or '' }}"
+                })'>
+                Meta
+                </button>
 
-            </td>
-        </tr>
+</div>
 
-        <div class="modal fade" id="editDoctorModal{{ doctor.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel"
-             aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Edit Doctor</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</td>
+</tr>
+
+<div class="modal fade" id="editDoctorModal{{ doctor.id }}" tabindex="-1" aria-labelledby="editDoctorModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Doctor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('admin_blueprint.edit_doctor', id=doctor.id) }}">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" value="{{ doctor.name }}" required>
                     </div>
-                    <div class="modal-body">
-                        <form method="POST" action="{{ url_for('admin_blueprint.edit_doctor', id=doctor.id) }}">
-                            {{ form.hidden_tag() }}
-                            <div class="mb-3">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" class="form-control" name="name" value="{{ doctor.name }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" name="email" value="{{ doctor.email }}"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="degree" class="form-label">Degree</label>
-                                <input type="text" class="form-control" name="degree" value="{{ doctor.degree }}"
-                                       required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="department" class="form-label">Department</label>
-                                <select class="form-select" name="department_id" required>
-                                    <option value="" disabled>Select Department</option>
-                                    {% for department in departments %}
-                                    <option value="{{ department.id }}"
-                                            {% if doctor and doctor.department_id== department.id %}selected{% endif %}>
-                                        {{ department.category }}
-                                    </option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="speciality" class="form-label">Speciality</label>
-                                <input type="text" class="form-control" name="speciality"
-                                       value="{{ doctor.speciality }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="experience" class="form-label">Experience</label>
-                                <input type="number" class="form-control" name="experience"
-                                       value="{{ doctor.experience }}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
-                                <textarea class="form-control" name="description">{{ doctor.description }}</textarea>
-                            </div>
-                            <button type="submit" class="btn btn-success">Save Changes</button>
-                        </form>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" value="{{ doctor.email }}"
+                               required>
                     </div>
-                </div>
+                    <div class="mb-3">
+                        <label for="degree" class="form-label">Degree</label>
+                        <input type="text" class="form-control" name="degree" value="{{ doctor.degree }}"
+                               required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-select" name="department_id" required>
+                            <option value="" disabled>Select Department</option>
+                            {% for department in departments %}
+                            <option value="{{ department.id }}"
+                                    {% if doctor and doctor.department_id== department.id %}selected{% endif %}>
+                                {{ department.category }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="speciality" class="form-label">Speciality</label>
+                        <input type="text" class="form-control" name="speciality"
+                               value="{{ doctor.speciality }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience</label>
+                        <input type="number" class="form-control" name="experience"
+                               value="{{ doctor.experience }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" name="description">{{ doctor.description }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                </form>
             </div>
         </div>
+    </div>
+</div>
 
-        <div class="modal fade" id="upload_image{{ doctor.id }}" tabindex="-1" aria-labelledby="upload_image"
-             aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Upload Image</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="upload_image{{ doctor.id }}" tabindex="-1" aria-labelledby="upload_image"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('admin_blueprint.upload_doctor_image') }}"
+                      class="upload-form" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <input type="hidden" class="form-control" name="doctor_id" value="{{ doctor.id }}" required>
+
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Upload Image</label>
+                        <input type="file" id="fileInput" accept="image/*" class="form-control" name="file"
+                               required>
                     </div>
-                    <div class="modal-body">
-                        <form method="POST" action="{{ url_for('admin_blueprint.upload_doctor_image') }}"
-                              class="upload-form" enctype="multipart/form-data">
-                            {{ form.hidden_tag() }}
-                            <input type="hidden" class="form-control" name="doctor_id" value="{{ doctor.id }}" required>
 
-                            <div class="mb-3">
-                                <label for="fileInput" class="form-label">Upload Image</label>
-                                <input type="file" id="fileInput" accept="image/*" class="form-control" name="file"
-                                       required>
-                            </div>
-
-                            <button type="submit" class="btn btn-success">Save Changes</button>
-                        </form>
-                    </div>
-                </div>
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                </form>
             </div>
         </div>
-        {% endfor %}
-        </tbody>
-    </table>
+    </div>
+</div>
+
+<!-- Metadata Modal -->
+<!-- Metadata Modal -->
+<div class="modal fade" id="metadataModal" tabindex="-1" aria-labelledby="metadataModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('admin_blueprint.doctors') }}" enctype="multipart/form-data">
+                {{ metadata_form.hidden_tag() }}
+                <input type="hidden" name="doctor_id" id="metadataDoctorId">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="metadataModalLabel">Edit Metadata</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="meta_description">Meta Description:</label>
+                        <input type="text" class="form-control" id="meta_description" name="meta_description">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="meta_keywords">Meta Keywords:</label>
+                        <input type="text" class="form-control" id="meta_keywords" name="meta_keywords">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="og_title">OG Title:</label>
+                        <input type="text" class="form-control" id="og_title" name="og_title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="og_description">OG Description:</label>
+                        <input type="text" class="form-control" id="og_description" name="og_description">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="og_image">OG Image:</label>
+                        <input type="file" class="form-control" id="og_image" name="og_image"
+                               onchange="uploadImage(this, {{ doctor.id }})">
+                    </div>
+
+                    <input type="hidden" name="og_image_path" id="og_image_path">
+
+
+                    <div class="form-group">
+                        <label for="twitter_title">Twitter title</label>
+                        <input type="text" class="form-control" id="twitter_title" name="twitter_title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="twitter_description">Twitter description</label>
+                        <input type="text" class="form-control" id="twitter_description" name="twitter_description">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="canonical_url">Canonical URL:</label>
+                        <input type="text" class="form-control" id="canonical_url" name="canonical_url">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+</tbody>
+</table>
 </div>
 
 
@@ -462,6 +548,40 @@ function checkPasswordStrength() {
             });
         });
     });
+</script>
+<script>
+    function loadMetadata(data) {
+        document.getElementById('metadataDoctorId').value = data.doctor_id;
+        document.getElementById('meta_description').value = data.meta_description || '';
+        document.getElementById('meta_keywords').value = data.meta_keywords || '';
+        document.getElementById('og_title').value = data.og_title || '';
+        document.getElementById('og_description').value = data.og_description || '';
+        document.getElementById('twitter_title').value = data.twitter_title || '';
+        document.getElementById('twitter_description').value = data.twitter_description || '';
+        document.getElementById('canonical_url').value = data.canonical_url || '';
+    }
+</script>
+
+<script>
+    function uploadImage(fileInput, doctorId) {
+        const file = fileInput.files[0];
+        const formData = new FormData();
+        formData.append('og_image', file);
+
+        fetch(`/upload_meta_image/${doctorId}`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.image_path) {
+                document.getElementById('og_image_path').value = data.image_path;
+            } else {
+                alert(data.error);
+            }
+        })
+        .catch(error => console.error('Error uploading image:', error));
+    }
 </script>
 
 
