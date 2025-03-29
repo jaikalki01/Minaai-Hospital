@@ -678,31 +678,41 @@ def minaai_dashboard():
                            total_cashless_providers=total_cashless_providers,
                            total_appointments=total_appointments)
 
+import os
+from werkzeug.utils import secure_filename
+from flask import current_app, request
+
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
 @blueprint.route('/update_metadata/<int:doctor_id>', methods=['POST'])
 @login_required
 def update_metadata(doctor_id):
     form = DoctorMetadataForm()
     metadata = DoctorMetadata.query.filter_by(doctor_id=doctor_id).first()
 
+    # Extract uploaded image path from AJAX response
+    og_image_path = request.form.get('og_image_path')
+
     if metadata:
-        # Update existing metadata
         metadata.meta_description = form.meta_description.data
         metadata.meta_keywords = form.meta_keywords.data
         metadata.og_title = form.og_title.data
         metadata.og_description = form.og_description.data
-        metadata.og_image = form.og_image.data
+        metadata.og_image = og_image_path
         metadata.twitter_title = form.twitter_title.data
         metadata.twitter_description = form.twitter_description.data
         metadata.canonical_url = form.canonical_url.data
     else:
-        # Create new metadata
         metadata = DoctorMetadata(
             doctor_id=doctor_id,
             meta_description=form.meta_description.data,
             meta_keywords=form.meta_keywords.data,
             og_title=form.og_title.data,
             og_description=form.og_description.data,
-            og_image=form.og_image.data,
+            og_image=og_image_path,
             twitter_title=form.twitter_title.data,
             twitter_description=form.twitter_description.data,
             canonical_url=form.canonical_url.data
@@ -712,6 +722,35 @@ def update_metadata(doctor_id):
     db.session.commit()
     flash('Metadata updated successfully!', 'success')
     return redirect(url_for('admin_blueprint.doctors'))
+
+
+@blueprint.route('/upload_meta_image/<int:doctor_id>', methods=['POST'])
+@login_required
+def upload_meta_image(doctor_id):
+    if 'og_image' not in request.files:
+        return jsonify({"error": "No image file provided"}), 400
+
+    file = request.files['og_image']
+    if file.filename == '':
+        return jsonify({"error": "No selected file"}), 400
+
+    # Ensure valid file extension
+    if file and allowed_file(file.filename):
+        # Extract file extension
+        file_ext = os.path.splitext(file.filename)[1]  # .jpg, .png, etc.
+        filename = f"meta_{doctor_id}{file_ext}"
+
+        # Define upload path
+        upload_folder = os.path.join(current_app.root_path, 'static/assets_jaikalki/assets_minaai/images/uploads/og_images')
+        os.makedirs(upload_folder, exist_ok=True)
+
+        file_path = os.path.join(upload_folder, filename)
+        file.save(file_path)
+
+        # Return the path for database storage
+        return jsonify({"image_path": f"/apps/static/assets_jaikalki/assets_minaai/images/uploads/og_images/{filename}"})
+
+    return jsonify({"error": "Invalid file type"}), 400
 
 
 @blueprint.route('/doctors', methods=["GET", 'POST'])
@@ -1190,6 +1229,8 @@ def add_or_update_doctor_image(doctor_id, file):
             return {"message": f"Error updating image: {str(e)}", "status": "error"}
     else:
         return {"message": "Invalid file format.", "status": "error"}
+
+
 
 
 @blueprint.route('/upload_doctor_image', methods=['POST'])

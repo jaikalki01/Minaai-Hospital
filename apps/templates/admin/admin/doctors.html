@@ -253,7 +253,7 @@
 <div class="modal fade" id="metadataModal" tabindex="-1" aria-labelledby="metadataModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form method="POST" action="{{ url_for('admin_blueprint.doctors') }}">
+            <form method="POST" action="{{ url_for('admin_blueprint.doctors') }}" enctype="multipart/form-data">
                 {{ metadata_form.hidden_tag() }}
                 <input type="hidden" name="doctor_id" id="metadataDoctorId">
 
@@ -282,6 +282,15 @@
                         <label for="og_description">OG Description:</label>
                         <input type="text" class="form-control" id="og_description" name="og_description">
                     </div>
+
+                    <div class="form-group">
+                        <label for="og_image">OG Image:</label>
+                        <input type="file" class="form-control" id="og_image" name="og_image"
+                               onchange="uploadImage(this, {{ doctor.id }})">
+                    </div>
+
+                    <input type="hidden" name="og_image_path" id="og_image_path">
+
 
                     <div class="form-group">
                         <label for="twitter_title">Twitter title</label>
@@ -552,4 +561,28 @@ function checkPasswordStrength() {
         document.getElementById('canonical_url').value = data.canonical_url || '';
     }
 </script>
+
+<script>
+    function uploadImage(fileInput, doctorId) {
+        const file = fileInput.files[0];
+        const formData = new FormData();
+        formData.append('og_image', file);
+
+        fetch(`/upload_meta_image/${doctorId}`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.image_path) {
+                document.getElementById('og_image_path').value = data.image_path;
+            } else {
+                alert(data.error);
+            }
+        })
+        .catch(error => console.error('Error uploading image:', error));
+    }
+</script>
+
+
 {% endblock javascripts %}
