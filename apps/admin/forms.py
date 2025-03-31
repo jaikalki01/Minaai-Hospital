@@ -10,10 +10,9 @@ from apps.common.models import *  # Your User model
 import uuid
 import re
 from wtforms.validators import Optional
-#from apps.authentication.util import *
+# from apps.authentication.util import *
 from datetime import datetime
 from wtforms_sqlalchemy.fields import QuerySelectMultipleField
-
 
 
 class PinForm(FlaskForm):
@@ -31,6 +30,7 @@ class PinForm(FlaskForm):
 
     submit = SubmitField('Submit')
 
+
 class UserContactForm(FlaskForm):
     firstName = StringField('First Name', validators=[DataRequired(), Length(max=50)])
     middleName = StringField('Middle Name', validators=[Length(max=50)])
@@ -41,13 +41,13 @@ class UserContactForm(FlaskForm):
     state = StringField('State', validators=[DataRequired(), Length(max=50)])
     pincode = StringField('Pincode', validators=[DataRequired(), Length(min=6, max=6)])
     business_name = StringField('Division Name', validators=[DataRequired(), Length(max=250)])
-    #b_markup_percentage = FloatField('B2B Markup Percentage PayIn',
+    # b_markup_percentage = FloatField('B2B Markup Percentage PayIn',
     #                                 validators=[InputRequired(), NumberRange(min=0.0, max=100.0)])
-    #c_markup_percentage = FloatField('Business Markup Percentage PayIn',
+    # c_markup_percentage = FloatField('Business Markup Percentage PayIn',
     #                                 validators=[InputRequired(), NumberRange(min=0.0, max=100.0)])
-    #b_markup_percentage_payout = FloatField('B2B Markup Percentage PayOut',
+    # b_markup_percentage_payout = FloatField('B2B Markup Percentage PayOut',
     #                                 validators=[InputRequired(), NumberRange(min=0.0, max=100.0)])
-    #c_markup_percentage_payout = FloatField('Business Markup Percentage PayOut',
+    # c_markup_percentage_payout = FloatField('Business Markup Percentage PayOut',
     #                                validators=[InputRequired(), NumberRange(min=0.0, max=100.0)])
     gender = SelectField('Gender', choices=[('Male', 'Male'), ('Female', 'Female'), ('Transgender', 'Transgender')],
                          validators=[DataRequired()])
@@ -60,14 +60,13 @@ class UserContactForm(FlaskForm):
             raise ValidationError('You must be at least 18 years old.')
 
 
-
 class RegistrationForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
     mobile = StringField('Mobile', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
 
-    access = SelectField('Access Level', choices=[(1, 'Super Admin'),  (4, 'Employee')],
+    access = SelectField('Access Level', choices=[(1, 'Super Admin'), (4, 'Employee')],
                          coerce=int, validators=[DataRequired()])
     b2b_user = SelectField('Keep Blank', choices=[], coerce=str, validators=[Optional()])
 
@@ -88,6 +87,7 @@ class RegistrationForm(FlaskForm):
             self.mobile.data = user.mobile
             self.access.data = user.access
             self.b2b_user.data = user.ref if user.ref else ''
+
     """def __init__(self, *args, **kwargs):
         super(RegistrationForm, self).__init__(*args, **kwargs)
 
@@ -97,6 +97,7 @@ class RegistrationForm(FlaskForm):
 
         # Add "None" as the default option
         self.b2b_user.choices = [('', '')] + [(user.user_token, user.username) for user in b2b_users]"""
+
     # Custom validation methods for uniqueness
     def validate_username(self, username):
         if Users.query.filter_by(username=username.data).first():
@@ -115,7 +116,6 @@ class RegistrationForm(FlaskForm):
         if len(mobile_data) != 10 or not mobile_data.isdigit():
             raise ValidationError('Mobile number must be exactly 10 digits.')
 
-
     def validate_password(self, password):
         password_data = password.data
         if len(password_data) < 6:
@@ -126,6 +126,7 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Password must contain at least one number.')
         if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password_data):
             raise ValidationError('Password must contain at least one special character.')
+
 
 class EditForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
@@ -154,6 +155,7 @@ class EditForm(FlaskForm):
             self.mobile.data = user.mobile
             self.access.data = user.access
             self.b2b_user.data = user.ref if user.ref else ''
+
     """def __init__(self, *args, **kwargs):
         super(RegistrationForm, self).__init__(*args, **kwargs)
 
@@ -163,8 +165,8 @@ class EditForm(FlaskForm):
 
         # Add "None" as the default option
         self.b2b_user.choices = [('', '')] + [(user.user_token, user.username) for user in b2b_users]"""
-    # Custom validation methods for uniqueness
 
+    # Custom validation methods for uniqueness
 
     def validate_mobile(self, mobile):
         mobile_data = mobile.data
@@ -173,7 +175,6 @@ class EditForm(FlaskForm):
         # Check for exactly 10 digits
         if len(mobile_data) != 10 or not mobile_data.isdigit():
             raise ValidationError('Mobile number must be exactly 10 digits.')
-
 
     def validate_password(self, password):
         password_data = password.data
@@ -202,6 +203,7 @@ class PasswordForm(FlaskForm):
         if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password_data):
             raise ValidationError('Password must contain at least one special character.')
 
+
 class UserDetailsForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
@@ -210,33 +212,40 @@ class UserDetailsForm(FlaskForm):
                          coerce=int, validators=[DataRequired()])
     submit = SubmitField('Update Details')
 
+
 class CreateUserForm(FlaskForm):
     username = StringField('Username', validators=[
         DataRequired(),
         Length(max=10, message="Username must be less than 10 characters"),
-        Regexp('^[a-z]+$', message="Username can only contain lowercase letters (a-z) with no numbers or special characters.")
+        Regexp('^[a-z]+$',
+               message="Username can only contain lowercase letters (a-z) with no numbers or special characters.")
     ])
     password = PasswordField('Password', validators=[DataRequired()])
+
 
 class AssignPermissionForm(FlaskForm):
     role_id = SelectField('Role', coerce=int, validators=[DataRequired()])
     permission_id = SelectField('Permission', coerce=int, validators=[DataRequired()])
     submit = SubmitField('Assign Permission')
 
+
 class RoleForm(FlaskForm):
     name = StringField('Role Name', validators=[DataRequired()])
     submit = SubmitField('Create Role')
 
+
 # Form to create a new permission
 class PermissionForm(FlaskForm):
-    names= StringField('Permission Name', validators=[DataRequired()])
+    names = StringField('Permission Name', validators=[DataRequired()])
     submit = SubmitField('Create Permission')
+
 
 # Form to assign a role to a user
 class AssignRoleForm(FlaskForm):
     user_id = SelectField('User', coerce=int, validators=[DataRequired()])
     role_id = SelectField('Role', coerce=int, validators=[DataRequired()])
     submit = SubmitField('Assign Role')
+
 
 # Admin forms start from here
 class DoctorForm(FlaskForm):
@@ -251,9 +260,12 @@ class DoctorForm(FlaskForm):
 
     def __init__(self, *args, **kwargs):
         super(DoctorForm, self).__init__(*args, **kwargs)
-        self.department_id.choices = [(dept.id, dept.category) for dept in Department.query.all()]  # ✅ Populate departments correctly
+        self.department_id.choices = [(dept.id, dept.category) for dept in
+                                      Department.query.all()]  # ✅ Populate departments correctly
+
 
 class DoctorMetadataForm(FlaskForm):
+    main_title = StringField('Main Title', validators=[DataRequired()])
     meta_description = StringField('Meta Description', validators=[DataRequired()])
     meta_keywords = StringField('Meta Keywords', validators=[DataRequired()])
     og_title = StringField('OG Title', validators=[DataRequired()])
@@ -271,11 +283,13 @@ class DepartmentForm(FlaskForm):
     submit = SubmitField('Save')
     edit = SubmitField('Edit')
 
+
 class TestimonialForm(FlaskForm):
     patient_name = StringField('Patient Name', validators=[DataRequired()])
     feedback = TextAreaField('Feedback', validators=[DataRequired(), Length(min=10, max=500)])
     rating = IntegerField('Rating (1-5)', validators=[DataRequired(), NumberRange(min=1, max=5)])
     submit = SubmitField('Submit')
+
 
 class AppointmentForm(FlaskForm):
     department_id = SelectField('Department', coerce=int, validators=[DataRequired()])
@@ -287,6 +301,7 @@ class AppointmentForm(FlaskForm):
     patient_phone = StringField('Patient Phone', validators=[DataRequired()])
     message = StringField('Message')
     submit = SubmitField('Book Appointment')
+
 
 class CashlessForm(FlaskForm):
     company_name = StringField('Cashless Name', validators=[DataRequired()])

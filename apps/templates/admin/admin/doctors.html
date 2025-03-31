@@ -146,6 +146,7 @@
                         data-bs-target="#metadataModal"
                         onclick='loadMetadata({
             "doctor_id": "{{ doctor.id }}",
+            "main_title": "{{ doctor.main_title}}",
             "meta_description": "{{ doctor.meta_description}}",
                 "meta_keywords": "{{ doctor.meta_keywords }}",
                 "og_title": "{{ doctor.og_title }}",
@@ -154,7 +155,7 @@
                 "twitter_description": "{{ doctor.twitter_description }}",
                 "canonical_url": "{{ doctor.canonical_url }}"
                 })'>
-                Meta
+                    Meta
                 </button>
 
 </div>
@@ -262,6 +263,12 @@
                 </div>
 
                 <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="main_title">Title:</label>
+                        <input type="text" class="form-control" id="main_title" name="main_title">
+                    </div>
+
                     <div class="form-group">
                         <label for="meta_description">Meta Description:</label>
                         <input type="text" class="form-control" id="meta_description" name="meta_description">
@@ -551,6 +558,7 @@ function checkPasswordStrength() {
 <script>
     function loadMetadata(data) {
         document.getElementById('metadataDoctorId').value = data.doctor_id || '';
+        document.getElementById('main_title').value = data.main_title || '';
         document.getElementById('meta_description').value = data.meta_description || '';
         document.getElementById('meta_keywords').value = data.meta_keywords || '';
         document.getElementById('og_title').value = data.og_title || '';
@@ -558,8 +566,6 @@ function checkPasswordStrength() {
         document.getElementById('twitter_title').value = data.twitter_title || '';
         document.getElementById('twitter_description').value = data.twitter_description || '';
         document.getElementById('canonical_url').value = data.canonical_url || '';
-        console.log("Doctor ID:", data.doctor_id);
-
     }
 </script>
 <script>
