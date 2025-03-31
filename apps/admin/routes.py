@@ -709,7 +709,7 @@ def update_metadata(doctor_id):
         return redirect(url_for('admin_blueprint.doctors'))
 
     if metadata:
-        metadata.mian_title = form.main_title.data
+        metadata.main_title = form.main_title.data
         metadata.meta_description = form.meta_description.data
         metadata.meta_keywords = form.meta_keywords.data
         metadata.og_title = form.og_title.data
