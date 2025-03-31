@@ -250,6 +250,7 @@ class DoctorMetadata(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), nullable=False)
+    main_title = db.Column(db.Text, nullable=True)
     meta_description = db.Column(db.Text, nullable=True)
     meta_keywords = db.Column(db.Text, nullable=True)
     og_title = db.Column(db.Text, nullable=True)

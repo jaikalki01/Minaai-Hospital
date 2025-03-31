@@ -461,6 +461,9 @@ def doctor_profile(token):
     )
 
     metadata = DoctorMetadata.query.filter_by(doctor_id=doctor.id).first() or {
+        "main_title": (
+            "Minaai Multispecialty Hospital"
+        ),
         "meta_description": (
             "Meet the experienced and highly qualified doctors at Minaai Hospital "
             "who provide exceptional patient care."

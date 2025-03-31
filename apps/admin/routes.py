@@ -694,8 +694,6 @@ def update_metadata(doctor_id):
     metadata = DoctorMetadata.query.filter_by(doctor_id=doctor_id).first()
 
     doctor_id = request.form.get('doctor_id')
-    print(f"Doctor ID from form: {doctor_id}")  # Debugging log
-
     if not doctor_id or not doctor_id.isdigit():
         flash('Doctor ID is missing or invalid!', 'danger')
         return redirect(url_for('admin_blueprint.doctors'))
@@ -711,6 +709,7 @@ def update_metadata(doctor_id):
         return redirect(url_for('admin_blueprint.doctors'))
 
     if metadata:
+        metadata.mian_title = form.main_title.data
         metadata.meta_description = form.meta_description.data
         metadata.meta_keywords = form.meta_keywords.data
         metadata.og_title = form.og_title.data
@@ -722,6 +721,7 @@ def update_metadata(doctor_id):
     else:
         metadata = DoctorMetadata(
             doctor_id=doctor_id,
+            main_title=form.main_title.data,
             meta_description=form.meta_description.data,
             meta_keywords=form.meta_keywords.data,
             og_title=form.og_title.data,
