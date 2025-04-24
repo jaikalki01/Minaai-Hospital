@@ -152,6 +152,27 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
         border-color: rgba(0, 163, 200, 0.6);
         /* Slightly darker on hover */
     }
+
+    .testimonial-button{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+      background-color: #ffffff;
+  color: #00a3c8; /* nice deep blue */
+  border: 2px solid #00a3c8;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px ;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .testimonial-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* optional, if vertical centering needed */
+}
 </style>
 {% endblock stylesheets %}
 
@@ -305,10 +326,10 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        role="tab" aria-controls="tab-1"
                                        aria-selected="true">
                                         <img
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/general-medicine.png"
-                                            alt="General Medicine"
-                                          
-                                            loading="lazy" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/general-medicine.png"
+                                                alt="General Medicine"
+
+                                                loading="lazy"/>
 
                                         General Medicine
                                     </a>
@@ -323,8 +344,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        aria-selected="false">
                                         <img
 
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/pediatric.png"
-                                            alt="Pediatrics" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/pediatric.png"
+                                                alt="Pediatrics"/>
                                         Pediatrics
                                     </a>
                                 </li>
@@ -337,8 +358,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        aria-controls="tab-3"
                                        aria-selected="false">
                                         <img
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/hematology.png"
-                                            alt="Hematology" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/hematology.png"
+                                                alt="Hematology"/>
 
                                         Hematology
                                     </a>
@@ -354,8 +375,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                         <img
 
 
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/orthopedics.png"
-                                            alt="Orthopedics" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/orthopedics.png"
+                                                alt="Orthopedics"/>
                                         Orthopedics
                                     </a>
                                 </li>
@@ -369,8 +390,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        aria-selected="false">
                                         <img
 
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/gynecology.png"
-                                            alt="Gynecology" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/gynecology.png"
+                                                alt="Gynecology"/>
                                         Gynecology
                                     </a>
                                 </li>
@@ -384,8 +405,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        aria-selected="false">
                                         <img
 
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/emergency-care.png"
-                                            alt="Emergency Care" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/emergency-care.png"
+                                                alt="Emergency Care"/>
 
                                         Emergency Care
                                     </a>
@@ -400,8 +421,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                        aria-selected="false">
                                         <img
 
-                                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/cardiology.png"
-                                            alt="Cardiology" />
+                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/icon-img/cardiology.png"
+                                                alt="Cardiology"/>
 
                                         Cardiology
                                     </a>
@@ -430,19 +451,19 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
 												object-position: 22% 100%;color: #f5f0ea;
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181859.jpg"
-                                                alt="In-hospital medical store providing emergency medicines at Minaai Hospital, Mira Bhayandar.">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250212181859.jpg"
+                                                 alt="In-hospital medical store providing emergency medicines at Minaai Hospital, Mira Bhayandar.">
                                         </div>
                                     </div>
 
                                     <!-- TAB-1 TEXT -->
-                                     <!-- TAB-1 TEXT -->
+                                    <!-- TAB-1 TEXT -->
                                     <div class="col-lg-6">
                                         <div class="txt-block pc-30">
 
                                             <!-- Title -->
                                             <h3
-                                                class="h3-md steelblue-color">General
+                                                    class="h3-md steelblue-color">General
                                                 Medicine</h3>
 
                                             <!-- Text -->
@@ -461,7 +482,7 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                                 every patient.</p>
                                             <!-- Button -->
                                             <a href="all-services.html"
-                                                class="btn btn-blue blue-hover">View
+                                               class="btn btn-blue blue-hover">View
                                                 More
                                                 Details</a>
 
@@ -487,8 +508,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
 												color: #f5f0ea;border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
 
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg"
-                                                alt="Fully equipped modular OT with infection control measures at Minaai Hospital, Mira Bhayandar.">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/neonatal-intensive-care-unit-mini.jpg"
+                                                 alt="Fully equipped modular OT with infection control measures at Minaai Hospital, Mira Bhayandar.">
 
                                         </div>
                                     </div>
@@ -597,8 +618,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
 												border-radius: 10px;
 												box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2),-10px -10px 20px rgba(0, 0, 0, 0.2);"
 
-                                                src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/Orthopedics.jpeg"
-                                                alt="Orthopedics">
+                                                 src="{{ config.JAIKALKI_ROOT }}/assets_minaai/images/minaai-layout/Orthopedics.jpeg"
+                                                 alt="Orthopedics">
 
                                         </div>
                                     </div>
@@ -942,9 +963,9 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                     class="col-lg-6 d-flex justify-content-center align-items-center py-4">
                 <img
 
-                    src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
-                    alt="Dr Dinesh Gangvani"
-                    class="img-fluid w-60" />
+                        src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/dr-img.jpg"
+                        alt="Dr Dinesh Gangvani"
+                        class="img-fluid w-60"/>
 
             </div>
 
@@ -1068,8 +1089,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                         </div>
                         <img style="border-radius:10px" class="img-fluid"
 
-                            src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png"
-                            alt="Operation theater with anesthesia and life-support systems at Minaai Multispecialty Hospital.">
+                             src="{{ config.JAIKALKI_ROOT }}/assets_minaai/videos/Screenshot.png"
+                             alt="Operation theater with anesthesia and life-support systems at Minaai Multispecialty Hospital.">
 
                     </a>
 
@@ -1117,53 +1138,58 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                     {% endfor %}
                 </div>
             </div>
+            <div class="testimonial-btn-wrapper">
+               <a class="testimonial-button" target="_blank" href="https://g.page/r/CSDwZCAqVkMOEAE/review">View All Reviews</a>
+            </div>
+
+
         </div>
     </div>
 </section>
 
 
-  <!-- DOCTORS-1
+<!-- DOCTORS-1
 ============================================= -->
-    <section id="medical-team" class="py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 offset-lg-1 section-title text-center">
-                    <h3 class="h3-md steelblue-color">Our Expert Medical
-                        Team</h3>
-                    <p>At Minaai Multispeciality Hospital, our team of highly
-                        qualified doctors is dedicated to providing
-                        advanced healthcare solutions with personalized patient
-                        care.</p>
-                </div>
+<section id="medical-team" class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1 section-title text-center">
+                <h3 class="h3-md steelblue-color">Our Expert Medical
+                    Team</h3>
+                <p>At Minaai Multispeciality Hospital, our team of highly
+                    qualified doctors is dedicated to providing
+                    advanced healthcare solutions with personalized patient
+                    care.</p>
             </div>
+        </div>
 
-            <div class="row text-center g-0">
-                {% for doctor in top_doctors %}
-                <div
+        <div class="row text-center g-0">
+            {% for doctor in top_doctors %}
+            <div
                     class="col-lg-3 col-md-6 col-sm-12 d-flex justify-content-center">
-                    <div class="card fixed-doctor-card shadow-sm border-0">
-                        <div class="card-body text-center">
-                            <img src="{{ doctor.image_url }}"
-                                alt="{{ doctor.name }}at Minaai Multispecialty Hospital, consulting a patient in Mira Bhayandar.s"
-                                class="img-fluid fixed-doctor-img1">
-                            <h5 class="card-title text-dark">{{ doctor.name
-                                }}</h5>
-                            <p class="text-muted">{{ doctor.speciality }}</p>
-                            <a href="{{ doctor.profile_link }}"
-                                class="btn btn-blue blue-hover">View Profile</a>
-                        </div>
+                <div class="card fixed-doctor-card shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <img src="{{ doctor.image_url }}"
+                             alt="{{ doctor.name }}at Minaai Multispecialty Hospital, consulting a patient in Mira Bhayandar.s"
+                             class="img-fluid fixed-doctor-img1">
+                        <h5 class="card-title text-dark">{{ doctor.name
+                            }}</h5>
+                        <p class="text-muted">{{ doctor.speciality }}</p>
+                        <a href="{{ doctor.profile_link }}"
+                           class="btn btn-blue blue-hover">View Profile</a>
                     </div>
                 </div>
-                {% endfor %}
             </div>
+            {% endfor %}
         </div>
-        <div style="margin:auto; margin-top:10px" class="col-md-12 text-center">
-            <div class=" ">
-                <a href="doctors_list" class="btn btn-blue blue-hover">Meet All
-                    Doctors</a>
-            </div>
+    </div>
+    <div style="margin:auto; margin-top:10px" class="col-md-12 text-center">
+        <div class=" ">
+            <a href="doctors_list" class="btn btn-blue blue-hover">Meet All
+                Doctors</a>
         </div>
-    </section>
+    </div>
+</section>
 
 <section class="bg-blue info-section division">
 
@@ -1201,7 +1227,6 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                         <a href="doctors_list"
                            class="btn btn-tra-white blue-hover mt-25">View
                             Our Doctors</a>
-
 
 
                     </div>
