@@ -1,0 +1,90 @@
+{% extends "layouts/minaai_layout.html" %}
+
+
+{% block meta %}
+<!--    <meta name="description" content="Explore blogs by Pramod Patil, Vice President of Mira Bhayandar, covering political insights, social initiatives, and community development.">-->
+<!--    <meta name="keywords" content="Pramod Patil Blogs, Mira Bhayandar Politics, Political News Mira Road, Social Work Updates, Community Development Mira Bhayandar, Local Leader Blogs, Jansevak Pramod Patil">-->
+
+<!--    &lt;!&ndash; Open Graph Meta Tags &ndash;&gt;-->
+<!--    <meta property="og:title" content="Pramod Patil's Blogs - Political & Social Insights">-->
+<!--    <meta property="og:description" content="Read blogs by Pramod Patil about the latest political developments, campaigns, and social work in Mira Bhayandar.">-->
+<!--    <meta property="og:image" content="{{ url_for('static', filename='assets_jaikalki/assets_pramod_patil/images/blogs-banner.jpg', _external=True) }}">-->
+<!--    <meta property="og:url" content="https://jansevakpramodpatil.in/blogs">-->
+
+<!--    &lt;!&ndash; Twitter Meta Tags &ndash;&gt;-->
+<!--    <meta name="twitter:title" content="Pramod Patil's Blogs - Stay Updated">-->
+<!--    <meta name="twitter:description" content="Get insights into Mira Bhayandar's political landscape and community projects from Pramod Patil.">-->
+<!--    <meta name="twitter:image" content="{{ url_for('static', filename='assets_jaikalki/assets_pramod_patil/images/blogs-banner.jpg', _external=True) }}">-->
+
+<!--    &lt;!&ndash; Canonical URL (Specific to Blogs Page) &ndash;&gt;-->
+<!--    <link rel="canonical" href="https://jansevakpramodpatil.in/blogs">-->
+{% endblock %}
+
+<!--{% block title %} Blogs | Pramod Patil - Political & Social Insights {% endblock %}-->
+
+
+{% block stylesheets %}{% endblock stylesheets %}
+
+
+{% block content %}
+<!-- BREADCRUMB
+			============================================= -->
+<div id="breadcrumb" class="division">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class=" breadcrumb-holder">
+
+                    <!-- Breadcrumb Nav -->
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Blogs</li>
+                        </ol>
+                    </nav>
+
+                    <!-- Title -->
+                    <h4 class="h4-sm steelblue-color">Blogs</h4>
+
+                </div>
+            </div>
+        </div>  <!-- End row -->
+    </div>    <!-- End container -->
+</div>    <!-- END BREADCRUMB -->
+
+    <!-- Page Blog Start -->
+<div class="page-blog py-5">
+    <div class="container">
+        <div class="row g-4">  <!-- g-4 adds spacing -->
+            {% for blog in blogs %}
+            <div class="col-lg-4 col-md-6 d-flex"> <!-- d-flex ensures equal height cards -->
+                <div class="card h-100 shadow-sm">
+                    <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}">
+                        <img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/blogs/' ~ blog.banner_image) }}"
+                             class="card-img-top" alt="{{ blog.title }}">
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">
+                            <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}">
+                                {{ blog.title }}
+                            </a>
+                        </h5>
+                        <p class="card-text flex-grow-1">{{ blog.content[:100] | safe }}...</p>
+                        <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}" class="btn nl-simple appointment-btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- Page Blog End -->
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+
+{% endblock javascripts %}

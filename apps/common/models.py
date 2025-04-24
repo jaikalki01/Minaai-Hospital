@@ -15,6 +15,7 @@ from sqlalchemy import text
 from apps.common.util import hash_pass, hash_pin, verify_pin
 from pytz import timezone
 from datetime import datetime
+from slugify import slugify  # Install with: pip install python-slugify
 
 local_tz = timezone('Asia/Kolkata')  # replace with your local timezone
 time_now = datetime.now(local_tz)
@@ -366,6 +367,19 @@ class Appointment(db.Model):
     department = db.relationship('Department', back_populates="appointments")  # Fixed ✅
     doctors = db.relationship('Doctors_profiles', back_populates="appointment", lazy=True)
     user = db.relationship('Users', back_populates='appointment')
+
+class Blog(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(150), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    banner_image = db.Column(db.String(200), nullable=False)
+    normal_image = db.Column(db.String(200), nullable=False)
+    slug = db.Column(db.String(200), unique=True, nullable=False)  # New column
+
+ # Automatically generate a slug when a new blog is created
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.slug = slugify(self.title)
 
 
 @login_manager.user_loader

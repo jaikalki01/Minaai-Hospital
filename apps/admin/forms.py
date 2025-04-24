@@ -4,7 +4,7 @@ from wtforms.fields.simple import TextAreaField, BooleanField, HiddenField
 from wtforms.validators import DataRequired, Length, ValidationError, NumberRange, InputRequired, Regexp, URL
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SelectField, SubmitField, DateField, FloatField
+from wtforms import StringField, PasswordField, SelectField, SubmitField, DateField, FloatField,FileField
 from wtforms.validators import DataRequired, Email, ValidationError
 from apps.common.models import *  # Your User model
 import uuid
@@ -308,3 +308,10 @@ class CashlessForm(FlaskForm):
     links = StringField('links', validators=[DataRequired()])
     description = TextAreaField('Description')
     submit = SubmitField('Submit')
+
+class BlogForm(FlaskForm):
+    title = StringField('Title', validators=[DataRequired()])
+    content = TextAreaField('Content', validators=[DataRequired()])
+    banner_image = FileField('Banner Image', validators=[Optional()])
+    normal_image = FileField('Normal Image', validators=[Optional()])
+    submit = SubmitField('Upload Blog')

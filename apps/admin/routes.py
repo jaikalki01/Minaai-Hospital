@@ -1439,3 +1439,154 @@ def upload_cashless_image():
     return redirect(request.referrer)  # Redirect back to the previous page
 
 
+
+#blogs
+@blueprint.route('/upload-blog', methods=['GET', 'POST'])
+@login_required
+def upload_blog():
+    form = BlogForm()
+    if form.validate_on_submit():
+        UPLOAD_FOLDER = os.path.join(current_app.root_path, 'static', 'assets_jaikalki', 'assets_minaai',"images",
+                                     'uploads', 'blogs')
+
+        new_blog = Blog(
+            title=form.title.data,
+            content=form.content.data,
+            banner_image='temp_banner',
+            normal_image='temp_normal'
+        )
+        db.session.add(new_blog)
+        db.session.commit()
+
+        blog_id = new_blog.id
+        os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+        # File Handling
+        banner_image = form.banner_image.data
+        normal_image = form.normal_image.data
+
+        if banner_image and allowed_file(banner_image.filename):
+            banner_ext = banner_image.filename.rsplit('.', 1)[1].lower()
+            banner_filename = f'banner_{blog_id}.{banner_ext}'
+            banner_image.save(os.path.join(UPLOAD_FOLDER, banner_filename))
+            new_blog.banner_image = banner_filename
+
+        if normal_image and allowed_file(normal_image.filename):
+            normal_ext = normal_image.filename.rsplit('.', 1)[1].lower()
+            normal_filename = f'normal_{blog_id}.{normal_ext}'
+            normal_image.save(os.path.join(UPLOAD_FOLDER, normal_filename))
+            new_blog.normal_image = normal_filename
+
+        db.session.commit()
+
+        flash('Blog uploaded successfully!', 'success')
+        return redirect(url_for('admin_blueprint.upload_blog'))
+
+    blogs = Blog.query.all()
+
+    return render_template('admin/admin/upload_blog.html', form=form, ckeditor=True, blogs=blogs)
+
+@blueprint.route('/edit-blog/<int:blog_id>', methods=['GET', 'POST'])
+@login_required
+def edit_blog(blog_id):
+    blog = Blog.query.get_or_404(blog_id)
+    form = BlogForm(obj=blog)
+
+    if form.validate_on_submit():
+        blog.title = form.title.data
+        blog.content = form.content.data
+
+        # Remove banner image if checkbox is selected
+        if 'remove_banner' in request.form and blog.banner_image:
+            os.remove(os.path.join(
+                current_app.root_path,
+                'static',
+                'assets_jaikalki',
+                'assets_minaai',
+                'images',
+                'uploads',
+                'blogs',
+                blog.banner_image
+            ))
+            blog.banner_image = "None"
+
+        # Remove normal image if checkbox is selected
+        if 'remove_normal' in request.form and blog.normal_image:
+            os.remove(os.path.join(
+                current_app.root_path,
+                'static',
+                'assets_jaikalki',
+                'assets_minaai',
+                'images',
+                'uploads',
+                'blogs',
+                blog.normal_image
+            ))
+            blog.normal_image = "None"
+
+        # Handle new image uploads
+        if form.banner_image.data:
+            banner_image = form.banner_image.data
+            banner_ext = banner_image.filename.rsplit('.', 1)[1].lower()
+            banner_filename = f'banner_{blog.id}.{banner_ext}'
+            banner_path = os.path.join(
+                current_app.root_path,
+                'static',
+                'assets_jaikalki',
+                'assets_minaai',
+                'images',
+                'uploads',
+                'blogs',
+                banner_filename
+            )
+            banner_image.save(banner_path)
+            blog.banner_image = banner_filename
+
+        if form.normal_image.data:
+            normal_image = form.normal_image.data
+            normal_ext = normal_image.filename.rsplit('.', 1)[1].lower()
+            normal_filename = f'normal_{blog.id}.{normal_ext}'
+            normal_path = os.path.join(
+                current_app.root_path,
+                'static',
+                'assets_jaikalki',
+                'assets_minaai',
+                'images',
+                'uploads',
+                'blogs',
+                normal_filename
+            )
+            normal_image.save(normal_path)
+            blog.normal_image = normal_filename
+
+        db.session.commit()
+        flash('Blog updated successfully!', 'success')
+        return redirect(url_for('admin_blueprint.upload_blog'))
+
+    return render_template('admin/admin/edit_blog.html', form=form, blog=blog)
+
+
+@blueprint.route('/delete-blog/<int:blog_id>', methods=['POST'])
+@login_required
+def delete_blog(blog_id):
+    blog = Blog.query.get_or_404(blog_id)
+
+    # Remove images from the uploads folder
+    UPLOAD_FOLDER = os.path.join(current_app.root_path, 'static', 'assets_jaikalki', 'assets_minaai', "images",
+                                 'uploads', 'blogs')
+    if blog.banner_image:
+        banner_path = os.path.join(UPLOAD_FOLDER, blog.banner_image)
+        if os.path.exists(banner_path):
+            os.remove(banner_path)
+
+    if blog.normal_image:
+        normal_path = os.path.join(UPLOAD_FOLDER, blog.normal_image)
+        if os.path.exists(normal_path):
+            os.remove(normal_path)
+
+    # Delete the blog from the database
+    db.session.delete(blog)
+    db.session.commit()
+
+    flash('Blog deleted successfully!', 'success')
+    return redirect(url_for('admin_blueprint.upload_blog'))
