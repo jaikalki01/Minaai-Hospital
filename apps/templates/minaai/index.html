@@ -173,6 +173,14 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
   justify-content: center;
   align-items: center; /* optional, if vertical centering needed */
 }
+
+    .testimonial-feedback1{
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+    }
 </style>
 {% endblock stylesheets %}
 
@@ -1125,7 +1133,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                                 </div>
 
                                 <h5 class="card-title fw-bold text-dark">{{ testimonial.patient_name }}</h5>
-                                <p class="card-text text-muted fst-italic">"{{ testimonial.feedback }}"</p>
+                                <p class="card-text text-muted fst-italic testimonial-feedback1">"{{
+                                    testimonial.feedback }}"</p>
                                 <p class="rating text-warning">
                                     {% for _ in range(testimonial.rating) %}
                                     <i class="fas fa-star"></i>
@@ -1139,7 +1148,8 @@ Minaai Multispecialty Hospital - Best Healthcare in Bhayandar
                 </div>
             </div>
             <div class="testimonial-btn-wrapper">
-               <a class="testimonial-button" target="_blank" href="https://g.page/r/CSDwZCAqVkMOEAE/review">View All Reviews</a>
+                <a class="testimonial-button" target="_blank" href="https://g.page/r/CSDwZCAqVkMOEAE/review">View All
+                    Reviews</a>
             </div>
 
 
