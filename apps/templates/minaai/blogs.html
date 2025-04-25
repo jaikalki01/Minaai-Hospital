@@ -69,7 +69,7 @@
                                 {{ blog.title }}
                             </a>
                         </h5>
-                        <p class="card-text flex-grow-1">{{ blog.content[:100] | safe }}...</p>
+                        <p class="card-text flex-grow-1">{{ blog.content1[:100] | safe }}...</p>
                         <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}" class="btn nl-simple appointment-btn">Read More</a>
                     </div>
                 </div>

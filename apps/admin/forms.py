@@ -311,7 +311,12 @@ class CashlessForm(FlaskForm):
 
 class BlogForm(FlaskForm):
     title = StringField('Title', validators=[DataRequired()])
-    content = TextAreaField('Content', validators=[DataRequired()])
     banner_image = FileField('Banner Image', validators=[Optional()])
-    normal_image = FileField('Normal Image', validators=[Optional()])
+    content1 = TextAreaField('Content', validators=[DataRequired()])
+    normal_image1 = FileField('Normal Image', validators=[Optional()])
+    content2 = TextAreaField('Content', validators=[DataRequired()])
+    normal_image2 = FileField('Normal Image', validators=[Optional()])
+    content3 = TextAreaField('Content', validators=[DataRequired()])
+    normal_image3 = FileField('Normal Image', validators=[Optional()])
+    content4 = TextAreaField('Content', validators=[DataRequired()])
     submit = SubmitField('Upload Blog')
