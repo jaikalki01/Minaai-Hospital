@@ -15,6 +15,7 @@ from sqlalchemy import text
 from apps.common.util import hash_pass, hash_pin, verify_pin
 from pytz import timezone
 from datetime import datetime
+from slugify import slugify  # Install with: pip install python-slugify
 
 local_tz = timezone('Asia/Kolkata')  # replace with your local timezone
 time_now = datetime.now(local_tz)
@@ -25,31 +26,27 @@ ACCESS = {
 
     'admin': 2,
 
-
-
-
 }
 
 user_roles = db.Table('user_roles',
-    db.Column('user_id', db.Integer, db.ForeignKey('Users.id'), primary_key=True),
-    db.Column('role_id', db.Integer, db.ForeignKey('roles.id'), primary_key=True)
-)
+                      db.Column('user_id', db.Integer, db.ForeignKey('Users.id'), primary_key=True),
+                      db.Column('role_id', db.Integer, db.ForeignKey('roles.id'), primary_key=True)
+                      )
 
 # Association Table for Roles and Permissions (Defined First)
 role_permissions = db.Table('role_permissions',
-    db.Column('role_id', db.Integer, db.ForeignKey('roles.id'), primary_key=True),
-    db.Column('permission_id', db.Integer, db.ForeignKey('permissions.id'), primary_key=True)
-)
+                            db.Column('role_id', db.Integer, db.ForeignKey('roles.id'), primary_key=True),
+                            db.Column('permission_id', db.Integer, db.ForeignKey('permissions.id'), primary_key=True)
+                            )
 
 
 class Users(db.Model, UserMixin):
-
     __tablename__ = 'Users'
 
-    id            = db.Column(db.Integer, primary_key=True)
-    username      = db.Column(db.String(64), unique=True)
-    email         = db.Column(db.String(64), unique=True)
-    password      = db.Column(db.LargeBinary)
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(64), unique=True)
+    email = db.Column(db.String(64), unique=True)
+    password = db.Column(db.LargeBinary)
     mobile = db.Column(db.String(10), nullable=False)
     access = db.Column(db.Integer, nullable=False)
     create_on = db.Column(db.DateTime(), nullable=False, default=datetime.now(local_tz))
@@ -57,25 +54,25 @@ class Users(db.Model, UserMixin):
     session_token = db.Column(db.String(250), index=True)
     lock_status = db.Column(db.Boolean, default=True)  # True = Locked, False = Unlocked
     ref = db.Column(db.String(250))
-    oauth_github  = db.Column(db.String(100), nullable=True)
+    oauth_github = db.Column(db.String(100), nullable=True)
     pins = db.relationship('UserPin', backref='user', lazy=True)
     kyc_docs = db.relationship("UserKycDocs", backref="user", lazy=True)
     user_contact = db.relationship("UserContact", uselist=False, backref="user")
-    #roles = db.relationship('Role', secondary=user_roles, backref=db.backref('users', lazy='dynamic'))
-    #new_expanse = db.relationship("Expense", backref="user", lazy=True)
-    #roles = db.relationship('Role', secondary=user_roles, backref='users')  # Kept backref only here
+    # roles = db.relationship('Role', secondary=user_roles, backref=db.backref('users', lazy='dynamic'))
+    # new_expanse = db.relationship("Expense", backref="user", lazy=True)
+    # roles = db.relationship('Role', secondary=user_roles, backref='users')  # Kept backref only here
     roles = db.relationship('Role', secondary=user_roles, lazy='dynamic', overlaps="users")
     user_doctors = db.relationship("Doctors_profiles", back_populates='user', lazy=True)
     cashless = db.relationship("Cashless", backref="users", lazy=True)
     testimonials = db.relationship("Testimonial", backref="users", lazy=True)
     appointment = db.relationship("Appointment", back_populates="user", lazy=True)
-    #new_phonebook = db.relationship("Phonebook", backref="user_phonebook", lazy=True)
+
+    # new_phonebook = db.relationship("Phonebook", backref="user_phonebook", lazy=True)
     def is_super_admin(self):
-            return self.access == ACCESS['super_admin']
+        return self.access == ACCESS['super_admin']
 
     def is_admin(self):
         return self.access == ACCESS['admin']
-
 
     def allowed(self, access_level):
         return self.access >= access_level
@@ -124,9 +121,9 @@ class Role(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), unique=True, nullable=False)
     permissions = db.relationship('Permission', secondary=role_permissions, backref=db.backref('roles', lazy='dynamic'))
-    #users = db.relationship('Users', secondary=user_roles, backref=db.backref('roles', lazy='dynamic'))
-    #users = db.relationship('Users', secondary=user_roles, lazy='dynamic')  # Removed duplicate backref
-    #permissions = db.relationship('Permission', secondary=role_permissions, lazy='dynamic')
+    # users = db.relationship('Users', secondary=user_roles, backref=db.backref('roles', lazy='dynamic'))
+    # users = db.relationship('Users', secondary=user_roles, lazy='dynamic')  # Removed duplicate backref
+    # permissions = db.relationship('Permission', secondary=role_permissions, lazy='dynamic')
     users = db.relationship('Users', secondary=user_roles, lazy='dynamic', overlaps="roles")
 
     def __repr__(self):
@@ -141,6 +138,7 @@ class Permission(db.Model):
 
     def __repr__(self):
         return f"<Permission {self.name}>"
+
 
 class UserContact(db.Model):
     """Personal Details"""
@@ -166,6 +164,7 @@ class UserContact(db.Model):
     b_markup = db.Column(db.Float, nullable=False, default=0.5)  # Default markup for 'b'
     c_markup_payout = db.Column(db.Float, nullable=False, default=0.5)  # Default markup for 'c'
     b_markup_payout = db.Column(db.Float, nullable=False, default=0.5)  # Default markup for 'b'
+
 
 class CallbackRequest(db.Model):
     __tablename__ = 'CallbackRequest'
@@ -197,6 +196,8 @@ class UserKycDocs(db.Model):
 
     def __repr__(self):
         return f"<KYC {self.kyc_name}: {self.kyc_value}>"
+
+
 class UserPin(db.Model):
     """Pin model to store hashed user pins and their status."""
     __tablename__ = 'user_pin'
@@ -214,6 +215,8 @@ class UserPin(db.Model):
 
     def __repr__(self):
         return f"<UserPin {self.id} for User {self.user_id}>"
+
+
 class OAuth(OAuthConsumerMixin, db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("Users.id", ondelete="cascade"), nullable=False)
     user = db.relationship(Users)
@@ -245,6 +248,7 @@ class Doctors_profiles(db.Model):
     image = db.relationship('DoctorImage', back_populates='doctor', uselist=False, cascade="all, delete")
     meta_info = db.relationship('DoctorMetadata', back_populates='doctor', uselist=False, cascade="all, delete")
 
+
 class DoctorMetadata(db.Model):
     __tablename__ = 'doctor_metadata'
 
@@ -266,11 +270,13 @@ class DoctorMetadata(db.Model):
 class DoctorImage(db.Model):
     __tablename__ = 'doctor_image'
 
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), unique=True, nullable=False,primary_key=True)
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctors_profiles.id'), unique=True, nullable=False,
+                          primary_key=True)
     image_url = db.Column(db.String(255), nullable=False)
 
     # One-to-one relationship with Doctors_profiles
     doctor = db.relationship('Doctors_profiles', back_populates='image')
+
 
 # Department table
 class Department(db.Model):
@@ -281,7 +287,6 @@ class Department(db.Model):
     description = db.Column(db.Text, nullable=True)
     token = db.Column(db.String(64), unique=True, nullable=False, default=lambda: secrets.token_hex(16))
 
-
     # Relationship with doctors
     doctors = db.relationship('Doctors_profiles', back_populates='department', lazy=True)
 
@@ -290,14 +295,17 @@ class Department(db.Model):
 
     image = db.relationship('DepartmentImage', back_populates='department', uselist=False, cascade="all, delete")
 
+
 class DepartmentImage(db.Model):
     __tablename__ = 'department_image'
 
-    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), unique=True, nullable=False,primary_key=True)
+    department_id = db.Column(db.Integer, db.ForeignKey('department.id'), unique=True, nullable=False, primary_key=True)
     image_url = db.Column(db.String(255), nullable=False)
 
     # One-to-one relationship with department
     department = db.relationship('Department', back_populates='image')
+
+
 # Cashless table
 class Cashless(db.Model):
     __tablename__ = 'cashless'
@@ -311,14 +319,16 @@ class Cashless(db.Model):
     # Relationship
     image = db.relationship('CashlessImage', back_populates='cashless_relation', uselist=False, cascade="all, delete")
 
+
 class CashlessImage(db.Model):
     __tablename__ = 'cashless_image'
 
-    cashless_id = db.Column(db.Integer, db.ForeignKey('cashless.id'), unique=True, nullable=False,primary_key=True)
+    cashless_id = db.Column(db.Integer, db.ForeignKey('cashless.id'), unique=True, nullable=False, primary_key=True)
     image_url = db.Column(db.String(255), nullable=False)
 
     # One-to-one relationship with Doctors_profiles
     cashless_relation = db.relationship('Cashless', back_populates='image')
+
 
 # Testimonial table
 class Testimonial(db.Model):
@@ -337,15 +347,16 @@ class Testimonial(db.Model):
     user = db.relationship('Users', back_populates='testimonials', foreign_keys=[user_id])
     image = db.relationship('TestimonialImage', back_populates='testimonial', uselist=False, cascade="all, delete")
 
+
 class TestimonialImage(db.Model):
     __tablename__ = 'testimonial_image'
 
-    testimonial_id = db.Column(db.Integer, db.ForeignKey('testimonials.id'), unique=True, nullable=False,primary_key=True)
+    testimonial_id = db.Column(db.Integer, db.ForeignKey('testimonials.id'), unique=True, nullable=False,
+                               primary_key=True)
     image_url = db.Column(db.String(255), nullable=False)
 
     # One-to-one relationship with Doctors_profiles
     testimonial = db.relationship('Testimonial', back_populates='image')
-
 
 
 class Appointment(db.Model):
@@ -368,6 +379,25 @@ class Appointment(db.Model):
     user = db.relationship('Users', back_populates='appointment')
 
 
+class Blog(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(150), nullable=False)
+    banner_image = db.Column(db.String(200), nullable=False)
+    content1 = db.Column(db.Text, nullable=False)
+    normal_image1 = db.Column(db.String(200), nullable=False)
+    content2 = db.Column(db.Text, nullable=True)
+    normal_image2 = db.Column(db.String(200), nullable=True)
+    content3 = db.Column(db.Text, nullable=True)
+    normal_image3 = db.Column(db.String(200), nullable=True)
+    content4 = db.Column(db.Text, nullable=True)
+    slug = db.Column(db.String(200), unique=True, nullable=False)  # New column
+
+    # Automatically generate a slug when a new blog is created
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.slug = slugify(self.title)
+
+
 @login_manager.user_loader
 def user_loader(id):
     return Users.query.filter_by(id=id).first()
@@ -378,4 +408,3 @@ def request_loader(request):
     username = request.form.get('username')
     user = Users.query.filter_by(username=username).first()
     return user if user else None
-

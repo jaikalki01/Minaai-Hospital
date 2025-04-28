@@ -1,0 +1,90 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Edit Blog {% endblock %}
+
+{% block content %}
+<h2>Edit Blog</h2>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <label>{{ form.title.label }}</label>
+    {{ form.title(class="form-control") }}
+
+    <label>{{ form.content1.label }}</label>
+    {{ form.content1(class="form-control", id="editor1") }}
+
+    <label>{{ form.content2.label }}</label>
+    {{ form.content2(class="form-control", id="editor2") }}
+
+    <label>{{ form.content3.label }}</label>
+    {{ form.content3(class="form-control", id="editor3") }}
+
+    <label>{{ form.content4.label }}</label>
+    {{ form.content4(class="form-control", id="editor4") }}
+
+    <label>{{ form.banner_image.label }}</label>
+    {{ form.banner_image(class="form-control") }}
+    {% if blog.banner_image %}
+    <div class="my-2">
+        <img src="{{ url_for('static', filename='uploads/' ~ blog.banner_image) }}"
+             class="img-fluid rounded" alt="Banner Image" style="max-height: 150px;">
+        <div class="form-check">
+            <input type="checkbox" name="remove_banner" class="form-check-input" id="removeBanner">
+            <label class="form-check-label" for="removeBanner">Remove Banner Image</label>
+        </div>
+    </div>
+    {% endif %}
+
+    <label>{{ form.normal_image1.label }}</label>
+    {{ form.normal_image1(class="form-control") }}
+    {% if blog.normal_image1 %}
+    <div class="my-2">
+        <img src="{{ url_for('static', filename='uploads/' ~ blog.normal_image1) }}"
+             class="img-fluid rounded" alt="Normal Image 1" style="max-height: 150px;">
+        <div class="form-check">
+            <input type="checkbox" name="remove_normal1" class="form-check-input" id="removeNormal1">
+            <label class="form-check-label" for="removeNormal1">Remove Normal Image 1</label>
+        </div>
+    </div>
+    {% endif %}
+
+    <label>{{ form.normal_image2.label }}</label>
+    {{ form.normal_image2(class="form-control") }}
+    {% if blog.normal_image2 %}
+    <div class="my-2">
+        <img src="{{ url_for('static', filename='uploads/' ~ blog.normal_image2) }}"
+             class="img-fluid rounded" alt="Normal Image 2" style="max-height: 150px;">
+        <div class="form-check">
+            <input type="checkbox" name="remove_normal2" class="form-check-input" id="removeNormal2">
+            <label class="form-check-label" for="removeNormal2">Remove Normal Image 2</label>
+        </div>
+    </div>
+    {% endif %}
+
+    <label>{{ form.normal_image3.label }}</label>
+    {{ form.normal_image3(class="form-control") }}
+    {% if blog.normal_image3 %}
+    <div class="my-2">
+        <img src="{{ url_for('static', filename='uploads/' ~ blog.normal_image3) }}"
+             class="img-fluid rounded" alt="Normal Image 3" style="max-height: 150px;">
+        <div class="form-check">
+            <input type="checkbox" name="remove_normal3" class="form-check-input" id="removeNormal3">
+            <label class="form-check-label" for="removeNormal3">Remove Normal Image 3</label>
+        </div>
+    </div>
+    {% endif %}
+
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace('editor1');
+    CKEDITOR.replace('editor2');
+    CKEDITOR.replace('editor3');
+    CKEDITOR.replace('editor4');
+</script>
+{% endblock javascripts %}
