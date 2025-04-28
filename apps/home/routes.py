@@ -572,13 +572,13 @@ def sitemap():
 @blueprint.route('/blogs', methods=['GET'])
 def show_blogs():
     blogs = Blog.query.all()  # Fetch all blog entries
-    return render_template('minaai/blogs.html', blogs=blogs)
+    return render_template('minaai/blogsB.html', blogs=blogs)
 
 
 @blueprint.route('/blog/<string:slug>')
 def blog_detail(slug):
     blog = Blog.query.filter_by(slug=slug).first_or_404()
-    return render_template('minaai/blog_detail.html', blog=blog)
+    return render_template('minaai/blog_detailB.html', blog=blog)
 
 
 @blueprint.route('/')

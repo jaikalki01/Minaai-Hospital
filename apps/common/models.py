@@ -387,9 +387,9 @@ class Blog(db.Model):
     normal_image1 = db.Column(db.String(200), nullable=False)
     content2 = db.Column(db.Text, nullable=True)
     normal_image2 = db.Column(db.String(200), nullable=True)
-    content3 = db.Column(db.String(200), nullable=True)
+    content3 = db.Column(db.Text, nullable=True)
     normal_image3 = db.Column(db.String(200), nullable=True)
-    content4 = db.Column(db.String(200), nullable=True)
+    content4 = db.Column(db.Text, nullable=True)
     slug = db.Column(db.String(200), unique=True, nullable=False)  # New column
 
     # Automatically generate a slug when a new blog is created

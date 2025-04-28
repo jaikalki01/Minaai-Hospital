@@ -55,21 +55,24 @@
     <!-- Page Blog Start -->
 <div class="page-blog py-5">
     <div class="container">
-        <div class="row g-4">  <!-- g-4 adds spacing -->
+        <div class="row g-4"> <!-- g-4 adds spacing -->
             {% for blog in blogs %}
-            <div class="col-lg-4 col-md-6 d-flex"> <!-- d-flex ensures equal height cards -->
-                <div class="card h-100 shadow-sm">
+            <div class="col-lg-4 col-md-6"> <!-- Ensuring equal columns with proper layout -->
+                <div class="card h-100 shadow-sm d-flex flex-column">
+                    <!-- Image with fixed height and object-fit cover to maintain aspect ratio -->
                     <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}">
                         <img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/blogs/' ~ blog.banner_image) }}"
-                             class="card-img-top" alt="{{ blog.title }}">
+                             alt="{{ blog.title }}" class="img-fluid rounded normal-image" style="height: 200px; object-fit: contain;">
                     </a>
-                    <div class="card-body d-flex flex-column">
+                    <div class="card-body d-flex flex-column" style="flex-grow: 1;"> <!-- Ensures card content fills available space -->
                         <h5 class="card-title">
                             <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}">
                                 {{ blog.title }}
                             </a>
                         </h5>
-                        <p class="card-text flex-grow-1">{{ blog.content1[:100] | safe }}...</p>
+                        <p class="card-text flex-grow-1" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            {{ blog.content1[:100] | safe }}...
+                        </p>
                         <a href="{{ url_for('home_blueprint.blog_detail', slug=blog.slug) }}" class="btn nl-simple appointment-btn">Read More</a>
                     </div>
                 </div>
@@ -78,6 +81,9 @@
         </div>
     </div>
 </div>
+
+
+
 
 
 

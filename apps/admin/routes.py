@@ -1662,15 +1662,20 @@ def delete_blog(blog_id):
     # Remove images from the uploads folder
     UPLOAD_FOLDER = os.path.join(current_app.root_path, 'static', 'assets_jaikalki', 'assets_minaai', "images",
                                  'uploads', 'blogs')
-    if blog.banner_image:
-        banner_path = os.path.join(UPLOAD_FOLDER, blog.banner_image)
-        if os.path.exists(banner_path):
-            os.remove(banner_path)
+    if blog.normal_image1:
+        normal_path1 = os.path.join(UPLOAD_FOLDER, blog.normal_image1)
+        if os.path.exists(normal_path1):
+            os.remove(normal_path1)
 
-    if blog.normal_image:
-        normal_path = os.path.join(UPLOAD_FOLDER, blog.normal_image)
-        if os.path.exists(normal_path):
-            os.remove(normal_path)
+    if blog.normal_image2:
+        normal_path2 = os.path.join(UPLOAD_FOLDER, blog.normal_image2)
+        if os.path.exists(normal_path2):
+            os.remove(normal_path2)
+
+    if blog.normal_image3:
+        normal_path3 = os.path.join(UPLOAD_FOLDER, blog.normal_image3)
+        if os.path.exists(normal_path3):
+            os.remove(normal_path3)
 
     # Delete the blog from the database
     db.session.delete(blog)

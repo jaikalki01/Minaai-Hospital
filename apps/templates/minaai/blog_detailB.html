@@ -10,34 +10,34 @@
 <!-- BREADCRUMB
     ============================================= -->
 <style>
-   /* Full-width banner image */
-.post-image img {
-    width: 100%;
-    height: auto;
-}
+    /* Full-width banner image */
+ .post-image img {
+     width: 100%;
+     height: auto;
+ }
 
-/* Center the content but limit its width */
-.post-content {
-    max-width: 800px; /* This will control how wide your content can be */
-    margin: 0 auto; /* Centers the content */
-    padding: 20px; /* Add padding for space around the content */
-}
+ /* Center the content but limit its width */
+ .post-content {
+     max-width: 800px; /* This will control how wide your content can be */
+     margin: 0 auto; /* Centers the content */
+     padding: 20px; /* Add padding for space around the content */
+ }
 
-/* Optional: Style for normal images */
-.normal-image {
-    max-width: 100%;
-    height: auto;
-    max-height: 300px; /* Adjust as necessary */
-}
+ /* Optional: Style for normal images */
+ .normal-image {
+     max-width: 100%;
+     height: auto;
+     max-height: 300px; /* Adjust as necessary */
+         object-fit: contain;
+ }
 
-/* Optional: For blog title */
-h1 {
-    font-size: 2rem; /* Adjust title size as necessary */
-    text-align: left !important;  /* Force the left alignment */
-    margin-bottom: 30px;
-    width: 100%; /* Ensure it spans the full width of the container */
-}
-
+ /* Optional: For blog title */
+ h1 {
+     font-size: 2rem; /* Adjust title size as necessary */
+     text-align: left !important;  /* Force the left alignment */
+     margin-bottom: 30px;
+     width: 100%; /* Ensure it spans the full width of the container */
+ }
 
 
 </style>
@@ -69,7 +69,7 @@ h1 {
         <div class="row justify-content-center">
             <div class="col-lg-12">
                 <!-- Post Title -->
-                <h1 class=" mb-4">{{ blog.title }}</h1>
+                <h1 class="text-center mb-4">{{ blog.title }}</h1>
 
                 <!-- Post Featured Image Start (Full width) -->
                 <div class="post-image text-center mb-4">
@@ -97,33 +97,48 @@ h1 {
 
                     <!-- Content 2 -->
                     <div class="post-entry" style="text-align: justify;">
+                        {% if blog.content2 %}
                         {{ blog.content2 | safe }}
+                        {% else %}
+                        <!-- Optionally display something when there's no content2 -->
+                        {% endif %}
                     </div>
 
+
                     <!-- Normal Image 2 -->
-                    {% if blog.normal_image2 %}
+                    {% if blog.normal_image2 and blog.normal_image2 != '' and blog.normal_image2 != 'temp_normal' %}
                     <div class="post-image text-center mb-4">
                         <img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/blogs/' ~ blog.normal_image2) }}"
                              alt="{{ blog.title }}" class="img-fluid rounded normal-image">
                     </div>
                     {% endif %}
 
+
                     <!-- Content 3 -->
-                    <div class="post-entry" style="text-align: justify;">
+                   <div class="post-entry" style="text-align: justify;">
+                        {% if blog.content3 %}
                         {{ blog.content3 | safe }}
+                        {% else %}
+                        <!-- Optionally display something when there's no content2 -->
+                        {% endif %}
                     </div>
 
                     <!-- Normal Image 3 -->
-                    {% if blog.normal_image3 %}
+                    {% if blog.normal_image3 and blog.normal_image3 != '' and blog.normal_image3 != 'temp_normal' %}
                     <div class="post-image text-center mb-4">
                         <img src="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/uploads/blogs/' ~ blog.normal_image3) }}"
-                             alt="{{ blog.title }}" class="img-fluid rounded normal-image">
+                             class="img-fluid rounded normal-image">
                     </div>
                     {% endif %}
 
+
                     <!-- Content 4 -->
-                    <div class="post-entry" style="text-align: justify;">
+                   <div class="post-entry" style="text-align: justify;">
+                        {% if blog.content4 %}
                         {{ blog.content4 | safe }}
+                        {% else %}
+                        <!-- Optionally display something when there's no content2 -->
+                        {% endif %}
                     </div>
                 </div>
                 <!-- Post Content Wrapper End -->
