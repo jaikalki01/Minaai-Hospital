@@ -569,19 +569,30 @@ def get_departments_with_doctors():
 def sitemap():
     return send_from_directory('static', 'assets_jaikalki/assets_minaai/sitemap.xml')
 
-@blueprint.route('/blogs', methods=['GET'])
-def show_blogs():
-    blogs = Blog.query.all()  # Fetch all blog entries
-    return render_template('minaai/blogsB.html', blogs=blogs)
-
-
-@blueprint.route('/blog/<string:slug>')
-def blog_detail(slug):
-    blog = Blog.query.filter_by(slug=slug).first_or_404()
-    return render_template('minaai/blog_detailB.html', blog=blog)
+# @blueprint.route('/blogs', methods=['GET'])
+# def show_blogs():
+#     blogs = Blog.query.all()  # Fetch all blog entries
+#     return render_template('minaai/blogsB.html', blogs=blogs)
+#
+#
+# @blueprint.route('/blog/<string:slug>')
+# def blog_detail(slug):
+#     blog = Blog.query.filter_by(slug=slug).first_or_404()
+#     return render_template('minaai/blog_detailB.html', blog=blog)
 
 
 @blueprint.route('/')
 def index():
     latest_blogs = Blog.query.order_by(Blog.id.desc()).limit(3).all()
     return render_template('minaai/index.html', blogs=latest_blogs)
+
+
+@blueprint.route('/blogs')
+def show_blogs():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/blogs.html', blogs=blogs)
+
+@blueprint.route('/world-malaria-day')
+def world():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/world-malaria-day.html', blogs=blogs)
