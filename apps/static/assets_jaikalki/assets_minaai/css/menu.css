@@ -1,4 +1,4 @@
-/*
+    /*
  * Plugin: Web Slide Navigation System
  * Demo Link: https://uxwing.com/webslide/
  * Author: UXWing
@@ -180,8 +180,15 @@ video {
   float: left;
 }
 
+#
+
 .wsmenu >.wsmenu-list > li a {
   color: #666;
+}
+
+.list-service li a:hover{
+color:#fff;
+
 }
 
 .wsmenu >.wsmenu-list > li:hover > a {

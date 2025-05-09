@@ -1,174 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGNP5PS5Z0"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-JGNP5PS5Z0');
-    </script>
-
-    <!-----------  Breadcrumb Schema ---------->
-
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Home",
-                    "item": "https://minaaihospital.com/"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": "About Us",
-                    "item": "https://minaaihospital.com/about-us.html"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 3,
-                    "name": "Departments",
-                    "item": "https://minaaihospital.com/department_list"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 4,
-                    "name": "Doctors",
-                    "item": "https://minaaihospital.com/doctors_list"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 5,
-                    "name": "All Services",
-                    "item": "https://minaaihospital.com/all-services.html"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 6,
-                    "name": "Cashless Services",
-                    "item": "https://minaaihospital.com/cashless_list"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 7,
-                    "name": "Gallery",
-                    "item": "https://minaaihospital.com/gallery.html"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 8,
-                    "name": "Contact Us",
-                    "item": "https://minaaihospital.com/contact-us.html"
-                }
-            ]
-        }
-    </script>
-
-
-    <!-----------  FAQ Schema ---------->
-
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "What services does Minaai Multispecialty Hospital offer?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Minaai Multispecialty Hospital offers various medical services, including emergency care, surgery, diagnostics, maternity care, and specialized treatments."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What are the hospital's working hours?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Our hospital is open 24/7 for emergency and general healthcare services."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How can I book an appointment?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can book an appointment by calling +92 9833527266 or visiting our website at https://minaaihospital.com."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does Minaai Hospital accept cashless insurance?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, we accept cashless insurance from various providers. You can check the list of accepted insurance providers on our website at https://minaaihospital.com/cashless_list."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Where is Minaai Multispecialty Hospital located?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Minaai Multispecialty Hospital is located in Mira Bhayandar, Mumbai. You can find the exact location on Google Maps or visit our contact page: https://minaaihospital.com/contact-us.html."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What are the emergency contact numbers for Minaai Hospital?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "For emergencies, please call our 24/7 helpline at +92 9833527266."
-                    }
-                }
-            ]
-        }
-    </script>
-
-
-    <!-----------  Business Info Schema (LocalBusiness) ---------->
-
-
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Hospital",
-            "name": "Minaai Multispecialty Hospital",
-            "url": "https://minaaihospital.com",
-            "image": "https://minaaihospital.com/static/assets_jaikalki/assets_minaai/images/minai-logo.png",
-            "description": "Minaai Multispecialty Hospital in Mira Bhayandar, Mumbai, provides top-quality healthcare services.",
-            "telephone": "+91 9833527266",
-            "email": "drgangwanidinesh@gmail.com",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Your Street Address",
-                "addressLocality": "Mira Bhayandar",
-                "addressRegion": "Mumbai",
-                "postalCode": "401105",
-                "addressCountry": "IN"
-            },
-            "openingHours": "Mo-Su 00:00-23:59",
-            "sameAs": [
-                "https://www.facebook.com/profile.php?id=61573418001408",
-                "https://www.instagram.com/minaai.hospital/?hl=en"
-            ]
-        }
-    </script>
-
-    <!-----------   Schemas end here ---------->
 
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     {% block meta %}
     <meta name="author" content="Minaai Multispecialty Hospital"/>
-    <meta name="description"
-          content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!"/>
+    <meta name="description" content="Minaai Multispecialty Hospital offers expert doctors, 24/7 emergency care & advanced facilities in Bhayandar, Mumbai. Call now!"/>
     <meta name="keywords"
           content="Best hospital in Bhayandar, multispecialty hospital Mumbai, emergency hospital Bhayandar, top doctors Mumbai, 24/7 medical care"/>
     <meta name="robots" content="index, follow"/>
@@ -182,8 +21,7 @@
           content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
     <meta property="og:description"
           content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
-    <meta property="og:image"
-          content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
+    <meta property="og:image" content="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/minai-logo.png', _external=True) }}">
 
     <meta property="og:site_name" content="Minaai Multispecialty Hospital">
     <meta property="og:url" content="{{ request.url }}">
@@ -192,8 +30,7 @@
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title"
-          content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
+    <meta name="twitter:title" content="Minaai Multispecialty Hospital - Best Healthcare in Bhayandar">
     <meta name="twitter:description"
           content="Providing advanced medical care with expert doctors in Bhayandar, Mumbai. Contact us now!">
 
@@ -203,8 +40,7 @@
         Bhayandar{% endblock %}</title>
 
     <!-- Favicon for all browsers -->
-    <link rel="shortcut icon"
-          href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/favicon.ico') }}"
+    <link rel="shortcut icon" href="{{ url_for('static', filename='assets_jaikalki/assets_minaai/images/favicon.ico') }}"
           type="image/x-icon">
 
     <!-- Favicon for modern browsers -->
@@ -270,7 +106,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    {% block stylesheets %}{% endblock stylesheets %}
+
 
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification"
@@ -279,6 +115,182 @@
     <!-- Google Analytics / GTAG (Placeholder for Script) -->
     <!--    Google Search Console Verification code-->
     <meta name="google-site-verification" content="Qj3WNqPOXc9Af12auZyY55HcyAQt7KjhkQwxOc-2jYY"/>
+
+
+
+       <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGNP5PS5Z0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-JGNP5PS5Z0');
+    </script>
+
+    <!-----------  Breadcrumb Schema ---------->
+
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://minaaihospital.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About Us",
+      "item": "https://minaaihospital.com/about-us.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Departments",
+      "item": "https://minaaihospital.com/department_list"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Doctors",
+      "item": "https://minaaihospital.com/doctors_list"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "All Services",
+      "item": "https://minaaihospital.com/all-services.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Cashless Services",
+      "item": "https://minaaihospital.com/cashless_list"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Gallery",
+      "item": "https://minaaihospital.com/gallery.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Contact Us",
+      "item": "https://minaaihospital.com/contact-us.html"
+    }
+  ]
+}
+</script>
+
+
+
+    <!-----------  FAQ Schema ---------->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What services does Minaai Multispecialty Hospital offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minaai Multispecialty Hospital provides a range of medical services including emergency care, surgeries, diagnostic imaging, maternity services, and specialized treatments across various departments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the hospital's working hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The hospital operates 24 hours a day, 7 days a week, offering both emergency and routine healthcare services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I book an appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appointments can be booked by calling +91 98335 27266 or visiting our website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Minaai Hospital accept cashless insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we accept cashless insurance from multiple providers. You can view the list of partnered insurers on our website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Minaai Multispecialty Hospital located?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We are located in Mira Bhayandar, Mumbai. You can find directions on our contact page or via Google Maps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the emergency contact number for Minaai Hospital?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For emergencies, please call our 24/7 helpline at +91 98335 27266."
+      }
+    }
+  ]
+}
+</script>
+
+
+
+    <!-----------  Business Info Schema (LocalBusiness) ---------->
+
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hospital",
+  "name": "Minaai Multispecialty Hospital",
+  "url": "https://minaaihospital.com",
+  "image": "https://minaaihospital.com/static/assets_jaikalki/assets_minaai/images/minai-logo.png",
+  "description": "Minaai Multispecialty Hospital in Mira Bhayandar, Mumbai, provides top-quality healthcare services with advanced medical facilities and experienced specialists.",
+  "telephone": "+91 9833527266",
+  "email": "drgangwanidinesh@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1st Floor, Ganesh Tower, BP Road, Bhayandar East, Thane",
+    "addressLocality": "Mira Bhayandar",
+    "addressRegion": "Maharashtra",
+    "postalCode": "401105",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "19.2952",
+    "longitude": "72.8616"
+  },
+  "openingHours": "Mo-Su 00:00-23:59",
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61573418001408",
+    "https://www.instagram.com/minaai.hospital/?hl=en"
+  ]
+}
+</script>
+
+
+    <!-----------   Schemas end here ---------->
+
+
+{% block stylesheets %}{% endblock stylesheets %}
+
+
 </head>
 
 <body class="index-page">

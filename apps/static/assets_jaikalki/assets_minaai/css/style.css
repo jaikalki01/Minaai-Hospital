@@ -6004,3 +6004,36 @@ color:blue;
       .backlink{
       color:blue;
       }
+
+      .list-service{
+display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+padding:0;
+list-type:none;
+text-align:center;
+    padding: 30px;
+    gap:25px;
+}
+
+.list-service li{
+list-style:none;
+}
+
+#banner1 {
+  background-image: url(../images/banner-emergency.jpg);
+  background-position: center center;
+}
+#banner2 {
+  background-image: url(../images/emergency-blog.jpg);
+  background-position: center center;
+}
+
+@media(max-width:600px){
+.d-none{
+display:block !important;
+}
+
+.desk{
+display:none;
+}
+}
