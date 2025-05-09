@@ -587,6 +587,8 @@ def index():
     return render_template('minaai/index.html', blogs=latest_blogs)
 
 
+# blog router
+
 @blueprint.route('/blogs')
 def show_blogs():
     blogs = Blog.query.all()  # Fetch all blog entries
@@ -596,3 +598,91 @@ def show_blogs():
 def world():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/blog/world-malaria-day.html', blogs=blogs)
+
+@blueprint.route('/emergency-medicine-centre-minaai-hospital')
+def blog2():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/emergency-medicine-centre-minaai-hospital.html', blogs=blogs)
+
+
+
+
+
+# end
+
+
+@blueprint.route('/testimonials')
+def testimonials():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/testimonials.html', blogs=blogs)
+
+
+@blueprint.route('/emergency-medicine-centre')
+def medicine():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/emergency-medicine-centre.html', blogs=blogs)
+
+
+@blueprint.route('/intensive-care-unit')
+def unit():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/intensive-care-unit.html', blogs=blogs)
+
+@blueprint.route('/cardiology-clinic-heart-specialist')
+def specialist():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/cardiology-clinic-heart-specialist.html', blogs=blogs)
+
+
+@blueprint.route('/state-of-the-art-surgical-orthopedic-centre')
+def surgical():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/state-of-the-art-surgical-orthopedic-centre.html', blogs=blogs)
+
+
+@blueprint.route('/advanced-endoscopy-centre')
+def endoscopy():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/advanced-endoscopy-centre.html', blogs=blogs)
+
+
+@blueprint.route('/advanced-urology-centre')
+def urology():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/advanced-urology-centre.html', blogs=blogs)
+
+@blueprint.route('/advanced-laparoscopic-surgery-centre')
+def laparoscopic():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/advanced-laparoscopic-surgery-centre.html', blogs=blogs)
+
+
+@blueprint.route('/advanced-cancer-surgery-chemotherapy-centre')
+def chemotherapy():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/advanced-cancer-surgery-chemotherapy-centre.html', blogs=blogs)
+
+@blueprint.route('/painless-delivery-family-planning-centre')
+def painless():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/painless-delivery-family-planning-centre.html', blogs=blogs)
+
+@blueprint.route('/neonatal-intensive-care-unit')
+def neonatal():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/neonatal-intensive-care-unit.html', blogs=blogs)
+
+@blueprint.route('/super-specialist-opd-mumbai')
+def super():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/super-specialist-opd-mumbai.html', blogs=blogs)
+
+@blueprint.route('/24-hour-diagnostic-centre')
+def diagnostic():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/24-hour-diagnostic-centre.html', blogs=blogs)
+
+@blueprint.route('/hospital-in-house-pharmacy')
+def pharmacy():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/hospital-in-house-pharmacy.html', blogs=blogs)

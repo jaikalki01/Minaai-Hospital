@@ -157,6 +157,64 @@ margin:auto;
     li a[href="/cashless_list"] {
     <!--    padding-right: 0px !important;-->
     }
+
+/* Dropdown submenu styles */
+.wsmenu .sub-menu {
+    display: none;
+    position: absolute;
+    background: #fff;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    z-index: 1000;
+    padding: 10px;
+    min-width: 200px;
+}
+
+.wsmenu li:hover > .sub-menu {
+    display: block;
+}
+
+.wsmenu .sub-menu li {
+    display: block;
+}
+
+.wsmenu .sub-menu li a {
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    transition: all 0.3s ease-in-out;
+}
+
+.wsmenu .sub-menu li a:hover {
+    background: #007bff;
+    color: #fff;
+    transform: translateX(5px);
+    border-radius: 0;
+}
+
+/* Responsive: show dropdown as block on mobile */
+@media (max-width: 1023px) {
+    .wsmenu .sub-menu {
+        position: relative;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .wsmenu li:hover > .sub-menu,
+    .wsmenu li > .sub-menu {
+        display: block;
+    }
+
+    .wsmenu .sub-menu li a {
+        padding: 8px 20px;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+
+
 </style>
 
 <header id="header" class="header">
@@ -219,8 +277,17 @@ margin:auto;
 
                     </li>    <!-- END DROPDOWN MENU -->
 
-                    <li aria-haspopup="true"><a href="about-us.html">About us</a>
-                    </li>
+<!--                    <li aria-haspopup="true"><a href="about-us.html">About us</a>-->
+<!--                    </li>-->
+
+                    <li aria-haspopup="true">
+    <a href="about-us.html" class="dropdown-toggle mb-drop cashless">About us</a>
+    <ul class="sub-menu link-list p-2">
+        <li><a href="testimonials.html">Testimonial</a></li>
+
+    </ul>
+</li>
+
 
 
                     <!-- PAGES -->
@@ -265,14 +332,48 @@ margin:auto;
                         </div>  <!-- End wsmegamenu -->
 
                         <!--									here-->
-                    </li>
-   <li aria-haspopup="true"><a href="all-services.html">Services</a>
+<!--                    </li>-->
+<!--   <li aria-haspopup="true"><a href="all-services.html">Services</a>-->
 
+<!--                    </li>-->
+
+
+
+                     <li aria-haspopup="true">
+                        <a href="all-services.html" class="dropdown-toggle mb-drop cashless"> Services</a>
+                        <div class="wsmegamenu">
+                           <!-- End container -->
+
+
+                           <ul class="list-service">
+
+                               <li><a href="/emergency-medicine-centre">Emergency Medicine Centre</a></li>
+                               <li><a href="/intensive-care-unit">Intensive Care Unit</a></li>
+                               <li><a href="/cardiology-clinic-heart-specialist">Clinical Cardiology Centre</a></li>
+                               <li><a href="/state-of-the-art-surgical-orthopedic-centre">State of Art</a></li>
+                               <li><a href="/advanced-endoscopy-centre">Advanced Endoscopy Centre</a></li>
+                               <li><a href="/advanced-urology-centre">Advanced Urology Centre</a></li>
+                               <li><a href="/advanced-laparoscopic-surgery-centre">Advanced Laparoscopic Surgery Centre</a></li>
+                               <li><a href="/advanced-cancer-surgery-chemotherapy-centre">Advanced Cancer Surgery</a></li>
+                               <li><a href="/painless-delivery-family-planning-centre">Painless Delivery</a></li>
+                               <li><a href="/neonatal-intensive-care-unit">Neonatal Intensive Care Unit</a></li>
+                               <li><a href="/super-specialist-opd-mumbai">Super Specialist OPD</a></li>
+                               <li><a href="/24-hour-diagnostic-centre">24 Hour Diagnostic Centre</a></li>
+                               <li><a href="/hospital-in-house-pharmacy">In House Pharmacy</a></li>
+
+
+                           </ul>
+
+
+                        </div> <!-- End wsmegamenu -->
                     </li>
+
+
 
                     <!-- END MEGAMENU -->
      <li aria-haspopup="true"><a href="gallery.html">Gallery</a>
                      <li><a href="/blogs">Blogs</a>
+
                     <li aria-haspopup="true">
                         <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">e-Claim </a>
                         <div class="wsmegamenu clearfix">
@@ -332,6 +433,9 @@ margin:auto;
                             </div> <!-- End container -->
                         </div> <!-- End wsmegamenu -->
                     </li>
+
+
+
                     <li aria-haspopup="true"><a href="/contact-us.html">Contact us</a></li>
 
 
