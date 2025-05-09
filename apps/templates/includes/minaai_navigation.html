@@ -47,7 +47,7 @@
         white-space: nowrap;  /* Prevent text from wrapping */
         overflow: hidden;  /* Hide overflow */
         text-overflow: ellipsis;  /* Add "..." for overflow text */
-        max-width: 200px;  /* Adjust width as needed */
+<!--        max-width: 200px;  /* Adjust width as needed */-->
     }
 
         @media (min-width: 768px) {
@@ -138,6 +138,10 @@ margin:auto;
         }
     }
 
+
+
+
+
     /* Mobile styles (below 1024px) */
     @media (max-width: 1023px) {
         .wsmenu {
@@ -212,6 +216,32 @@ margin:auto;
         border-bottom: 1px solid #eee;
     }
 }
+
+    @media (max-width: 1023px) {
+    .wsmenu .sub-menu {
+        display: none;
+        position: relative;
+        background: #f9f9f9;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .wsmenu li.open > .sub-menu {
+        display: block;
+    }
+
+    .wsmenu .sub-menu li a {
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+}
+
+    ul.link-li{
+    padding:20px !important;
+    }
+
 
 
 
@@ -339,34 +369,25 @@ margin:auto;
 
 
 
-                     <li aria-haspopup="true">
-                        <a href="all-services.html" class="dropdown-toggle mb-drop cashless"> Services</a>
-                        <div class="wsmegamenu">
-                           <!-- End container -->
+                <li aria-haspopup="true">
+  <a href="all-services.html" class="dropdown-toggle mb-drop cashless"> Services</a>
+  <ul class="sub-menu link-li list-service">
+    <li><a href="/emergency-medicine-centre">Emergency Medicine Centre</a></li>
+    <li><a href="/intensive-care-unit">Intensive Care Unit</a></li>
+    <li><a href="/cardiology-clinic-heart-specialist">Clinical Cardiology Centre</a></li>
+    <li><a href="/state-of-the-art-surgical-orthopedic-centre">State of Art</a></li>
+    <li><a href="/advanced-endoscopy-centre">Advanced Endoscopy Centre</a></li>
+    <li><a href="/advanced-urology-centre">Advanced Urology Centre</a></li>
+    <li><a href="/advanced-laparoscopic-surgery-centre">Advanced Laparoscopic Surgery Centre</a></li>
+    <li><a href="/advanced-cancer-surgery-chemotherapy-centre">Advanced Cancer Surgery</a></li>
+    <li><a href="/painless-delivery-family-planning-centre">Painless Delivery</a></li>
+    <li><a href="/neonatal-intensive-care-unit">Neonatal Intensive Care Unit</a></li>
+    <li><a href="/super-specialist-opd-mumbai">Super Specialist OPD</a></li>
+    <li><a href="/24-hour-diagnostic-centre">24 Hour Diagnostic Centre</a></li>
+    <li><a href="/hospital-in-house-pharmacy">In House Pharmacy</a></li>
+  </ul>
+</li>
 
-
-                           <ul class="list-service">
-
-                               <li><a href="/emergency-medicine-centre">Emergency Medicine Centre</a></li>
-                               <li><a href="/intensive-care-unit">Intensive Care Unit</a></li>
-                               <li><a href="/cardiology-clinic-heart-specialist">Clinical Cardiology Centre</a></li>
-                               <li><a href="/state-of-the-art-surgical-orthopedic-centre">State of Art</a></li>
-                               <li><a href="/advanced-endoscopy-centre">Advanced Endoscopy Centre</a></li>
-                               <li><a href="/advanced-urology-centre">Advanced Urology Centre</a></li>
-                               <li><a href="/advanced-laparoscopic-surgery-centre">Advanced Laparoscopic Surgery Centre</a></li>
-                               <li><a href="/advanced-cancer-surgery-chemotherapy-centre">Advanced Cancer Surgery</a></li>
-                               <li><a href="/painless-delivery-family-planning-centre">Painless Delivery</a></li>
-                               <li><a href="/neonatal-intensive-care-unit">Neonatal Intensive Care Unit</a></li>
-                               <li><a href="/super-specialist-opd-mumbai">Super Specialist OPD</a></li>
-                               <li><a href="/24-hour-diagnostic-centre">24 Hour Diagnostic Centre</a></li>
-                               <li><a href="/hospital-in-house-pharmacy">In House Pharmacy</a></li>
-
-
-                           </ul>
-
-
-                        </div> <!-- End wsmegamenu -->
-                    </li>
 
 
 
@@ -453,3 +474,23 @@ margin:auto;
 
 
 </header>    <!-- END HEADER -->
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dropdownLinks = document.querySelectorAll('.wsmenu > ul > li > a');
+
+    dropdownLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            const parentLi = this.parentElement;
+            const submenu = parentLi.querySelector('.sub-menu');
+
+            if (submenu && window.innerWidth < 1024) {
+                e.preventDefault(); // Prevent link click
+                parentLi.classList.toggle('open'); // Toggle class to show/hide menu
+            }
+        });
+    });
+});
+</script>
