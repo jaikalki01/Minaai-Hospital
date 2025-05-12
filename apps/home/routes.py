@@ -609,6 +609,11 @@ def blog3():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/blog/intensive-care-unit-icu-meaning-types-facilities.html', blogs=blogs)
 
+@blueprint.route('/cardiology-services-minaai-hospital')
+def blog4():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/cardiology-services-minaai-hospital.html', blogs=blogs)
+
 
 
 
