@@ -614,6 +614,9 @@ def blog4():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/blog/cardiology-services-minaai-hospital.html', blogs=blogs)
 
+@blueprint.route('/blog/advanced-endoscopy-centre-minaai-hospital')
+def blog5():
+    return render_template('minaai/blog/advanced-endoscopy-centre.html')
 
 
 
