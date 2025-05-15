@@ -622,7 +622,9 @@ def blog5():
 def blog6():
     return render_template('minaai/blog/advanced-urology-centre.html')
 
-
+@blueprint.route('/blog/advanced-laparoscopic-surgery-centre-minaai-hospital')
+def blog7():
+    return render_template('minaai/blog/advanced-laparoscopic-surgery-centre.html')
 # end
 
 
