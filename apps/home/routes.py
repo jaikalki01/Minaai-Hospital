@@ -622,12 +622,11 @@ def blog5():
 def blog6():
     return render_template('minaai/blog/advanced-urology-centre.html')
 
-@blueprint.route('/blog/advanced-laparoscopic-surgery-centre-minaai-hospital')
+@blueprint.route('/blog/Advanced-Endoscopy-Centre-in-Mira-Bhayandar')
 def blog7():
-    return render_template('minaai/blog/advanced-laparoscopic-surgery-centre.html')
+    return render_template('minaai/blog/Advanced-Cancer-Care-Closer-to-Home.html')
+
 # end
-
-
 @blueprint.route('/testimonials')
 def testimonials():
     blogs = Blog.query.all()  # Fetch all blog entries
