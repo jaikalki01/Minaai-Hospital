@@ -722,3 +722,92 @@ def diagnostic():
 def pharmacy():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/services/hospital-in-house-pharmacy.html', blogs=blogs)
+
+
+
+# doctors profile
+
+
+
+
+@blueprint.route('/dr-dinesh-gangwani')
+def profile1():
+    return render_template('minaai/doctors-user/dr-dinesh-gangwani.html')
+
+@blueprint.route('/dr-chandrashekar-yadav')
+def profile2():
+    return render_template('minaai/doctors-user/dr-chandrashekar-yadav.html')
+
+@blueprint.route('/dr-prashant-patil')
+def profile3():
+    return render_template('minaai/doctors-user/dr-prashant-patil.html')
+
+@blueprint.route('/dr-tejas-deshpande')
+def profile4():
+    return render_template('minaai/doctors-user/dr-tejas-deshpande.html')
+
+@blueprint.route('/dr-dyneshwar-halnor')
+def profile5():
+    return render_template('minaai/doctors-user/dr-dyneshwar-halnor.html')
+
+@blueprint.route('/dr-amit-maurya')
+def profile6():
+    return render_template('minaai/doctors-user/dr-amit-maurya.html')
+
+@blueprint.route('/dr-priyam-mishra')
+def profile7():
+    return render_template('minaai/doctors-user/dr-priyam-mishra.html')
+
+@blueprint.route('/dr-manomita-devsingh')
+def profile8():
+    return render_template('minaai/doctors-user/dr-manomita-devsingh.html')
+
+@blueprint.route('/dr-rohit-singh')
+def profile9():
+    return render_template('minaai/doctors-user/dr-rohit-singh.html')
+
+@blueprint.route('/dr-aditya-manke')
+def profile10():
+    return render_template('minaai/doctors-user/dr-aditya-manke.html')
+
+@blueprint.route('/dr-suman-chaurasia-nag')
+def profile11():
+    return render_template('minaai/doctors-user/dr-suman-chaurasia-nag.html')
+
+@blueprint.route('/dr-shipra-tyagi')
+def profile12():
+    return render_template('minaai/doctors-user/dr-shipra-tyagi.html')
+
+@blueprint.route('/dr-dimple-doshi')
+def profile13():
+    return render_template('minaai/doctors-user/dr-dimple-doshi.html')
+
+@blueprint.route('/dr-ramvilas-nag')
+def profile14():
+    return render_template('minaai/doctors-user/dr-ramvilas-nag.html')
+
+@blueprint.route('/dr-rahul-singh')
+def profile15():
+    return render_template('minaai/doctors-user/dr-rahul-singh.html')
+
+@blueprint.route('/dr-abhishek-chaturvedi')
+def profile16():
+    return render_template('minaai/doctors-user/dr-abhishek-chaturvedi.html')
+
+@blueprint.route('/dr-darshan-bhansali')
+def profile17():
+    return render_template('minaai/doctors-user/dr-darshan-bhansali.html')
+
+@blueprint.route('/dr-amit-bhat')
+def profile18():
+    return render_template('minaai/doctors-user/dr-amit-bhat.html')
+
+@blueprint.route('/dr-raajeev-hingorani')
+def profile19():
+    return render_template('minaai/doctors-user/dr-raajeev-hingorani.html')
+
+
+
+
+
+# end

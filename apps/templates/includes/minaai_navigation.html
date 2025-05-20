@@ -338,28 +338,59 @@ margin:auto;
 
                     <li aria-haspopup="true">
                         <a href="/doctors_list">Doctors<span class="wsarrow"></span></a>
-                        <div class="wsmegamenu clearfix">
-                            <div class="container">
-                                <div class="row">
-                                    {% if doctors_by_department %}
-                                    {% for department, doctors in doctors_by_department.items() %}
-                                    <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
-                                        <li class="title">{{ department }}</li>
-                                        {% for doctor in doctors %}
-                                        <li aria-haspopup="true">
-                                            <a href="{{ doctor.profile_link }}">{{ doctor.name }}</a>
-                                        </li>
-                                        {% endfor %}
-                                    </ul>
-                                    {% endfor %}
-                                    {% else %}
-                                    <ul class="col-lg-12 col-md-12 col-xs-12 link-list">
-                                        <li class="title">No doctors available</li>
-                                    </ul>
-                                    {% endif %}
-                                </div>  <!-- End row -->
-                            </div>  <!-- End container -->
-                        </div>  <!-- End wsmegamenu -->
+                       <div class="wsmegamenu clearfix">
+    <div class="container">
+        <div class="row">
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Critical Care Physician</li>
+                <li aria-haspopup="true"><a href="/dr-dinesh-gangwani">Dr. Dinesh Gangwani</a></li>
+                <li aria-haspopup="true"><a href="/dr-chandrashekar-yadav">Dr. Chandrashekar Yadav</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">General Medicine</li>
+                <li aria-haspopup="true"><a href="/dr-prashant-patil">Dr. Prashant Patil</a></li>
+                <li aria-haspopup="true"><a href="/dr-tejas-deshpande">Dr. Tejas Deshpande</a></li>
+                <li aria-haspopup="true"><a href="/dr-dyneshwar-halnor">Dr. Dyneshwar Halnor</a></li>
+                <li aria-haspopup="true"><a href="/dr-amit-maurya">Dr. Amit Maurya</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Pediatric</li>
+                <li aria-haspopup="true"><a href="/dr-priyam-mishra">Dr. Priyam Mishra</a></li>
+                <li aria-haspopup="true"><a href="/dr-manomita-devsingh">Dr. Manomita Devsingh</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Surgery</li>
+                <li aria-haspopup="true"><a href="/dr-rohit-singh">Dr. Rohit Singh</a></li>
+                <li aria-haspopup="true"><a href="/dr-aditya-manke">Dr. Aditya Manke</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Gynecology</li>
+                <li aria-haspopup="true"><a href="/dr-suman-chaurasia-nag">Dr. Suman Chaurasia Nag</a></li>
+                <li aria-haspopup="true"><a href="/dr-shipra-tyagi">Dr. Shipra Tyagi</a></li>
+                <li aria-haspopup="true"><a href="/dr-dimple-doshi">Dr. Dimple Doshi</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Ortho</li>
+                <li aria-haspopup="true"><a href="/dr-ramvilas-nag">Dr. Ramvilas Nag</a></li>
+                <li aria-haspopup="true"><a href="/dr-rahul-singh">Dr. Rahul Singh</a></li>
+                <li aria-haspopup="true"><a href="/dr-abhishek-chaturvedi">Dr. Abhishek Chaturvedi</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Neurology</li>
+                <li aria-haspopup="true"><a href="/dr-darshan-bhansali">Dr. Darshan Bhansali</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Urology</li>
+                <li aria-haspopup="true"><a href="/dr-amit-bhat">Dr. Amit Bhat</a></li>
+            </ul>
+            <ul class="col-lg-4 col-md-12 col-xs-12 link-list">
+                <li class="title">Gastroenterology</li>
+                <li aria-haspopup="true"><a href="/dr-raajeev-hingorani">Dr. Raajeev Hingorani</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
 
                         <!--									here-->
 <!--                    </li>-->
@@ -370,6 +401,8 @@ margin:auto;
 
 
                 <li aria-haspopup="true">
+
+
   <a href="all-services.html" class="dropdown-toggle mb-drop cashless"> Services</a>
   <ul class="sub-menu link-li list-service">
     <li><a href="/emergency-medicine-centre">Emergency Medicine Centre</a></li>
