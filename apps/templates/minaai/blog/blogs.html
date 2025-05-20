@@ -1,230 +1,225 @@
-{% extends "layouts/minaai_layout.html" %}
+{% extends 'layouts/minaai_layout.html' %}
 
-{% block stylesheets %}{% endblock stylesheets %}
-
+{% block stylesheets %}
+{% endblock %}
 
 {% block content %}
-
-<div id="breadcrumb" class="division">
+  <div id="breadcrumb" class="division">
     <div class="container">
-        <div class="row">
-            <div class="col">
-                <div class=" breadcrumb-holder">
+      <div class="row">
+        <div class="col">
+          <div class="breadcrumb-holder">
+            <!-- Breadcrumb Nav -->
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a href="/">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Blogs</li>
+              </ol>
+            </nav>
 
-                    <!-- Breadcrumb Nav -->
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="/">Home</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Blogs</li>
-                        </ol>
-                    </nav>
-
-                    <!-- Title -->
-                    <h4 class="h4-sm steelblue-color">Blogs</h4>
-
-                </div>
-            </div>
-        </div>  <!-- End row -->
-    </div>    <!-- End container -->
-</div>
-
-
-
+            <!-- Title -->
+            <h4 class="h4-sm steelblue-color">Blogs</h4>
+          </div>
+        </div>
+      </div> <!-- End row -->
+    </div> <!-- End container -->
+  </div>
 
   <div class="page-blog py-5">
-        <div class="container">
-            <div class="row g-3" style="row-gap: 50px;">
-
-                                <div class="col-lg-4 col-md-6 card-hover">
-                    <div class="card h-100 shadow-sm d-flex flex-column"> <a
-                            href="/blog/Advanced-Cancer-Care-Closer-to-Home">
-                        <img
-                                src="/static/assets_jaikalki/assets_minaai/images/blogs/cancer-banner.jpg"
-                                alt="World Malaria Day"
-                                class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;"> </a>
-                        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-                            <h5 class="card-title"> <a href="/blog/Advanced-Cancer-Care-Closer-to-Home">
-                               <b>Advanced Cancer Treatment Now Available at Minaai Multispeciality Hospital, Mira Bhayandar</b></a> </h5>
+    <div class="container">
+      <div class="row g-3" style="row-gap: 50px;">
 
 
-                            <p>Cancer is one of the most challenging health conditions to face — not only physically, but emotionally and mentally as well.....</p>
+<!-- ---------------------------------------------------- -->
 
-                             <p><b>Date:</b> 16/05/2025</p>
 
-  <a href="/blog/Advanced-Cancer-Care-Closer-to-Home"
-     class="nl-simple text-primary fs-5">
-    Read More <i class="fa-solid fa-arrow-right-long"></i>
-  </a>
-                        </div>
-                    </div>
-                </div>
+  <div class="col-lg-4 col-md-6 card-hover">
+  <div class="card h-100 shadow-sm d-flex flex-column">
+    <a href="/blog/advanced-cancer-surgery-chemotherapy-mira-bhayandar"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/banner-chemotherapy-blog.jpg" alt="Advanced Cancer Care" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+    <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+      <h5 class="card-title"><a href="/blog/advanced-cancer-surgery-chemotherapy-mira-bhayandar">
+        <b>Advanced Cancer Centre in Mira Bhayandar | Surgery & Chemotherapy</b></a></h5>
 
-            <div class="col-lg-4 col-md-6 card-hover">
-    <div class="card h-100 shadow-sm d-flex flex-column">
-        <a href="/blog/advanced-urology-centre-minaai-hospital">
-            <img
-                src="/static/assets_jaikalki/assets_minaai/images/blogs/urology-banner.jpg"
-                alt="Advanced Endoscopy Centre at Minaai Hospital"
-                class="img-fluid rounded normal-image custom-shadow"
-                style="height: 200px; object-fit: contain;">
-        </a>
-        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-            <h5 class="card-title">
-                <a href="/blog/advanced-urology-centre-minaai-hospital">
-                    <b>Advanced Urology Centre at Minaai Hospital</b>
-                </a>
-            </h5>
+      <p>Explore how Minaai Hospital provides expert cancer surgery and chemotherapy with advanced technologies and compassionate care in Mira Bhayandar...</p>
+      <p>
+        <b>Date:</b> 20/05/2025
+      </p>
 
-<p>Discover innovative diagnostics and advanced treatments at Minaai Hospital’s Advanced Urology Centre – redefining care for urinary and reproductive health.</p>
-
-            <p><b>Date:</b> 14/05/2025</p>
-
-            <a href="/blog/advanced-urology-centre"
-               class="nl-simple text-primary fs-5">
-                Read More <i class="fa-solid fa-arrow-right-long"></i>
-            </a>
-        </div>
+      <a href="/blog/advanced-cancer-surgery-chemotherapy-mira-bhayandar" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
     </div>
-            </div>
-              <div class="col-lg-4 col-md-6 card-hover">
-    <div class="card h-100 shadow-sm d-flex flex-column">
-        <a href="/blog/advanced-endoscopy-centre-minaai-hospital">
-            <img
-                src="/static/assets_jaikalki/assets_minaai/images/blogs/advance-endocopy-banner.jpg"
-                alt="Advanced Endoscopy Centre at Minaai Hospital"
-                class="img-fluid rounded normal-image custom-shadow"
-                style="height: 200px; object-fit: contain;">
-        </a>
-        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-            <h5 class="card-title">
-                <a href="/blog/advanced-endoscopy-centre-minaai-hospital">
-                    <b>Advanced Endoscopy Centre at Minaai Hospital</b>
-                </a>
-            </h5>
-
-            <p>Explore cutting-edge diagnostics and minimally invasive procedures at Minaai Hospital’s Advanced Endoscopy Centre – precision care for gastrointestinal health.</p>
-
-            <p><b>Date:</b> 13/05/2025</p>
-
-            <a href="/blog/advanced-endoscopy-centre-minaai-hospital"
-               class="nl-simple text-primary fs-5">
-                Read More <i class="fa-solid fa-arrow-right-long"></i>
-            </a>
-        </div>
-    </div>
-            </div>
-
-                <div class="col-lg-4 col-md-6 card-hover">
-    <div class="card h-100 shadow-sm d-flex flex-column">
-        <a href="/blog/cardiology-services-minaai-hospital">
-            <img
-                src="/static/assets_jaikalki/assets_minaai/images/blogs/clinical-cardiology-banner.jpg"
-                alt="Clinical Cardiology Centre at Minaai Hospital"
-                class="img-fluid rounded normal-image custom-shadow"
-                style="height: 200px; object-fit: contain;">
-        </a>
-        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-            <h5 class="card-title">
-                <a href="/blog/cardiology-services-minaai-hospital">
-                    <b>Clinical Cardiology Centre at Minaai Hospital</b>
-                </a>
-            </h5>
-
-            <p>Discover expert heart care at Minaai Hospital’s Clinical Cardiology Centre – your trusted partner for diagnosis, treatment, and prevention of cardiac conditions.</p>
-
-            <p><b>Date:</b> 12/05/2025</p>
-
-            <a href="/blog/cardiology-services-minaai-hospital"
-               class="nl-simple text-primary fs-5">
-                Read More <i class="fa-solid fa-arrow-right-long"></i>
-            </a>
-        </div>
-    </div>
+  </div>
 </div>
 
-                <div class="col-lg-4 col-md-6 card-hover">
-                    <div class="card h-100 shadow-sm d-flex flex-column"> <a
-                            href="/blog/intensive-care-unit-icu-meaning-types-facilities">
-                        <img
-                                src="/static/assets_jaikalki/assets_minaai/images/blogs/blog-banner-icu-1.jpg"
-                                alt="World Malaria Day"
-                                class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;"> </a>
-                        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-                            <h5 class="card-title"> <a href="/blog/intensive-care-unit-icu-meaning-types-facilities">
-                                <b>Intensive Care Unit at Minaai Hospital</b></a> </h5>
 
 
-<p>The ICU is a critical care environment where lives are supported every second. Emergencies arrive unannounced, and our team is always prepared—especially when you least expect them.</p>
 
-                             <p><b>Date:</b> 10/05/2025</p>
-
-  <a href="/blog/intensive-care-unit-icu-meaning-types-facilities"
-     class="nl-simple text-primary fs-5">
-    Read More <i class="fa-solid fa-arrow-right-long"></i>
-  </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 card-hover">
-                    <div class="card h-100 shadow-sm d-flex flex-column"> <a
-                            href="/blog/emergency-medicine-centre-minaai-hospital">
-                        <img
-                                src="/static/assets_jaikalki/assets_minaai/images/blogs/Emergency-blog-banner.jpg"
-                                alt="World Malaria Day"
-                                class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;"> </a>
-                        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-                            <h5 class="card-title"> <a href="/blog/emergency-medicine-centre-minaai-hospital">
-                                <b>Emergency Medicine Centre at Minaai Hospital</b></a> </h5>
+      <!-- ---------------------------------------------------- -->
 
 
-                            <p>Extremities are changeable. They come without advising and frequently when you least anticipate them....</p>
 
-                             <p><b>Date:</b> 09/05/2025</p>
-
-  <a href="/blog/emergency-medicine-centre-minaai-hospital"
-     class="nl-simple text-primary fs-5">
-    Read More <i class="fa-solid fa-arrow-right-long"></i>
-  </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 card-hover">
-                    <div class="card h-100 shadow-sm d-flex flex-column"> <a
-                            href="/blog/world-malaria-day">
-                        <img
-                                src="/static/assets_jaikalki/assets_minaai/images/blogs/banner-blog.jpg"
-                                alt="World Malaria Day"
-                                class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;"> </a>
-                        <div class="card-body d-flex flex-column" style="flex-grow: 1;">
-                            <h5 class="card-title"> <a href="/blog/world-malaria-day">
-                               <b> World Malaria Day</b></a> </h5>
+  <!-- ---------------------------------------------------- -->
 
 
-                            <p>Every year on April 25, the world comes together to observe World Malaria Day—a
-                                    day....</p>
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/painless-delivery"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/painless-delivery-banner.jpg" alt="World Malaria Day" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/painless-delivery">
+              <b>Painless Delivery in Mira Bhayandar | Safe & Comfortable Childbirth</b></a></h5>
 
-                             <p><b>Date:</b> 25/04/2025</p>
+              <p>Discover how Minaai Hospital in Mira Bhayandar offers advanced, painless delivery options including epidural care....</p>
+              <p>
+                <b>Date:</b> 19/05/2025
+              </p>
 
-  <a href="/blog/world-malaria-day"
-     class="nl-simple text-primary fs-5">
-    Read More <i class="fa-solid fa-arrow-right-long"></i>
-  </a>
-                        </div>
-                    </div>
-                </div>
-
-
+              <a href="/blog/painless-delivery" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
             </div>
+          </div>
         </div>
+
+
+
+      <!-- ---------------------------------------------------- -->
+
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/Advanced-Cancer-Care-Closer-to-Home"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/cancer-banner.jpg" alt="World Malaria Day" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/Advanced-Cancer-Care-Closer-to-Home"><b>Advanced Cancer Treatment Now Available at Minaai Multispeciality Hospital, Mira Bhayandar</b></a></h5>
+
+              <p>Cancer is one of the most challenging health conditions to face — not only physically, but emotionally and mentally as well.....</p>
+
+              <p>
+                <b>Date:</b> 16/05/2025
+              </p>
+
+              <a href="/blog/Advanced-Cancer-Care-Closer-to-Home" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+
+
+      <!-- ---------------------------------------------------- -->
+
+
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/advanced-urology-centre-minaai-hospital"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/urology-banner.jpg" alt="Advanced Endoscopy Centre at Minaai Hospital" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/advanced-urology-centre-minaai-hospital"><b>Advanced Urology Centre at Minaai Hospital</b></a></h5>
+
+              <p>Discover innovative diagnostics and advanced treatments at Minaai Hospital’s Advanced Urology Centre – redefining care for urinary and reproductive health.</p>
+
+              <p>
+                <b>Date:</b> 14/05/2025
+              </p>
+
+              <a href="/blog/advanced-urology-centre" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+
+      <!-- ---------------------------------------------------- -->
+
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/advanced-endoscopy-centre-minaai-hospital"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/advance-endocopy-banner.jpg" alt="Advanced Endoscopy Centre at Minaai Hospital" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/advanced-endoscopy-centre-minaai-hospital"><b>Advanced Endoscopy Centre at Minaai Hospital</b></a></h5>
+
+              <p>Explore cutting-edge diagnostics and minimally invasive procedures at Minaai Hospital’s Advanced Endoscopy Centre – precision care for gastrointestinal health.</p>
+
+              <p>
+                <b>Date:</b> 13/05/2025
+              </p>
+
+              <a href="/blog/advanced-endoscopy-centre-minaai-hospital" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/cardiology-services-minaai-hospital"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/clinical-cardiology-banner.jpg" alt="Clinical Cardiology Centre at Minaai Hospital" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/cardiology-services-minaai-hospital"><b>Clinical Cardiology Centre at Minaai Hospital</b></a></h5>
+
+              <p>Discover expert heart care at Minaai Hospital’s Clinical Cardiology Centre – your trusted partner for diagnosis, treatment, and prevention of cardiac conditions.</p>
+
+              <p>
+                <b>Date:</b> 12/05/2025
+              </p>
+
+              <a href="/blog/cardiology-services-minaai-hospital" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/intensive-care-unit-icu-meaning-types-facilities"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/blog-banner-icu-1.jpg" alt="World Malaria Day" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/intensive-care-unit-icu-meaning-types-facilities"><b>Intensive Care Unit at Minaai Hospital</b></a></h5>
+
+              <p>The ICU is a critical care environment where lives are supported every second. Emergencies arrive unannounced, and our team is always prepared—especially when you least expect them.</p>
+
+              <p>
+                <b>Date:</b> 10/05/2025
+              </p>
+
+              <a href="/blog/intensive-care-unit-icu-meaning-types-facilities" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/emergency-medicine-centre-minaai-hospital"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/Emergency-blog-banner.jpg" alt="World Malaria Day" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/emergency-medicine-centre-minaai-hospital"><b>Emergency Medicine Centre at Minaai Hospital</b></a></h5>
+
+              <p>Extremities are changeable. They come without advising and frequently when you least anticipate them....</p>
+
+              <p>
+                <b>Date:</b> 09/05/2025
+              </p>
+
+              <a href="/blog/emergency-medicine-centre-minaai-hospital" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 card-hover">
+          <div class="card h-100 shadow-sm d-flex flex-column">
+            <a href="/blog/world-malaria-day"><img src="/static/assets_jaikalki/assets_minaai/images/blogs/banner-blog.jpg" alt="World Malaria Day" class="img-fluid rounded normal-image custom-shadow" style="height: 200px; object-fit: contain;" /></a>
+            <div class="card-body d-flex flex-column" style="flex-grow: 1;">
+              <h5 class="card-title"><a href="/blog/world-malaria-day"><b>World Malaria Day</b></a></h5>
+
+              <p>Every year on April 25, the world comes together to observe World Malaria Day—a day....</p>
+
+              <p>
+                <b>Date:</b> 25/04/2025
+              </p>
+
+              <a href="/blog/world-malaria-day" class="nl-simple text-primary fs-5">Read More <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
     </div>
+  </div>
+{% endblock %}
 
-
-
-{% endblock content %}
-
-<!-- Specific Page JS goes HERE  -->
+<!-- Specific Page JS goes HERE -->
 {% block javascripts %}
 
-{% endblock javascripts %}
+{% endblock %}
