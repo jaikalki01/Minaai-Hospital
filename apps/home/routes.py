@@ -626,6 +626,26 @@ def blog6():
 def blog7():
     return render_template('minaai/blog/Advanced-Cancer-Care-Closer-to-Home.html')
 
+
+@blueprint.route('/blog/advanced-cancer-surgery-chemotherapy-mira-bhayandar')
+def blog8():
+    return render_template('minaai/blog/advanced-cancer-surgery-chemotherapy-blog.html')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # end
 @blueprint.route('/testimonials')
 def testimonials():
