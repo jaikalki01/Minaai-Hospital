@@ -296,24 +296,24 @@
 <body class="index-page">
 <!-- STYLE SWITCHER
     ============================================= -->
-<div id="stlChanger">
-    <div class="blockChanger bgChanger">
-        <a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>
-        <div class="chBody">
-            <div class="stBlock text-center" style="margin:30px 20px 30px 16px">
-                <!--                <p>Departments</p>-->
-                {% for department in departments %}
-                <a class="s_1">
-                    <img
-                            src="{{ url_for('static', filename=department.profile_image) }}"
-                            width="175" height="120" alt="{{ department.category }}">
-                    <p>{{ department.category }}</p>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-</div>
+<!--<div id="stlChanger">-->
+<!--    <div class="blockChanger bgChanger">-->
+<!--        <a href="#" class="chBut"><i class="fas fa-sliders-h"></i></a>-->
+<!--        <div class="chBody">-->
+<!--            <div class="stBlock text-center" style="margin:30px 20px 30px 16px">-->
+<!--                                <p>Departments</p>-->
+<!--                {% for department in departments %}-->
+<!--                <a class="s_1">-->
+<!--                    <img-->
+<!--                            src="{{ url_for('static', filename=department.profile_image) }}"-->
+<!--                            width="175" height="120" alt="{{ department.category }}">-->
+<!--                    <p>{{ department.category }}</p>-->
+<!--                </a>-->
+<!--                {% endfor %}-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
 
 <div id="page" class="page">
 
