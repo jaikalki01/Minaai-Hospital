@@ -6041,3 +6041,9 @@ display:none;
 .crcl li{
 list-style: circle;
 }
+
+.txt-bg{
+    padding: 25px 0;
+    background: #0670C0;
+    color:#fff;
+    }

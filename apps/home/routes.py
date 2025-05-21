@@ -614,24 +614,32 @@ def blog4():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/blog/cardiology-services-minaai-hospital.html', blogs=blogs)
 
-@blueprint.route('/blog/advanced-endoscopy-centre-minaai-hospital')
+@blueprint.route('/advanced-endoscopy-centre-minaai-hospital')
 def blog5():
     return render_template('minaai/blog/advanced-endoscopy-centre.html')
 
-@blueprint.route('/blog/advanced-urology-centre-minaai-hospital')
+@blueprint.route('/advanced-urology-centre-minaai-hospital')
 def blog6():
     return render_template('minaai/blog/advanced-urology-centre.html')
 
-@blueprint.route('/blog/Advanced-Endoscopy-Centre-in-Mira-Bhayandar')
+@blueprint.route('/advanced-cancer-care-closer-to-home')
 def blog7():
-    return render_template('minaai/blog/Advanced-Cancer-Care-Closer-to-Home.html')
+    return render_template('minaai/blog/advanced-cancer-care-closer-to-home.html')
 
 
-@blueprint.route('/blog/advanced-cancer-surgery-chemotherapy-mira-bhayandar')
+@blueprint.route('/advanced-cancer-surgery-chemotherapy-mira-bhayandar')
 def blog8():
     return render_template('minaai/blog/advanced-cancer-surgery-chemotherapy-blog.html')
 
 
+@blueprint.route('/benefits-of-24-hour-diagnostic-centre')
+def blog10():
+    return render_template('minaai/blog/benefits-of-24-hour-diagnostic-centre.html')
+
+
+@blueprint.route('/painless-delivery')
+def blog11():
+    return render_template('minaai/blog/painless-delivery.html')
 
 
 
@@ -647,6 +655,10 @@ def blog8():
 
 
 # end
+
+
+
+
 @blueprint.route('/testimonials')
 def testimonials():
     blogs = Blog.query.all()  # Fetch all blog entries
