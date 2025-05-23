@@ -337,7 +337,7 @@ margin:auto;
                     <!-- END HALF MENU -->
 
                     <li aria-haspopup="true">
-                        <a href="/doctors_list">Doctors<span class="wsarrow"></span></a>
+                        <a href="/doctors-list">Doctors<span class="wsarrow"></span></a>
                        <div class="wsmegamenu clearfix">
     <div class="container">
         <div class="row">
@@ -430,62 +430,52 @@ margin:auto;
 
                     <li aria-haspopup="true">
                         <a href="/cashless_list" class="dropdown-toggle mb-drop cashless">e-Claim </a>
-                        <div class="wsmegamenu clearfix">
-                            <div class="container">
-                                <div class="row">
-                                    <!-- MEGAMENU QUICK LINKS -->
-                                    <ul class="col-lg-3 col-md-12 col-xs-12 link-list">
-                                        <li class="title">e-Claim Providers:</li>
-                                        {% for provider in cashless_providers[:6] %}  <!-- Limit to 8 items -->
-                                        <li>
-                                            <a href="{{ provider.links if 'http' in provider.links else 'https://' + provider.links }}"
-                                               target="_blank">{{ provider.company_name }}</a></li>
-
-
-                                        {% endfor %}
-
-<div>
-<li class="nl-simple header-btn" aria-haspopup="true"><a href="/cashless_list">View More</a></li>
-						</div>
-                                    </ul>
-                                    <!-- MEGAMENU FEATURED NEWS -->
-                                    <div class="col-lg-5 col-md-12 col-xs-12">
-                                        <!-- Title -->
-                                        <h3 class="title">Minaai Multispeciality Hospital:</h3>
-
-                                        <!-- Image -->
-                                        <div class="fluid-width-video-wrapper">
-                                            <img src="{{ config.JAIKALKI_ROOT }}/assets_minaai/minaai-image/IMG20250213121316.jpg"
-                                                 alt="featured-news"/>
-                                        </div>
-
-                                        <!-- Text -->
-
-                                    </div> <!-- END MEGAMENU FEATURED NEWS -->
-
-                                    <!-- MEGAMENU TESTIMONIAL -->
-                                    <div class="col-lg-4 col-md-12 col-xs-12">
-                                        <h3 class="title">Patient Testimonials:</h3>
-                                        {% if latest_testimonials %}
-                                        {% for testimonial in latest_testimonials[:3] %}
-                                        <!-- Show up to 3 testimonials -->
-                                        <div class="testimonial-block">
-                                            <img class="testimonial-img" src="{{ testimonial.image_url }}"
-                                                 alt="Patient Testimonial"/>
-                                            <div class="testimonial-content">
-                                                <p class="testimonial-feedback">"{{ testimonial.feedback }}"</p>
-                                                <h5 class="testimonial-name">- {{ testimonial.patient_name }}</h5>
-                                            </div>
-                                        </div>
-                                        {% endfor %}
-                                        {% else %}
-                                        <p>No testimonials available.</p>
-                                        {% endif %}
-                                    </div>
-
-                                </div> <!-- End row -->
-                            </div> <!-- End container -->
-                        </div> <!-- End wsmegamenu -->
+<div class="wsmegamenu clearfix">
+    <div class="container">
+        <div class="row">
+            <ul class="col-lg-3 col-md-12 col-xs-12 link-list">
+                <li class="title">e-Claim Providers:</li>
+                <li><a href="https://www.acko.com/gi/p/health/buy-base" target="_blank">Acko General Insurance</a></li>
+                <li><a href="https://www.bajajallianz.com" target="_blank">Bajaj Health Insurance Limited</a></li>
+                <li><a href="https://www.cholainsurance.com" target="_blank">Cholamandalam Ms General Insurance Company Limited</a></li>
+                <li><a href="https://www.ericsontpa.com" target="_blank">Ericson TPA</a></li>
+                <li><a href="https://www.general.futuregenerali.in" target="_blank">Future Generali TPA</a></li>
+                <li><a href="https://www.healthindiatpa.com" target="_blank">Health India TPA</a></li>
+                <div>
+                    <li class="nl-simple header-btn" aria-haspopup="true"><a href="/cashless_list">View More</a></li>
+                </div>
+            </ul>
+            <div class="col-lg-5 col-md-12 col-xs-12">
+                <h3 class="title">Minaai Multispeciality Hospital:</h3>
+                <div class="fluid-width-video-wrapper"><img src="/static/assets_jaikalki/assets_minaai/minaai-image/IMG20250213121316.jpg" alt="featured-news" /></div>
+            </div>
+            <div class="col-lg-4 col-md-12 col-xs-12">
+                <h3 class="title">Patient Testimonials:</h3>
+                <div class="testimonial-block">
+                    <img class="testimonial-img" src="/static/assets_jaikalki/assets_minaai/images/uploads/testimonial_5.jpg" alt="Patient Testimonial" />
+                    <div class="testimonial-content">
+                        <p class="testimonial-feedback">""The hospital’s team of doctors and staff made my treatment process as comfortable as possible. Their support was invaluable to my recovery.""</p>
+                        <h5 class="testimonial-name">- Rajesh Sharma</h5>
+                    </div>
+                </div>
+                <div class="testimonial-block">
+                    <img class="testimonial-img" src="/static/assets_jaikalki/assets_minaai/images/uploads/testimonial_4.png" alt="Patient Testimonial" />
+                    <div class="testimonial-content">
+                        <p class="testimonial-feedback">""From the moment I arrived, the staff made me feel like family. I had a smooth experience, and I am now recovering well thanks to their dedication.""</p>
+                        <h5 class="testimonial-name">- Deepak Borana</h5>
+                    </div>
+                </div>
+                <div class="testimonial-block">
+                    <img class="testimonial-img" src="/static/assets_jaikalki/assets_minaai/images/uploads/testimonial_3.png" alt="Patient Testimonial" />
+                    <div class="testimonial-content">
+                        <p class="testimonial-feedback">""The level of care I received during my treatment at Minaai Hospital was exceptional. I would recommend it to anyone seeking high-quality healthcare.""</p>
+                        <h5 class="testimonial-name">- Shyam Singh</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
                     </li>
 
 

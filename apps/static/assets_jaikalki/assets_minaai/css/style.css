@@ -33,6 +33,12 @@ p, a {
 max-width:1200px;
 }
 
+.container-1{
+width:95%;
+max-width:1500px;
+margin:auto;
+}
+
 
 /* Buttons */
 button, .btn {
