@@ -276,7 +276,7 @@ def submit_appointment():
 #         print(e)
 #         return f"Error: {e}"
 
-@blueprint.route('/doctors_list', methods=['GET'])
+@blueprint.route('/doctors-list', methods=['GET'])
 def doctors_list():
     doctors = (
         db.session.query(
@@ -640,6 +640,11 @@ def blog10():
 @blueprint.route('/painless-delivery')
 def blog11():
     return render_template('minaai/blog/painless-delivery.html')
+
+@blueprint.route('/hospital-in-house-pharmacy-benefits')
+def blog12():
+    return render_template('minaai/blog/hospital-in-house-pharmacy-benefits.html')
+
 
 
 

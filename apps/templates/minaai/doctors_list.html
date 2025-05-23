@@ -29,54 +29,124 @@ Meet Our Doctors - Minaai Hospital | Best Multispecialty Hospital in Bhayandar
 {% block content %}
 <style>
     .card-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-        padding: 40px;
-    }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
 
-    .doctor-card {
-        background: #fff;
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        width: 300px;
-        text-align: center;
-        padding: 20px;
-    }
+.doctor-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
 
-    .doctor-card img {
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        margin-bottom: 15px;
-    }
+.doctor-card:hover {
+  transform: translateY(-5px);
+    background-color: #fff;
+}
 
-    .doctor-card h3 {
-        margin: 10px 0;
-        color: #333;
-    }
+.doctor-img {
+  width: 100px;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
 
-    .doctor-card p {
-        color: #666;
-        margin: 5px 0;
-    }
+.doctor-card h3 {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  color: #333;
+}
 
-    .view-profile {
-        display: inline-block;
-        margin-top: 15px;
-        padding: 8px 12px;
-        background-color: #007bff;
-        color: #fff;
-        text-decoration: none;
-        border-radius: 5px;
-        font-weight: bold;
-    }
+.doctor-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #555;
+}
 
-    .view-profile:hover {
-        background-color: #0056b3;
-    }
+.view-profile-1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #222; /* neutral and modern */
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.view-profile-1::after {
+  content: '→';
+  font-size: 1.1rem;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.view-profile-1:hover {
+  color: #000; /* slightly darker on hover */
+  border-bottom-color: #000;
+}
+
+.view-profile-1:hover::after {
+  transform: translateX(4px);
+}
+
+
+
+
+
+
+
+
+<!--    .doctor-card {-->
+<!--        background: #fff;-->
+<!--        border-radius: 10px;-->
+<!--        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);-->
+<!--        overflow: hidden;-->
+<!--        text-align: center;-->
+<!--        padding: 20px;-->
+<!--    }-->
+
+<!--    .doctor-card img {-->
+<!--        width: 100px;-->
+<!--        height: 100px;-->
+<!--        border-radius: 50%;-->
+<!--        margin-bottom: 15px;-->
+<!--    }-->
+
+<!--    .doctor-card h3 {-->
+<!--        margin: 10px 0;-->
+<!--        color: #333;-->
+<!--        font-size:20px;-->
+<!--    }-->
+
+<!--    .doctor-card p {-->
+<!--        color: #666;-->
+<!--        margin: 5px 0;-->
+<!--        font-size: 15px;-->
+<!--    }-->
+
+<!--    view-profile-1-1 {-->
+<!--        display: inline-block;-->
+<!--        margin-top: 15px;-->
+<!--        padding: 8px 12px;-->
+<!--        background-color: #007bff;-->
+<!--        color: #fff;-->
+<!--        text-decoration: none;-->
+<!--        border-radius: 5px;-->
+<!--        font-weight: bold;-->
+<!--    }-->
+
+<!--    view-profile-1-1:hover {-->
+<!--        background-color: #0056b3;-->
+<!--    }-->
 </style>
 
 <div id="breadcrumb" class="division">
@@ -97,19 +167,162 @@ Meet Our Doctors - Minaai Hospital | Best Multispecialty Hospital in Bhayandar
     </div>
 </div>
 
-<div class="card-container">
-    {% for doctor in doctors %}
-    <div class="doctor-card">
-        <img src="{{ url_for('static', filename=doctor.profile_image) }}"
-     class="doctor-img" alt="{{ doctor.name }}">
+<div class="card-container container-1">
 
-        <h3>{{ doctor.name }}</h3>
-        <p><strong>Experience:</strong> {{ doctor.experience }} years</p>
-        <p><strong>Department:</strong> {{ doctor.department_name if doctor.department_name else 'N/A' }}</p>
-        <a class="view-profile" href="{{ url_for('home_blueprint.doctor_profile', token=doctor.token) }}">View Profile</a>
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_3.png" class="doctor-img" alt="Dr. Dinesh Gangwani" />
+        <h3>Dr. Dinesh Gangwani</h3>
+        <p><strong>Experience:</strong> 22 years</p>
+        <p><strong>Department:</strong> Critical Care Physician</p>
+        <a class="view-profile-1" href="/dr-dinesh-gangwani">View Profile</a>
     </div>
-    {% endfor %}
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_4.png" class="doctor-img" alt="Dr. Prashant Patil" />
+        <h3>Dr. Prashant Patil</h3>
+        <p><strong>Experience:</strong> 4 years</p>
+        <p><strong>Department:</strong> General Medicine</p>
+        <a class="view-profile-1" href="/dr-prashant-patil">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_5.png" class="doctor-img" alt="Dr. Tejas Deshpande" />
+        <h3>Dr. Tejas Deshpande</h3>
+        <p><strong>Experience:</strong> 4 years</p>
+        <p><strong>Department:</strong> General Medicine</p>
+        <a class="view-profile-1" href="/dr-tejas-deshpande">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_6.png" class="doctor-img" alt="Dr. Dyneshwar Halnor" />
+        <h3>Dr. Dyneshwar Halnor</h3>
+        <p><strong>Experience:</strong> 4 years</p>
+        <p><strong>Department:</strong> General Medicine</p>
+        <a class="view-profile-1" href="/dr-dyneshwar-halnor">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_7.png" class="doctor-img" alt="Dr. Priyam Mishra" />
+        <h3>Dr. Priyam Mishra</h3>
+        <p><strong>Experience:</strong> 5 years</p>
+        <p><strong>Department:</strong> Pediatric</p>
+        <a class="view-profile-1" href="/dr-priyam-mishra">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_8.png" class="doctor-img" alt="Dr. Amit Maurya" />
+        <h3>Dr. Amit Maurya</h3>
+        <p><strong>Experience:</strong> 1 years</p>
+        <p><strong>Department:</strong> General Medicine</p>
+        <a class="view-profile-1" href="/dr-amit-maurya">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_9.png" class="doctor-img" alt="Dr. Manomita Devsingh" />
+        <h3>Dr. Manomita Devsingh</h3>
+        <p><strong>Experience:</strong> 5 years</p>
+        <p><strong>Department:</strong> Pediatric</p>
+        <a class="view-profile-1" href="/dr-manomita-devsingh">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_10.png" class="doctor-img" alt="Dr. Rohit Singh" />
+        <h3>Dr. Rohit Singh</h3>
+        <p><strong>Experience:</strong> 1 years</p>
+        <p><strong>Department:</strong> Surgery</p>
+        <a class="view-profile-1" href="/dr-rohit-singh">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_11.png" class="doctor-img" alt="Dr. Aditya Manke" />
+        <h3>Dr. Aditya Manke</h3>
+        <p><strong>Experience:</strong> 1 years</p>
+        <p><strong>Department:</strong> Surgery</p>
+        <a class="view-profile-1" href="/dr-aditya-manke">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_12.png" class="doctor-img" alt="Dr. Suman Chaurasia Nag" />
+        <h3>Dr. Suman Chaurasia Nag</h3>
+        <p><strong>Experience:</strong> 6 years</p>
+        <p><strong>Department:</strong> Gynecology</p>
+        <a class="view-profile-1" href="/dr-suman-chaurasia-nag">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_13.png" class="doctor-img" alt="Dr. Shipra Tyagi" />
+        <h3>Dr. Shipra Tyagi</h3>
+        <p><strong>Experience:</strong> 6 years</p>
+        <p><strong>Department:</strong> Gynecology</p>
+        <a class="view-profile-1" href="/dr-shipra-tyagi">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_14.png" class="doctor-img" alt="Dr. Dimple Doshi" />
+        <h3>Dr. Dimple Doshi</h3>
+        <p><strong>Experience:</strong> 6 years</p>
+        <p><strong>Department:</strong> Gynecology</p>
+        <a class="view-profile-1" href="/dr-dimple-doshi">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_15.png" class="doctor-img" alt="Dr. Ramvilas Nag" />
+        <h3>Dr. Ramvilas Nag</h3>
+        <p><strong>Experience:</strong> 7 years</p>
+        <p><strong>Department:</strong> Ortho</p>
+        <a class="view-profile-1" href="/dr-ramvilas-nag">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_16.png" class="doctor-img" alt="Dr. Rahul Singh" />
+        <h3>Dr. Rahul Singh</h3>
+        <p><strong>Experience:</strong> 7 years</p>
+        <p><strong>Department:</strong> Ortho</p>
+        <a class="view-profile-1" href="/dr-rahul-singh">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_17.png" class="doctor-img" alt="Dr. Abhishek Chaturvedi" />
+        <h3>Dr. Abhishek Chaturvedi</h3>
+        <p><strong>Experience:</strong> 7 years</p>
+        <p><strong>Department:</strong> Ortho</p>
+        <a class="view-profile-1" href="/dr-abhishek-chaturvedi">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_18.png" class="doctor-img" alt="Dr. Darshan Bhansali" />
+        <h3>Dr. Darshan Bhansali</h3>
+        <p><strong>Experience:</strong> 8 years</p>
+        <p><strong>Department:</strong> Neurology</p>
+        <a class="view-profile-1" href="/dr-darshan-bhansali">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_19.png" class="doctor-img" alt="Dr. Amit Bhat" />
+        <h3>Dr. Amit Bhat</h3>
+        <p><strong>Experience:</strong> 9 years</p>
+        <p><strong>Department:</strong> Urology</p>
+        <a class="view-profile-1" href="/dr-amit-bhat">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_19.png" class="doctor-img" alt="Dr. Raajeev Hingorani" />
+        <h3>Dr. Raajeev Hingorani</h3>
+        <p><strong>Experience:</strong> 10 years</p>
+        <p><strong>Department:</strong> Gastroenterology</p>
+        <a class="view-profile-1" href="/dr-raajeev-hingorani">View Profile</a>
+    </div>
+
+    <div class="doctor-card">
+        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_23.png" class="doctor-img" alt="Chandrashekar Yadav" />
+        <h3>Chandrashekar Yadav</h3>
+        <p><strong>Experience:</strong> 10 years</p>
+        <p><strong>Department:</strong> Critical Care Physician</p>
+        <a class="view-profile-1" href="/dr-chandrashekar-yadav">View Profile</a>
+    </div>
+
 </div>
+
 
 {% endblock content %}
 

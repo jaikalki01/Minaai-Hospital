@@ -52,27 +52,166 @@ Cashless Treatment - Minaai Hospital | Hassle-Free Insurance Coverage
 <section class="cashless-providers py-5">
     <div class="container">
         <div class="row provider-container-main-div">
-            {% for provider in cashless_providers %}
             <div class="col-lg-10 mx-auto provider-container">
                 <div class="row align-items-center provider-container-inner">
                     <div class="col-md-4 text-center">
-                        <img src="{{ provider.image if provider.image else url_for('static', filename='default_provider.png') }}"
-                             class="provider-img"
-                             alt="{{ provider.company_name }} cashless hospitalization available at Minaai Hospital in Mira Bhayandar. ">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_13.png" class="provider-img" alt="Acko General Insurance cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
                     </div>
-
                     <div class="col-md-8">
-                        <h2 class="text-primary">{{ provider.company_name }}</h2>
-                        <p class="provider-text">{{ provider.links if provider.links else 'N/A' }}</p>
-                        <a href="{{ 'https://' + provider.links if 'http' not in provider.links else provider.links }}"
-                           class="view-profile"
-                           target="_blank">
-                            Visit Website
-                        </a>
+                        <h2 class="text-primary">Acko General Insurance</h2>
+                        <p class="provider-text">www.acko.com/gi/p/health/buy-base</p>
+                        <a href="https://www.acko.com/gi/p/health/buy-base" class="view-profile" target="_blank"> Visit Website </a>
                     </div>
                 </div>
             </div>
-            {% endfor %}
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_3.png" class="provider-img" alt="Bajaj Health Insurance Limited cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Bajaj Health Insurance Limited</h2>
+                        <p class="provider-text">www.bajajallianz.com</p>
+                        <a href="https://www.bajajallianz.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img
+                            src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_5.png"
+                            class="provider-img"
+                            alt="Cholamandalam Ms General Insurance Company Limited cashless hospitalization available at Minaai Hospital in Mira Bhayandar. "
+                        />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Cholamandalam Ms General Insurance Company Limited</h2>
+                        <p class="provider-text">www.cholainsurance.com</p>
+                        <a href="https://www.cholainsurance.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_8.png" class="provider-img" alt="Ericson TPA cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Ericson TPA</h2>
+                        <p class="provider-text">www.ericsontpa.com</p>
+                        <a href="https://www.ericsontpa.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_12.jpg" class="provider-img" alt="Future Generali TPA cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Future Generali TPA</h2>
+                        <p class="provider-text">www.general.futuregenerali.in</p>
+                        <a href="https://www.general.futuregenerali.in" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_9.png" class="provider-img" alt="Health India TPA cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Health India TPA</h2>
+                        <p class="provider-text">www.healthindiatpa.com</p>
+                        <a href="https://www.healthindiatpa.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_17.png" class="provider-img" alt="Heritage TPA cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Heritage TPA</h2>
+                        <p class="provider-text">www.heritagehealthtpa.in/HeritageHealthTPA/HOME/Home.aspx</p>
+                        <a href="https://www.heritagehealthtpa.in/HeritageHealthTPA/HOME/Home.aspx" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_18.jpg" class="provider-img" alt="Medsave TPA cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Medsave TPA</h2>
+                        <p class="provider-text">www.medsave.in</p>
+                        <a href="https://www.medsave.in" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img
+                            src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_6.png"
+                            class="provider-img"
+                            alt="Navi General Insurance Company Limited cashless hospitalization available at Minaai Hospital in Mira Bhayandar. "
+                        />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Navi General Insurance Company Limited</h2>
+                        <p class="provider-text">www.navi.com</p>
+                        <a href="https://www.navi.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_10.png" class="provider-img" alt="SBI General Insurance Limited cashless hospitalization available at Minaai Hospital in Mira Bhayandar. " />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">SBI General Insurance Limited</h2>
+                        <p class="provider-text">www.sbigeneral.in</p>
+                        <a href="https://www.sbigeneral.in" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img
+                            src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_7.png"
+                            class="provider-img"
+                            alt="Universal Sompo General Insurance Company Limited cashless hospitalization available at Minaai Hospital in Mira Bhayandar. "
+                        />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Universal Sompo General Insurance Company Limited</h2>
+                        <p class="provider-text">www.universalsompo.com</p>
+                        <a href="https://www.universalsompo.com" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto provider-container">
+                <div class="row align-items-center provider-container-inner">
+                    <div class="col-md-4 text-center">
+                        <img
+                            src="/static/assets_jaikalki/assets_minaai/images/uploads/cashless_11.png"
+                            class="provider-img"
+                            alt="Volvo Health Insurance TPA Pvt. Ltd. (Formerly known as East West Assist Insurance TPA Pvt. Ltd.) cashless hospitalization available at Minaai Hospital in Mira Bhayandar. "
+                        />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Volvo Health Insurance TPA Pvt. Ltd. (Formerly known as East West Assist Insurance TPA Pvt. Ltd.)</h2>
+                        <p class="provider-text">www.eastwestassist.com/home/volohealth</p>
+                        <a href="https://www.eastwestassist.com/home/volohealth" class="view-profile" target="_blank"> Visit Website </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
