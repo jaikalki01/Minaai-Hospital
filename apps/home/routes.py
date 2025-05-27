@@ -495,7 +495,7 @@ def doctor_profile(token):
     )
 
 
-@blueprint.route('/department_list', methods=['GET'])
+@blueprint.route('/department-list', methods=['GET'])
 def department_list():
     departments = db.session.query(
         Department.id,
@@ -645,6 +645,10 @@ def blog11():
 def blog12():
     return render_template('minaai/blog/hospital-in-house-pharmacy-benefits.html')
 
+@blueprint.route('/cardiology-clinic-heart-specialist-mira-bhayandar')
+def blog13():
+    return render_template('minaai/blog/cardiology-clinic-heart-specialist-mira-bhayandar.html')
+
 
 
 
@@ -669,6 +673,8 @@ def testimonials():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/testimonials.html', blogs=blogs)
 
+
+# serives
 
 @blueprint.route('/emergency-medicine-centre')
 def medicine():
@@ -740,10 +746,24 @@ def pharmacy():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/services/hospital-in-house-pharmacy.html', blogs=blogs)
 
+@blueprint.route('/diabetes-treatment-mira-road')
+def diabetes():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/services/diabetes-treatment-mira-road.html', blogs=blogs)
+
+
+
+
+
+
+
+
+
+
+# end
 
 
 # doctors profile
-
 
 
 

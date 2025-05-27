@@ -8,7 +8,7 @@ class Config(object):
     # MySQL Database URI configuration using 'pymysql'
     SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://root:office1234@localhost/admin_db'
     #SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://gravity_user:Gravity080894@localhost/gravity_db'
-    #SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://minaai_user:Minai#1008@localhost/admin_db'
+    # SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://minaai_user:Minai#1008@localhost/admin_db'
     #Minai  # 1008
     SQLALCHEMY_TRACK_MODIFICATIONS = False  # Disable SQLAlchemy modification tracking
     session_permanent = False  # Session will not be permanent

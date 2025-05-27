@@ -161,47 +161,326 @@ Departments - Minaai Hospital | Best Multispecialty Hospital in Bhayandar
 <section class="doctor-profile py-5">
     <div class="container">
         <div class="row">
-            {% for department in departments %}
             <div class="col-lg-10 mx-auto department-container">
-                <!-- Department Info -->
                 <div class="row align-items-center">
-                    <div class="col-md-4 text-center">
-                        <img src="{{ url_for('static', filename=department.profile_image) }}"
-                             class="department-img"
-                             alt="{{ department.category }} department available in minaai multispeciality hospital">
-                    </div>
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_1.jpg" class="department-img" alt="Surgery department available in minaai multispeciality hospital" /></div>
                     <div class="col-md-8">
-                        <h2 class="text-primary">{{ department.category }}</h2>
-                        <p class="department-text">{{ department.description if department.description else 'N/A' }}</p>
+                        <h2 class="text-primary">Surgery</h2>
+                        <p class="department-text">Department of Surgery</p>
                     </div>
                 </div>
-
-                <!-- Doctor List -->
-                {% if department.doctors %}
                 <h5 class="mt-4">Available Doctors:</h5>
                 <div class="doctor-grid">
-                    {% for doctor in department.doctors | unique(attribute='id') %}
-                    <a href="{{ url_for('home_blueprint.doctor_profile', token=doctor.token) }}" class="doctor-card-link doctor-card">
+                    <a href="/dr-rohit-singh" class="doctor-card-link doctor-card">
                         <div class="doctor-card">
-                            <img src="{{ url_for('static', filename=doctor.profile_image) if doctor.profile_image else url_for('static', filename='default_doctor.png') }}"
-                                 class="doctor-img" alt="{{ doctor.name }}">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_10.png" class="doctor-img" alt="Dr. Rohit Singh" />
                             <div class="doctor-details">
-                                <h6>{{ doctor.name }}</h6>
-                                <small>{{ doctor.speciality }}</small><br>
-                                <small>{{ doctor.degree }}</small>
+                                <h6>Dr. Rohit Singh</h6>
+                                <small>Consultant General Surgeon</small><br />
+                                <small></small>
                             </div>
                         </div>
                     </a>
-                    {% endfor %}
+                    <a href="/dr-aditya-manke" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_11.png" class="doctor-img" alt="Dr. Aditya Manke" />
+                            <div class="doctor-details">
+                                <h6>Dr. Aditya Manke</h6>
+                                <small>Consultant Cancer Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
                 </div>
-                {% else %}
-                <p class="text-muted mt-3">No doctors available in this department.</p>
-                {% endif %}
             </div>
-            {% endfor %}
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_2.jpg" class="department-img" alt="Critical Care Physician department available in minaai multispeciality hospital" />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Critical Care Physician</h2>
+                        <p class="department-text">Cardiology, Diabetology, Critical Care and 2D Echo</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-dinesh-gangwani" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_3.png" class="doctor-img" alt="Dr. Dinesh Gangwani" />
+                            <div class="doctor-details">
+                                <h6>Dr. Dinesh Gangwani</h6>
+                                <small>Consultant Critical Care Physician</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-chandrashekar-yadav" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_23.png" class="doctor-img" alt="Chandrashekar Yadav" />
+                            <div class="doctor-details">
+                                <h6>Chandrashekar Yadav</h6>
+                                <small>Consultant Cardiologist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_4.jpg" class="department-img" alt="General Medicine department available in minaai multispeciality hospital" />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">General Medicine</h2>
+                        <p class="department-text">Consultant Physician</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-prashant-patil" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_4.png" class="doctor-img" alt="Dr. Prashant Patil" />
+                            <div class="doctor-details">
+                                <h6>Dr. Prashant Patil</h6>
+                                <small>Consultant Physician</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-tejas-deshpande" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_5.png" class="doctor-img" alt="Dr. Tejas Deshpande" />
+                            <div class="doctor-details">
+                                <h6>Dr. Tejas Deshpande</h6>
+                                <small>Consultant Chest Physician</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-dyneshwar-halnor" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_6.png" class="doctor-img" alt="Dr. Dyneshwar Halnor" />
+                            <div class="doctor-details">
+                                <h6>Dr. Dyneshwar Halnor</h6>
+                                <small>Consultant Rheumatologist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-amit-maurya" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_8.png" class="doctor-img" alt="Dr. Amit Maurya" />
+                            <div class="doctor-details">
+                                <h6>Dr. Amit Maurya</h6>
+                                <small>Consultant General &amp; Laparoscopic Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_5.jpg" class="department-img" alt="Pediatric department available in minaai multispeciality hospital" /></div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Pediatric</h2>
+                        <p class="department-text">Consultant Pediatrician</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-priyam-mishra" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_7.png" class="doctor-img" alt="Dr. Priyam Mishra" />
+                            <div class="doctor-details">
+                                <h6>Dr. Priyam Mishra</h6>
+                                <small>Consultant Pediatrician</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-manomita-devsingh" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_9.png" class="doctor-img" alt="Dr. Manomita Devsingh" />
+                            <div class="doctor-details">
+                                <h6>Dr. Manomita Devsingh</h6>
+                                <small>Consultant Pediatrician</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_6.jpg" class="department-img" alt="Gynecology department available in minaai multispeciality hospital" /></div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Gynecology</h2>
+                        <p class="department-text">Gynecologist and Gynec Surgeon</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-suman-chaurasia-nag" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_12.png" class="doctor-img" alt="Dr. Suman Chaurasia Nag" />
+                            <div class="doctor-details">
+                                <h6>Dr. Suman Chaurasia Nag</h6>
+                                <small>Gynecologist &amp; Laparoscopy Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-shipra-tyagi" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_13.png" class="doctor-img" alt="Dr. Shipra Tyagi" />
+                            <div class="doctor-details">
+                                <h6>Dr. Shipra Tyagi</h6>
+                                <small>Consultant Gynecologist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-dimple-doshi" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_14.png" class="doctor-img" alt="Dr. Dimple Doshi" />
+                            <div class="doctor-details">
+                                <h6>Dr. Dimple Doshi</h6>
+                                <small>Consultant Gynecologist &amp; Laparoscopic Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_7.jpg" class="department-img" alt="Ortho department available in minaai multispeciality hospital" /></div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Ortho</h2>
+                        <p class="department-text">Trauma, Joint Replacement, Complex Trauma, Arthroplasty and Reconstructive Surgery</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-ramvilas-nag" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_15.png" class="doctor-img" alt="Dr. Ramvilas Nag" />
+                            <div class="doctor-details">
+                                <h6>Dr. Ramvilas Nag</h6>
+                                <small>Consultant Ortho and Joint Replacement Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-rohit-singh" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_16.png" class="doctor-img" alt="Dr. Rahul Singh" />
+                            <div class="doctor-details">
+                                <h6>Dr. Rahul Singh</h6>
+                                <small>Consultant Ortho and Reconstructive Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/dr-abhishek-chaturvedi" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_17.png" class="doctor-img" alt="Dr. Abhishek Chaturvedi" />
+                            <div class="doctor-details">
+                                <h6>Dr. Abhishek Chaturvedi</h6>
+                                <small>Consultant Ortho and Joint Replacement Surgeon</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_8.jpg" class="department-img" alt="Neurology department available in minaai multispeciality hospital" /></div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Neurology</h2>
+                        <p class="department-text">Neurologist and Neuro Surgeon, Stroke Specialist</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-darshan-bhansali" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_18.png" class="doctor-img" alt="Dr. Darshan Bhansali" />
+                            <div class="doctor-details">
+                                <h6>Dr. Darshan Bhansali</h6>
+                                <small>Consultant Neurologist &amp; Stroke Specialist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center"><img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_9.jpg" class="department-img" alt="Urology department available in minaai multispeciality hospital" /></div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Urology</h2>
+                        <p class="department-text">Urologist and Uro Surgeon</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-amit-bhat" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_19.png" class="doctor-img" alt="Dr. Amit Bhat" />
+                            <div class="doctor-details">
+                                <h6>Dr. Amit Bhat</h6>
+                                <small>Consultant Urologist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_10.jpg" class="department-img" alt="Gastroenterology department available in minaai multispeciality hospital" />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Gastroenterology</h2>
+                        <p class="department-text">Gastroenterologist and Gastro Surgeon</p>
+                    </div>
+                </div>
+                <h5 class="mt-4">Available Doctors:</h5>
+                <div class="doctor-grid">
+                    <a href="/dr-raajeev-hingorani" class="doctor-card-link doctor-card">
+                        <div class="doctor-card">
+                            <img src="/static/assets_jaikalki/assets_minaai/images/uploads/doctor_22.png" class="doctor-img" alt="Dr. Raajeev Hingorani" />
+                            <div class="doctor-details">
+                                <h6>Dr. Raajeev Hingorani</h6>
+                                <small>Consultant Gastroenterologist</small><br />
+                                <small></small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-10 mx-auto department-container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <img src="/static/assets_jaikalki/assets_minaai/images/uploads/department_11.jpg" class="department-img" alt="Diagnostics department available in minaai multispeciality hospital" />
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Diagnostics</h2>
+                        <p class="department-text">X-Ray, MRI, CT-Scan, Endoscopy, Sonography, Angiography, 2D Echo, Memo-graphy, LFT, All Type of Blood Test, Urinalysis, Colonoscopy, 24 Hours Diagnostics Centre</p>
+                    </div>
+                </div>
+                <p class="text-muted mt-3">No doctors available in this department.</p>
+            </div>
         </div>
     </div>
 </section>
+
 
 {% endblock content %}
 
