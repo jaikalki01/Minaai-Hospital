@@ -649,6 +649,11 @@ def blog12():
 def blog13():
     return render_template('minaai/blog/cardiology-clinic-heart-specialist-mira-bhayandar.html')
 
+@blueprint.route('/comprehensive-diabetes-care-mira-road')
+def blog14():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/comprehensive-diabetes-care-mira-road.html', blogs=blogs)
+
 
 
 
@@ -750,7 +755,6 @@ def pharmacy():
 def diabetes():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/services/diabetes-treatment-mira-road.html', blogs=blogs)
-
 
 
 
