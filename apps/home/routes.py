@@ -660,6 +660,11 @@ def blog15():
     blogs = Blog.query.all()  # Fetch all blog entries
     return render_template('minaai/blog/diabetes-symptoms-causes-treatment.html', blogs=blogs)
 
+@blueprint.route('/symptoms-of-diabetes')
+def blog16():
+    blogs = Blog.query.all()  # Fetch all blog entries
+    return render_template('minaai/blog/symptoms-of-diabetes.html', blogs=blogs)
+
 
 
 
